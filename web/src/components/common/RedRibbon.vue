@@ -8,18 +8,19 @@
         <stop offset="1" stop-color="#5C0000" />
       </linearGradient>
     </defs>
-    <!-- 飘动：路径在两个波浪形态间循环变形（SMIL），保持命令结构一致 -->
+    <!-- 飘动：路径在三个大幅波浪形态间循环变形（SMIL），幅度明显 -->
     <path class="ribbon-path" d="M0 60 C 80 15, 150 85, 240 45 S 400 10, 470 50 S 570 55, 600 35"
-          fill="none" :stroke="'url(#' + gradId + ')'" stroke-width="7" stroke-linecap="round">
+          fill="none" :stroke="'url(#' + gradId + ')'" stroke-width="9" stroke-linecap="round">
       <animate v-if="!reduceMotion"
         attributeName="d"
-        dur="4.5s"
+        dur="2.8s"
         repeatCount="indefinite"
         calcMode="spline"
-        keyTimes="0;0.5;1"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
+        keyTimes="0;0.33;0.66;1"
+        keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"
         values="M0 60 C 80 15, 150 85, 240 45 S 400 10, 470 50 S 570 55, 600 35;
-                M0 48 C 80 92, 150 12, 240 58 S 400 82, 470 28 S 570 22, 600 58;
+                M0 32 C 80 88, 150 8, 240 52 S 400 84, 470 14 S 570 28, 600 60;
+                M0 74 C 80 8, 150 82, 240 24 S 400 12, 470 68 S 570 78, 600 22;
                 M0 60 C 80 15, 150 85, 240 45 S 400 10, 470 50 S 570 55, 600 35" />
     </path>
   </svg>
@@ -36,6 +37,12 @@ const reduceMotion = typeof window !== 'undefined'
 
 <style scoped>
 .red-ribbon { display: block; margin: 0.35rem auto; }
+/* 整体摆动：与路径变形叠加，飘动感更强 */
+.red-ribbon { animation: ribbonSway 2.8s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes ribbonSway {
+  from { transform: rotate(-3deg) translateY(1px); }
+  to { transform: rotate(3.5deg) translateY(-2px); }
+}
 .ribbon-path {
   stroke-dasharray: 900; stroke-dashoffset: 900;
   /* 入场：描边渐显一次 */
@@ -46,5 +53,6 @@ const reduceMotion = typeof window !== 'undefined'
 }
 @media (prefers-reduced-motion: reduce) {
   .ribbon-path { stroke-dashoffset: 0; animation: none; }
+  .red-ribbon { animation: none; }
 }
 </style>
