@@ -1,1 +1,50 @@
-/* tokens.css / global.css / element-override.css —— Task 2 填充 */
+:root {
+  /* 色板：新中式赛博红 */
+  --red-primary: #8B0000;
+  --red-deep: #5C0000;
+  --red-soft: #A93226;
+  --pine-deep: #244033;
+  --pine-dark: #16281F;
+  --linen-bg: #F7F2E9;
+  --linen-card: #FCF9F2;
+  --ink: #2B2118;
+  --ink-secondary: #6B5F52;
+  --gold: #C9A05E;
+  --gold-soft: #E4D3B0;
+  --success: #4E7A5A;
+  --warning: #B8860B;
+  --danger: #A03A3A;
+  /* 字阶 */
+  --fs-hero: clamp(2rem, 4.5vw, 3.25rem);
+  --fs-h1: clamp(1.5rem, 3vw, 2.25rem);
+  --fs-h2: clamp(1.25rem, 2.2vw, 1.625rem);
+  --fs-h3: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-tiny: 0.75rem;
+  /* 间距 */
+  --sp-page: clamp(1rem, 4vw, 4rem);
+  --sp-section: clamp(2rem, 6vw, 5rem);
+  --sp-card: 1.25rem;
+  --gap-grid: 1.25rem;
+  /* 圆角与阴影 */
+  --radius-card: 10px;
+  --radius-btn: 6px;
+  --shadow-card: 0 2px 12px rgba(43, 33, 24, 0.08);
+  --shadow-float: 0 8px 28px rgba(43, 33, 24, 0.16);
+  /* 动效 */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 300ms;
+  --dur-slow: 400ms;
+  /* 字体栈 */
+  --font-title: 'NotoSerifSC-Bold', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-body: 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
+@font-face {
+  font-family: 'NotoSerifSC-Bold';
+  src: url('../assets/fonts/NotoSerifSC-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}

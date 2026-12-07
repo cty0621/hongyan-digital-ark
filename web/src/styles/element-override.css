@@ -1,1 +1,20 @@
-/* tokens.css / global.css / element-override.css —— Task 2 填充 */
+:root {
+  --el-color-primary: #8B0000;
+  --el-color-primary-light-3: #A93226;
+  --el-color-primary-light-5: #B85A4C;
+  --el-color-primary-light-7: #D3A39A;
+  --el-color-primary-light-8: #E5C8C2;
+  --el-color-primary-light-9: #F5E8E6;
+  --el-color-primary-dark-2: #5C0000;
+  --el-color-success: #4E7A5A;
+  --el-color-warning: #B8860B;
+  --el-color-danger: #A03A3A;
+  --el-border-radius-base: 6px;
+  --el-font-family: var(--font-body);
+}
+
+.el-button--primary { font-family: var(--font-body); }
+.el-dialog { border-radius: var(--radius-card); }
+.el-dialog__title { font-family: var(--font-title); color: var(--red-primary); }
+.el-message { border-radius: var(--radius-btn); }
+.el-table th { background: rgba(139, 0, 0, 0.04) !important; color: var(--red-primary); }

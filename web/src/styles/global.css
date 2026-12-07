@@ -1,1 +1,72 @@
-/* tokens.css / global.css / element-override.css —— Task 2 填充 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--linen-bg);
+  background-image: url('../assets/decor/linen.svg');
+  background-size: 360px;
+  line-height: 1.7;
+  font-size: var(--fs-body);
+}
+
+h1, h2, h3, .serif { font-family: var(--font-title); color: var(--red-primary); }
+
+a { color: var(--red-primary); text-decoration: none; }
+a:hover { color: var(--red-soft); }
+
+img { max-width: 100%; display: block; }
+
+/* 页面容器：全站统一 */
+.page-container { max-width: 1200px; margin: 0 auto; padding: var(--sp-section) var(--sp-page); }
+.page-container > * + * { margin-top: var(--sp-section); }
+
+/* 石刻线条分隔线 */
+.stone-divider {
+  height: 28px;
+  background: url('../assets/decor/stone-line.svg') center / contain no-repeat;
+  margin: var(--sp-section) 0;
+  opacity: 0.85;
+}
+
+/* 夏布纹理卡片 */
+.linen-card {
+  background: var(--linen-card);
+  background-image: url('../assets/decor/linen.svg');
+  background-size: 300px;
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-card);
+}
+
+/* 按钮三态 */
+.btn { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.55em 1.4em; border: none; border-radius: var(--radius-btn); font-size: var(--fs-body); cursor: pointer; transition: all var(--dur-fast) var(--ease-out); font-family: var(--font-body); }
+.btn-primary { background: var(--red-primary); color: #F7F2E9; }
+.btn-primary:hover { background: var(--red-deep); }
+.btn-outline { background: transparent; color: var(--red-primary); border: 1px solid var(--red-primary); }
+.btn-outline:hover { background: rgba(139, 0, 0, 0.06); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 徽章 */
+.badge { display: inline-block; padding: 0.15em 0.7em; border-radius: 999px; font-size: var(--fs-tiny); }
+.badge-red { background: rgba(139, 0, 0, 0.1); color: var(--red-primary); }
+.badge-gold { background: rgba(201, 160, 94, 0.18); color: #8A6A2F; }
+.badge-green { background: rgba(78, 122, 90, 0.14); color: var(--success); }
+
+/* 光晕呼吸动效 */
+.glow-pulse { animation: glowPulse 8s ease-in-out infinite; }
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* 页面进入过渡 */
+.fade-enter-active, .fade-leave-active { transition: opacity var(--dur-mid) var(--ease-out); }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
