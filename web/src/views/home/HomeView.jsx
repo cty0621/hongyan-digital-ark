@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Skeleton } from 'antd'
 import { useDataStore } from '@/stores/data'
 import { useWorksStore } from '@/stores/works'
@@ -7,11 +7,12 @@ import { heat } from '@/utils/heat'
 import { img, FALLBACK } from '@/utils/assets'
 import echarts from '@/utils/echarts'
 import SectionTitle from '@/components/common/SectionTitle.jsx'
-import Marquee from '@/components/common/Marquee.jsx'
 import StateViews from '@/components/common/StateViews.jsx'
+import CardSwap from '@/components/CardSwap.jsx'
 
 export default function HomeView() {
   const chartRef = useRef(null)
+  const navigate = useNavigate()
   const dataStore = useDataStore()
   const allWorks = useWorksStore(s => s.works)
   const aiCount = useMemo(() => allWorks.filter(w => w.type === 'AI').length, [allWorks])
@@ -42,10 +43,23 @@ export default function HomeView() {
     { path: '/study-tour', icon: '🗺️', title: '云上研学', desc: '渣滓洞 VR 漫游、红色打卡地图、活动日历' }
   ]
 
-  const marqueeItems = [
-    ...dataStore.relics.slice(0, 3).map(r => ({ image: img(r.cover), title: `文物 · ${r.name}`, link: `/digital-red/relic/${r.id}`, tag: '文物' })),
+  // 方舟展区卡片数据（标题保持原内容，如「狱中八条意见手稿」）
+  const swapItems = [
+    ...dataStore.relics.slice(0, 3).map(r => ({
+      title: r.name,
+      image: img(r.cover),
+      alt: r.name,
+      link: `/digital-red/relic/${r.id}`,
+      icon: <span className="badge badge-red" style={{ fontSize: '11px', lineHeight: 1.6 }}>文物</span>
+    })),
     ...[...allWorks].sort((a, b) => heat(b.view_count, b.like_count) - heat(a.view_count, a.like_count)).slice(0, 3)
-      .map(w => ({ image: img(w.cover), title: w.title, link: `/plaza/work/${w.id}`, tag: '共创精选' }))
+      .map(w => ({
+        title: w.title,
+        image: img(w.cover),
+        alt: w.title,
+        link: `/plaza/work/${w.id}`,
+        icon: <span className="badge badge-gold" style={{ fontSize: '11px', lineHeight: 1.6 }}>共创精选</span>
+      }))
   ]
 
   useEffect(() => { dataStore.loadAll() }, [])
@@ -128,10 +142,19 @@ export default function HomeView() {
           </div>
         </section>
 
-          {/* 轮播展区 */}
+          {/* 方舟展区：CardSwap 卡片翻动效果 */}
           <section>
-            <SectionTitle title="方舟展区" subtitle="文物 · 非遗 · 共创精选" />
-            <Marquee items={marqueeItems} />
+            <SectionTitle title="方舟展区" subtitle="文物 · 非遗 · 共创精选 —— 点击卡片进入详情" />
+            <CardSwap
+              items={swapItems}
+              width={420}
+              height={330}
+              visibleCards={3}
+              theme="light"
+              cardRadius={14}
+              delay={3500}
+              onCardClick={(item) => navigate(item.link)}
+            />
           </section>
         </div>
       </div>
