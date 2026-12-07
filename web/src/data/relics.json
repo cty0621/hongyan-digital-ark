@@ -1,0 +1,82 @@
+[
+  {
+    "id": "r01",
+    "name": "狱中八条意见手稿",
+    "desc": "1949年重庆解放前夕，被关押在渣滓洞、白公馆的共产党员在狱中总结斗争经验教训，由罗广斌脱险后追记整理，形成《关于重庆组织破坏的经过和狱中情形的报告》，其中凝结为八条意见，后称「狱中八条」。",
+    "cover": "assets/img/relics/r01.webp",
+    "model": null,
+    "source": { "title": "红岩革命历史博物馆「狱中八条」专题展陈", "url": "https://www.hongyan.info/" },
+    "view_count": 1286,
+    "create_time": "2026-10-01"
+  },
+  {
+    "id": "r02",
+    "name": "江姐的针线包",
+    "desc": "江竹筠烈士在狱中使用过的针线包。江姐在渣滓洞狱中受尽酷刑仍坚贞不屈，被难友们尊称为「江姐」。",
+    "cover": "assets/img/relics/r02.webp",
+    "model": null,
+    "source": { "title": "红岩联线文物档案", "url": "https://www.hongyan.info/" },
+    "view_count": 2103,
+    "create_time": "2026-10-01"
+  },
+  {
+    "id": "r03",
+    "name": "小萝卜头的铅笔头",
+    "desc": "宋振中烈士（小萝卜头）在白公馆狱中学习用的短铅笔头。他在狱中长大，用草纸和铅笔头识字，牺牲时年仅8岁。",
+    "cover": "assets/img/relics/r03.webp",
+    "model": null,
+    "source": { "title": "红岩革命历史博物馆馆藏介绍", "url": "https://www.hongyan.info/" },
+    "view_count": 3520,
+    "create_time": "2026-10-01"
+  },
+  {
+    "id": "r04",
+    "name": "狱中绣制的五星红旗",
+    "desc": "重庆解放前夕，白公馆狱中的难友得知新中国成立的消息后，凭想象绣制的一面五星红旗。",
+    "cover": "assets/img/relics/r04.webp",
+    "model": null,
+    "source": { "title": "红岩联线「绣红旗」史料专题", "url": "https://www.hongyan.info/" },
+    "view_count": 1847,
+    "create_time": "2026-10-01"
+  },
+  {
+    "id": "r05",
+    "name": "陈然《我的「自白」书》诗稿",
+    "desc": "《挺进报》负责人陈然在狱中写下的诗篇，「对着死亡我放声大笑」等诗句广为传诵。",
+    "cover": "assets/img/relics/r05.webp",
+    "model": null,
+    "source": { "title": "红岩革命历史博物馆烈士诗抄展陈", "url": "https://www.hongyan.info/" },
+    "view_count": 1460,
+    "create_time": "2026-10-01"
+  },
+  {
+    "id": "r06",
+    "name": "白公馆监狱旧址",
+    "desc": "原为军阀白驹的郊外别墅（香山别墅），1939年被军统设为看守所，关押过大量革命志士，小萝卜头一家即被囚于此。",
+    "cover": "assets/img/relics/r06.webp",
+    "model": null,
+    "source": { "title": "全国重点文物保护单位档案（白公馆）", "url": "https://www.hongyan.info/" },
+    "view_count": 2650,
+    "create_time": "2026-10-01"
+  },
+  {
+    "id": "r07",
+    "name": "渣滓洞监狱旧址",
+    "desc": "原为小煤窑，因渣多煤少而得名「渣滓洞」。1943年起被用作监狱，1949年11月27日发生大屠杀，200余位烈士殉难。",
+    "cover": "assets/img/relics/r07.webp",
+    "model": null,
+    "source": { "title": "全国重点文物保护单位档案（渣滓洞）", "url": "https://www.hongyan.info/" },
+    "view_count": 3012,
+    "create_time": "2026-10-01"
+  },
+  {
+    "id": "r08",
+    "name": "地下电台零件",
+    "desc": "抗战时期重庆地下党组织秘密电台使用的零件残件，见证隐蔽战线上的无声斗争。",
+    "cover": "assets/img/relics/r08.webp",
+    "model": null,
+    "source": { "title": "红岩联线隐蔽战线史料专题", "url": "https://www.hongyan.info/" },
+    "view_count": 890,
+    "create_time": "2026-10-01"
+  }
+]
