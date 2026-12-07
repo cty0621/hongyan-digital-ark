@@ -17,12 +17,14 @@ export default function SiteFooter() {
           glowColor="#C9A05E"
           lineColor="#E4D3B0"
           secondaryColor="#8B0000"
-          brightness={0.9}
-          glow={0.7}
-          layers={2}
-          waves={1.2}
-          threads={56}
-          vignette={0.15}
+          brightness={1}
+          glow={0.85}
+          layers={3}
+          waves={1.5}
+          threads={72}
+          scale={1.35}
+          spread={1.2}
+          vignette={0.1}
           grain={0.04}
           aria-hidden="true"
         />
