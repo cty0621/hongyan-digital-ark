@@ -33,7 +33,7 @@ function useCountUp(target, duration = 1200) {
 }
 
 function StatNumber({ target, duration }) {
-  const value = useCountUp(target, duration || 6000)
+  const value = useCountUp(target, duration || 2000)
   return <>{value.toLocaleString('zh-CN')}</>
 }
 
@@ -56,10 +56,10 @@ export default function HomeView() {
     ? { backgroundImage: `url('${contentBgImg}')`, backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }
     : {}
 
-  // 研学打卡人次：实时跳动（每 24 秒 +1，模拟线上实时打卡）
+  // 研学打卡人次：实时跳动（每 8 秒 +1，模拟线上实时打卡）
   const [visits, setVisits] = useState(2847)
   useEffect(() => {
-    const t = setInterval(() => setVisits(v => v + 1), 24000)
+    const t = setInterval(() => setVisits(v => v + 1), 8000)
     return () => clearInterval(t)
   }, [])
 
@@ -102,6 +102,10 @@ export default function HomeView() {
     if (dataStore.loading || !chartRef.current) return
     const chart = echarts.init(chartRef.current)
     chart.setOption({
+      // 热度排行：柱条以 3 倍慢速生长（约 3 秒）
+      animationDuration: 3000,
+      animationEasing: 'cubicOut',
+      animationDelay: (idx) => idx * 300,
       title: { text: '热门功能热度排行', textStyle: { fontFamily: 'serif', color: '#8B0000' }, left: 'center' },
       grid: { left: 90, right: 30, top: 50, bottom: 30 },
       xAxis: { type: 'value', splitLine: { lineStyle: { color: '#E4D3B0' } } },
