@@ -101,28 +101,61 @@ export default function HomeView() {
   useEffect(() => {
     if (dataStore.loading || !chartRef.current) return
     const chart = echarts.init(chartRef.current)
-    chart.setOption({
-      // 热度排行：柱条以 3 倍慢速生长（约 3 秒）
-      animationDuration: 3000,
+
+    const FEATURES = ['小萝卜头对话', '渣滓洞 VR 漫游', '版画生成器', '剪纸模拟器', '知识库问答']
+    let values = [1024, 860, 754, 640, 512]
+    const buildOption = (data, duration) => ({
+      animationDuration: duration,
+      animationDurationUpdate: 1600,
       animationEasing: 'cubicOut',
+      animationEasingUpdate: 'cubicInOut',
       animationDelay: (idx) => idx * 300,
       title: { text: '热门功能热度排行', textStyle: { fontFamily: 'serif', color: '#8B0000' }, left: 'center' },
-      grid: { left: 90, right: 30, top: 50, bottom: 30 },
+      grid: { left: 110, right: 30, top: 50, bottom: 30 },
       xAxis: { type: 'value', splitLine: { lineStyle: { color: '#E4D3B0' } } },
       yAxis: {
         type: 'category', inverse: true,
-        data: ['渣滓洞 VR', '小萝卜头对话', '版画生成器', '剪纸模拟器', '知识库问答'],
+        data,
         axisLabel: { color: '#2B2118' }
       },
       series: [{
         type: 'bar',
-        data: [860, 1024, 754, 640, 512],
+        data: values,
         barWidth: 18,
         itemStyle: { color: '#8B0000', borderRadius: [0, 4, 4, 0] },
         label: { show: true, position: 'right', color: '#6B5F52' }
       }]
     })
-    return () => chart.dispose()
+
+    // 初始：柱条以 3 倍慢速生长（约 3 秒）
+    chart.setOption(buildOption(FEATURES, 3000))
+
+    // 上下竞争：每 6 秒数值波动并重新排名，柱条平滑换位
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return () => chart.dispose()
+    }
+    const timer = setInterval(() => {
+      values = values.map(v =>
+        Math.max(430, Math.min(1160, v + Math.round((Math.random() - 0.5) * 46))))
+      // 偶尔一次冲刺，制造排名超越
+      if (Math.random() < 0.3) {
+        const i = Math.floor(Math.random() * FEATURES.length)
+        values[i] = Math.min(1200, values[i] + Math.round(30 + Math.random() * 50))
+      }
+      const rows = FEATURES.map((name, i) => ({ name, value: values[i] }))
+        .sort((a, b) => b.value - a.value)
+      chart.setOption({
+        animationDurationUpdate: 1600,
+        animationEasingUpdate: 'cubicInOut',
+        yAxis: { data: rows.map(r => r.name) },
+        series: [{ data: rows.map(r => r.value) }]
+      })
+    }, 6000)
+
+    return () => {
+      clearInterval(timer)
+      chart.dispose()
+    }
   }, [dataStore.loading])
 
   return (
