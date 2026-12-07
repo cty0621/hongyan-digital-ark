@@ -1,11 +1,8 @@
 <template>
   <div class="home">
-    <!-- Hero -->
+    <!-- Hero：纯背景图 + 两个居中按钮 -->
     <section class="hero" :style="heroStyle">
       <div class="hero-inner">
-        <h1 class="hero-title">红岩·非遗数字方舟</h1>
-        <RedRibbon :width="300" />
-        <p class="hero-slogan">以非遗为舟，载红岩精神 · 以 AI 为桥，跨时空对话</p>
         <div class="hero-cta">
           <router-link to="/ai-dream/xiaolubu"><button class="btn btn-primary">与小萝卜头对话</button></router-link>
           <router-link to="/plaza"><button class="btn btn-outline btn-plaza">逛共创广场</button></router-link>
@@ -63,7 +60,6 @@ import { heat } from '@/utils/heat'
 import { img, FALLBACK } from '@/utils/assets'
 import echarts from '@/utils/echarts'
 import SectionTitle from '@/components/common/SectionTitle.vue'
-import RedRibbon from '@/components/common/RedRibbon.vue'
 import Marquee from '@/components/common/Marquee.vue'
 import StateViews from '@/components/common/StateViews.vue'
 
@@ -139,9 +135,8 @@ onBeforeUnmount(() => chart && chart.dispose())
   text-align: center;
 }
 .hero-inner { max-width: 900px; }
-.hero-title { font-size: var(--fs-hero); color: #F7F2E9; letter-spacing: 0.12em; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
-.hero-slogan { color: var(--gold); margin: 0.5rem 0 1.5rem; letter-spacing: 0.08em; }
-.hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-cta { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.hero-cta .btn { font-size: 1.05rem; padding: 0.7em 1.8em; }
 /* 共创广场按钮：悬停描金，按下金光迸发 */
 .btn-plaza:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 14px rgba(201, 160, 94, 0.55); }
 .btn-plaza:active, .btn-plaza:focus-visible {
