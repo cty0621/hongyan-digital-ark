@@ -44,9 +44,10 @@ export default function HomeView() {
   const allWorks = useWorksStore(s => s.works)
   const aiCount = useMemo(() => allWorks.filter(w => w.type === 'AI').length, [allWorks])
 
-  // 首屏：悬停触发图中红飘带风吹模式
-  const [ribbonWindy, setRibbonWindy] = useState(false)
-  const heroRedImg = img('assets/img/home/hero-red.webp')
+  // hero 背景图（用户自供）：图片直出，无任何蒙层
+  const heroStyle = heroImg !== FALLBACK
+    ? { backgroundImage: `url('${heroImg}')` }
+    : {}
 
   // hero 背景图（用户自供）：图片直出，无任何蒙层（按钮自带描边/阴影保证可读性）
   const heroImg = img('assets/img/home/hero.webp')
@@ -166,14 +167,8 @@ export default function HomeView() {
 
   return (
     <div className="home">
-      {/* Hero：背景图双层（原图 + 红色飘带层），悬停时飘带层随风摆动 */}
-      <section className="hero"
-               onMouseEnter={() => setRibbonWindy(true)}
-               onMouseLeave={() => setRibbonWindy(false)}>
-        <img className="hero-img" src={heroImg} alt="" aria-hidden="true" />
-        {heroRedImg !== FALLBACK && (
-          <img className={'hero-red' + (ribbonWindy ? ' windy' : '')} src={heroRedImg} alt="" aria-hidden="true" />
-        )}
+      {/* Hero：纯背景图 + 两个居中按钮 */}
+      <section className="hero" style={heroStyle}>
         <div className="hero-inner">
           <div className="hero-cta">
             <Link to="/ai-dream/xiaolubu"><button className="btn btn-primary">与小萝卜头对话</button></Link>
