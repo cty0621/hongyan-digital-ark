@@ -76,7 +76,8 @@ let chart = null
 // 图片到位后由 img() 解析为真实 URL 自动生效，避免 CSS 直接引 url() 造成构建失败。
 const heroImg = img('assets/img/home/hero.webp')
 const heroStyle = heroImg !== FALLBACK
-  ? { backgroundImage: `linear-gradient(rgba(36, 64, 51, 0.55), rgba(36, 64, 51, 0.65)), url('${heroImg}')` }
+  // 有图：原图直出，仅底部渐暗一层保证按钮/文字可读（无绿色蒙层）
+  ? { backgroundImage: `linear-gradient(rgba(22, 40, 31, 0) 55%, rgba(22, 40, 31, 0.38)), url('${heroImg}')` }
   : {}
 
 const statCards = computed(() => [
