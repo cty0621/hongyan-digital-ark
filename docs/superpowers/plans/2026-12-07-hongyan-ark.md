@@ -20,7 +20,7 @@
 - AI 密钥只存在于 `server/.env`，不入库、不打包
 - 数据 JSON 字段严格按规格第 2 节：corpus 条目字段为 `{id, patterns, title, content, child, source{title,url}, audience}`
 - 每个关键迭代在 `docs/collab/人机协同节点记录.md` 追加节点（意图/指令原文/AI 结果/我的判断/调整/留痕），全项目累计 ≥ 12 个节点
-- 依赖库用流行活跃版本：vue@3、vite@5、pinia@2、vue-router@4、element-plus@2、echarts@5、three@0.16x、express@4、vitest@1
+- 依赖库用流行活跃版本（以 package.json 实际安装为准，本机 Node 24）：vue@3、vite@8、pinia@4、vue-router@4、element-plus@2、echarts@6、three@0.187、express@4、vitest@5；Node 要求 ≥ 22（Task 1 审查确认后更新本行）
 
 ## 文件结构总览
 
