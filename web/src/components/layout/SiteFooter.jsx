@@ -22,8 +22,9 @@ export default function SiteFooter() {
           layers={3}
           waves={1.5}
           threads={72}
-          scale={1.35}
+          scale={1.5}
           spread={1.2}
+          rotation={12}
           vignette={0.1}
           grain={0.04}
           aria-hidden="true"
