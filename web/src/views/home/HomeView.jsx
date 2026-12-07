@@ -9,7 +9,6 @@ import echarts from '@/utils/echarts'
 import SectionTitle from '@/components/common/SectionTitle.jsx'
 import StateViews from '@/components/common/StateViews.jsx'
 import CardSwap from '@/components/CardSwap.jsx'
-import RedRibbon from '@/components/common/RedRibbon.jsx'
 
 // 数字跳动：从 0 缓动滚动到目标值（尊重系统减少动效设置）
 function useCountUp(target, duration = 1200) {
@@ -45,14 +44,12 @@ export default function HomeView() {
   const allWorks = useWorksStore(s => s.works)
   const aiCount = useMemo(() => allWorks.filter(w => w.type === 'AI').length, [allWorks])
 
-  // 首屏红飘带：悬停触发风吹模式
+  // 首屏：悬停触发图中红飘带风吹模式
   const [ribbonWindy, setRibbonWindy] = useState(false)
+  const heroRedImg = img('assets/img/home/hero-red.webp')
 
   // hero 背景图（用户自供）：图片直出，无任何蒙层（按钮自带描边/阴影保证可读性）
   const heroImg = img('assets/img/home/hero.webp')
-  const heroStyle = heroImg !== FALLBACK
-    ? { backgroundImage: `url('${heroImg}')` }
-    : {}
 
   // 首页滚动区背景图（用户自供，放在 assets/img/home/ 下）：缺失时用默认米白夏布底
   const contentBgImg = img('assets/img/home/home-bg.webp')
@@ -169,14 +166,15 @@ export default function HomeView() {
 
   return (
     <div className="home">
-      {/* Hero：背景图 + 红飘带（悬停风吹）+ 两个居中按钮 */}
-      <section className="hero" style={heroStyle}>
-        <div className="hero-inner">
-          <div className="hero-ribbon"
+      {/* Hero：背景图双层（原图 + 红色飘带层），悬停时飘带层随风摆动 */}
+      <section className="hero"
                onMouseEnter={() => setRibbonWindy(true)}
                onMouseLeave={() => setRibbonWindy(false)}>
-            <RedRibbon width={300} windy={ribbonWindy} />
-          </div>
+        <img className="hero-img" src={heroImg} alt="" aria-hidden="true" />
+        {heroRedImg !== FALLBACK && (
+          <img className={'hero-red' + (ribbonWindy ? ' windy' : '')} src={heroRedImg} alt="" aria-hidden="true" />
+        )}
+        <div className="hero-inner">
           <div className="hero-cta">
             <Link to="/ai-dream/xiaolubu"><button className="btn btn-primary">与小萝卜头对话</button></Link>
             <Link to="/plaza"><button className="btn btn-outline btn-plaza">逛共创广场</button></Link>

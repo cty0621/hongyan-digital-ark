@@ -27,9 +27,27 @@
   min-height: calc(100svh - 64px);
   display: flex; align-items: center; justify-content: center;
   padding: 4.5rem 1rem; text-align: center;
+  position: relative;
+  overflow: hidden;
 }
-.hero-inner { max-width: 900px; }
-.hero-ribbon { cursor: pointer; padding: 0.5rem 0 1rem; }
+/* 双层背景：原图 + 红色飘带抠图层（同尺寸 cover，像素级对齐） */
+.hero-img, .hero-red {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  pointer-events: none;
+}
+.hero-img { z-index: 0; }
+.hero-red { z-index: 1; transform-origin: 50% 30%; will-change: transform; }
+/* 风吹模式：红色飘带层整体摆动 */
+.hero-red.windy { animation: redWind 1.3s ease-in-out infinite; }
+@keyframes redWind {
+  0%, 100% { transform: rotate(-1.2deg) skewX(-2deg) translateY(0); }
+  25% { transform: rotate(0.6deg) skewX(3deg) translateY(-7px); }
+  50% { transform: rotate(1.8deg) skewX(-4deg) translateY(-2px); }
+  75% { transform: rotate(-0.8deg) skewX(2.5deg) translateY(-5px); }
+}
+.hero-inner { max-width: 900px; position: relative; z-index: 2; }
 .hero-cta { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
 .hero-cta .btn { font-size: 1.05rem; padding: 0.7em 1.8em; }
 .btn-plaza { border-color: var(--gold); color: var(--gold); }
