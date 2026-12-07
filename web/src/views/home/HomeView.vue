@@ -137,7 +137,8 @@ onBeforeUnmount(() => chart && chart.dispose())
 .hero-inner { max-width: 900px; }
 .hero-cta { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
 .hero-cta .btn { font-size: 1.05rem; padding: 0.7em 1.8em; }
-/* 共创广场按钮：悬停描金，按下金光迸发 */
+/* 共创广场按钮：常态金色边框金字，悬停描金光晕，按下金光迸发 */
+.btn-plaza { border-color: var(--gold); color: var(--gold); }
 .btn-plaza:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 14px rgba(201, 160, 94, 0.55); }
 .btn-plaza:active, .btn-plaza:focus-visible {
   background: var(--gold);
