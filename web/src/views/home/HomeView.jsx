@@ -33,7 +33,7 @@ function useCountUp(target, duration = 1200) {
 }
 
 function StatNumber({ target, duration }) {
-  const value = useCountUp(target, duration || 2000)
+  const value = useCountUp(target, duration || 4000)
   return <>{value.toLocaleString('zh-CN')}</>
 }
 
