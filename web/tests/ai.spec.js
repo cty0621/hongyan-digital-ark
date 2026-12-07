@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { setActivePinia, createPinia } from 'pinia'
 
 const store = new Map()
 globalThis.localStorage = {
@@ -14,7 +13,8 @@ import { composeLocalAnswer, chat, checkHealth } from '@/api/ai'
 
 beforeEach(() => {
   store.clear()
-  setActivePinia(createPinia())
+  useDataStore.setState({ relics: [], intangible: [], works: [], activities: [], articles: [], corpus: [], loading: false, error: '' })
+  useSettingsStore.setState({ mode: 'auto', provider: 'deepseek', resolved: 'unknown', mockBadge: false })
 })
 
 describe('composeLocalAnswer', () => {
@@ -38,8 +38,7 @@ describe('composeLocalAnswer', () => {
 
 describe('chat 降级与边界', () => {
   it('无匹配语料时返回边界语，不发起网络请求', async () => {
-    const dataStore = useDataStore()
-    await dataStore.loadAll()
+    await useDataStore.getState().loadAll()
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
     const r = await chat({ mode: 'qa', question: '香蕉苹果大西瓜' })
@@ -49,18 +48,16 @@ describe('chat 降级与边界', () => {
     vi.unstubAllGlobals()
   })
   it('网络失败时降级本地语料并标记 simulated', async () => {
-    const dataStore = useDataStore()
-    await dataStore.loadAll()
+    await useDataStore.getState().loadAll()
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('net down'))))
     const r = await chat({ mode: 'qa', question: '什么是狱中八条' })
     expect(r.answer).toContain('狱中八条')
     expect(r.simulated).toBe(true)
-    expect(useSettingsStore().mockBadge).toBe(true)
+    expect(useSettingsStore.getState().mockBadge).toBe(true)
     vi.unstubAllGlobals()
   })
   it('网络成功时透传 {answer, sources}', async () => {
-    const dataStore = useDataStore()
-    await dataStore.loadAll()
+    await useDataStore.getState().loadAll()
     vi.stubGlobal('fetch', vi.fn(async () => ({
       ok: true,
       json: async () => ({ answer: 'AI 回答', sources: [{ title: 't', url: 'u', excerpt: 'e' }] })

@@ -1,0 +1,131 @@
+import { useEffect, useMemo, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { Skeleton } from 'antd'
+import { useDataStore } from '@/stores/data'
+import { useWorksStore } from '@/stores/works'
+import { heat } from '@/utils/heat'
+import { img, FALLBACK } from '@/utils/assets'
+import echarts from '@/utils/echarts'
+import SectionTitle from '@/components/common/SectionTitle.jsx'
+import Marquee from '@/components/common/Marquee.jsx'
+import StateViews from '@/components/common/StateViews.jsx'
+
+export default function HomeView() {
+  const chartRef = useRef(null)
+  const dataStore = useDataStore()
+  const allWorks = useWorksStore(s => s.works)
+  const aiCount = useMemo(() => allWorks.filter(w => w.type === 'AI').length, [allWorks])
+
+  // hero 背景图（用户自供）：缺失时仅保留渐变底
+  const heroImg = img('assets/img/home/hero.webp')
+  const heroStyle = heroImg !== FALLBACK
+    ? { backgroundImage: `linear-gradient(rgba(22, 40, 31, 0) 55%, rgba(22, 40, 31, 0.38)), url('${heroImg}')` }
+    : {}
+
+  const statCards = [
+    { label: '红岩相关非遗项目', value: dataStore.intangible.length + ' 项' },
+    { label: '数字化文物', value: dataStore.relics.length + ' 件' },
+    { label: 'AI 共创作品', value: aiCount + ' 件' },
+    { label: '云上研学打卡人次', value: '2,847' }
+  ]
+
+  const entries = [
+    { path: '/digital-red', icon: '🏮', title: '数字红岩', desc: '狱中八条全息手稿、文物会说话、老照片修复' },
+    { path: '/intangible', icon: '✂️', title: '非遗匠心', desc: '剪纸模拟器、版画生成器、夏布竹编技艺' },
+    { path: '/ai-dream', icon: '💬', title: 'AI 造梦', desc: '与小萝卜头跨时空对话、知识库问答、写诗' },
+    { path: '/study-tour', icon: '🗺️', title: '云上研学', desc: '渣滓洞 VR 漫游、红色打卡地图、活动日历' }
+  ]
+
+  const marqueeItems = [
+    ...dataStore.relics.slice(0, 3).map(r => ({ image: img(r.cover), title: `文物 · ${r.name}`, link: `/digital-red/relic/${r.id}`, tag: '文物' })),
+    ...[...allWorks].sort((a, b) => heat(b.view_count, b.like_count) - heat(a.view_count, a.like_count)).slice(0, 3)
+      .map(w => ({ image: img(w.cover), title: w.title, link: `/plaza/work/${w.id}`, tag: '共创精选' }))
+  ]
+
+  useEffect(() => { dataStore.loadAll() }, [])
+
+  useEffect(() => {
+    if (dataStore.loading || !chartRef.current) return
+    const chart = echarts.init(chartRef.current)
+    chart.setOption({
+      title: { text: '热门功能热度排行', textStyle: { fontFamily: 'serif', color: '#8B0000' }, left: 'center' },
+      grid: { left: 90, right: 30, top: 50, bottom: 30 },
+      xAxis: { type: 'value', splitLine: { lineStyle: { color: '#E4D3B0' } } },
+      yAxis: {
+        type: 'category', inverse: true,
+        data: ['渣滓洞 VR', '小萝卜头对话', '版画生成器', '剪纸模拟器', '知识库问答'],
+        axisLabel: { color: '#2B2118' }
+      },
+      series: [{
+        type: 'bar',
+        data: [860, 1024, 754, 640, 512],
+        barWidth: 18,
+        itemStyle: { color: '#8B0000', borderRadius: [0, 4, 4, 0] },
+        label: { show: true, position: 'right', color: '#6B5F52' }
+      }]
+    })
+    return () => chart.dispose()
+  }, [dataStore.loading])
+
+  return (
+    <div className="home">
+      {/* Hero：纯背景图 + 两个居中按钮 */}
+      <section className="hero" style={heroStyle}>
+        <div className="hero-inner">
+          <div className="hero-cta">
+            <Link to="/ai-dream/xiaolubu"><button className="btn btn-primary">与小萝卜头对话</button></Link>
+            <Link to="/plaza"><button className="btn btn-outline btn-plaza">逛共创广场</button></Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="page-container">
+        {/* 数据看板 */}
+        <section>
+          <SectionTitle title="方舟数据看板" subtitle="数字见证 · 薪火相传" />
+          {dataStore.loading ? (
+            <div className="stats">
+              {[1, 2, 3, 4].map(i => <Skeleton key={i} active paragraph={{ rows: 1 }} style={{ width: '23%' }} />)}
+            </div>
+          ) : dataStore.error ? (
+            <div className="stats"><StateViews type="error" text={dataStore.error} onRetry={dataStore.loadAll} /></div>
+          ) : (
+            <>
+              <div className="stats">
+                {statCards.map(s => (
+                  <div key={s.label} className="stat-card linen-card">
+                    <div className="stat-num">{s.value}</div>
+                    <div className="stat-label">{s.label}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="hot-panel linen-card">
+                <div ref={chartRef} className="chart"></div>
+              </div>
+            </>
+          )}
+        </section>
+
+        {/* 快捷入口 */}
+        <section>
+          <SectionTitle title="四大核心体验" subtitle="一站直达" />
+          <div className="entries">
+            {entries.map(e => (
+              <Link key={e.path} to={e.path} className="entry-card linen-card">
+                <div className="entry-icon">{e.icon}</div>
+                <h3>{e.title}</h3>
+                <p>{e.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 轮播展区 */}
+        <section>
+          <SectionTitle title="方舟展区" subtitle="文物 · 非遗 · 共创精选" />
+          <Marquee items={marqueeItems} />
+        </section>
+      </div>
+    </div>
+  )
+}

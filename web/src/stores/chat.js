@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { create } from 'zustand'
 
 const LS_KEY = 'hongyan-chat-sessions'
 
@@ -6,24 +6,18 @@ function load() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || {} } catch { return {} }
 }
 
-export const useChatStore = defineStore('chat', {
-  state: () => {
-    const saved = typeof localStorage !== 'undefined' ? load() : {}
-    return { sessions: { xiaolubu: saved.xiaolubu || [], qa: saved.qa || [] } }
+const saved = typeof localStorage !== 'undefined' ? load() : {}
+
+export const useChatStore = create((set, get) => ({
+  sessions: { xiaolubu: saved.xiaolubu || [], qa: saved.qa || [] },
+  // msg: {role, content, sources?, simulated?, ts}
+  addMessage(mode, msg) {
+    const list = [...get().sessions[mode], { ts: Date.now(), ...msg }].slice(-60)
+    set({ sessions: { ...get().sessions, [mode]: list } })
+    localStorage.setItem(LS_KEY, JSON.stringify(get().sessions))
   },
-  actions: {
-    persist() {
-      localStorage.setItem(LS_KEY, JSON.stringify(this.sessions))
-    },
-    // msg: {role, content, sources?, simulated?, ts}
-    addMessage(mode, msg) {
-      this.sessions[mode].push({ ts: Date.now(), ...msg })
-      if (this.sessions[mode].length > 60) this.sessions[mode] = this.sessions[mode].slice(-60)
-      this.persist()
-    },
-    clear(mode) {
-      this.sessions[mode] = []
-      this.persist()
-    }
+  clear(mode) {
+    set({ sessions: { ...get().sessions, [mode]: [] } })
+    localStorage.setItem(LS_KEY, JSON.stringify(get().sessions))
   }
-})
+}))

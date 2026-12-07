@@ -9,3 +9,4 @@ Thumbs.db
 .tools/
 docs/research/motdes/page.html
 docs/research/motdes/shots/*.png
+web/.npm-cache/

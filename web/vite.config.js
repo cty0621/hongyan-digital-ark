@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+import react from '@vitejs/plugin-react'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [react()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) }
   },
@@ -18,7 +18,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // 分包：Three.js / ECharts / 其余依赖，减小首屏 chunk（rolldown 需函数形式）
+        // 分包：Three.js / ECharts / 其余依赖，减小首屏 chunk
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined
           if (id.includes('/three/') || id.includes('examples/jsm/controls')) return 'three'

@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { create } from 'zustand'
 
 // 本地匿名身份：用于点赞/收藏去重
 const LS_KEY = 'hongyan-uid'
@@ -14,6 +14,4 @@ function getUid() {
   } catch { return 'anonymous' }
 }
 
-export const useUserStore = defineStore('user', {
-  state: () => ({ uid: getUid() })
-})
+export const useUserStore = create(() => ({ uid: getUid() }))

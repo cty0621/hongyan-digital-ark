@@ -29,10 +29,6 @@ export function composeLocalAnswer(mode, matched) {
   return { answer: matched.map(m => m.entry.content).join('\n\n'), sources: sourcesOf(matched) }
 }
 
-function mockBadgeOn(settings) {
-  if (settings) settings.setMockBadge(true)
-}
-
 async function fetchJson(url, options) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT)
@@ -59,25 +55,23 @@ export async function checkHealth(timeout = 3000) {
 }
 
 export async function chat({ mode, question, history = [] }) {
-  const dataStore = useDataStore()
-  const settings = useSettingsStore()
+  const dataStore = useDataStore.getState()
+  const settings = useSettingsStore.getState()
   if (!dataStore.corpus.length) await dataStore.loadAll()
 
   const audiences = mode === 'xiaolubu' ? ['xiaolubu', 'both'] : ['qa', 'both']
-  const matched = matchCorpus(question, dataStore.corpus, { audiences, topK: 3 })
+  const matched = matchCorpus(question, useDataStore.getState().corpus, { audiences, topK: 3 })
 
   // 无权威资料：不发请求，直接返回边界语
   if (!matched.length) {
-    const r = { ...composeLocalAnswer(mode, matched), simulated: true }
-    mockBadgeOn(settings)
-    return r
+    settings.setMockBadge(true)
+    return { ...composeLocalAnswer(mode, matched), simulated: true }
   }
 
   // 强制本地模式（设置面板可切换）
   if (settings.mode === 'local') {
-    const r = { ...composeLocalAnswer(mode, matched), simulated: true }
-    mockBadgeOn(settings)
-    return r
+    settings.setMockBadge(true)
+    return { ...composeLocalAnswer(mode, matched), simulated: true }
   }
 
   try {
@@ -93,14 +87,13 @@ export async function chat({ mode, question, history = [] }) {
     })
     return { answer: data.answer, sources: data.sources || [], simulated: false }
   } catch {
-    const r = { ...composeLocalAnswer(mode, matched), simulated: true }
-    mockBadgeOn(settings)
-    return r
+    settings.setMockBadge(true)
+    return { ...composeLocalAnswer(mode, matched), simulated: true }
   }
 }
 
 export async function writePoem(input) {
-  const settings = useSettingsStore()
+  const settings = useSettingsStore.getState()
   if (settings.mode !== 'local') {
     try {
       const data = await fetchJson('/api/poem', {
@@ -110,10 +103,9 @@ export async function writePoem(input) {
       })
       return { title: data.title, poem: data.poem, simulated: false }
     } catch {
-      mockBadgeOn(settings)
+      settings.setMockBadge(true)
     }
   }
-  const local = localPoem(input)
-  mockBadgeOn(settings)
-  return { ...local, simulated: true }
+  settings.setMockBadge(true)
+  return { ...localPoem(input), simulated: true }
 }
