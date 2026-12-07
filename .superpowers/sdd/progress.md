@@ -28,3 +28,5 @@ Task 8: complete (commit 9289108..b9d34fc, 26/26 tests pass 复跑确认)
 Task 9: complete (commit b9d34fc..b4acd21, build 通过；hero 缺图回退处理)
 Task 10: complete (commit b4acd21..efb4659, build 通过；运行时走查留 T20)
 Task 11: complete (commit efb4659..a878ea9, WebGL 实测通过；dispose 未释放纹理与触屏走查留 T20)
+Task 12-19: complete (commits efa40df..63882b1, 33/33 tests、构建通过；子代理断粮后主会话直接实现，集中核验)
+Task 20: complete（manualChunks 函数式分包、部署文档、节点工作稿 7 条真实节点、README 更新；Lighthouse 与三档走查待用户浏览器确认）
