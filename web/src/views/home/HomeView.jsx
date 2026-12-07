@@ -22,6 +22,12 @@ export default function HomeView() {
     ? { backgroundImage: `linear-gradient(rgba(22, 40, 31, 0) 55%, rgba(22, 40, 31, 0.38)), url('${heroImg}')` }
     : {}
 
+  // 首页滚动区背景图（用户自供，放在 assets/img/home/ 下）：缺失时用默认米白夏布底
+  const contentBgImg = img('assets/img/home/home-bg.webp')
+  const contentBgStyle = contentBgImg !== FALLBACK
+    ? { backgroundImage: `linear-gradient(rgba(247, 242, 233, 0.82), rgba(247, 242, 233, 0.9)), url('${contentBgImg}')`, backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }
+    : {}
+
   const statCards = [
     { label: '红岩相关非遗项目', value: dataStore.intangible.length + ' 项' },
     { label: '数字化文物', value: dataStore.relics.length + ' 件' },
@@ -79,7 +85,7 @@ export default function HomeView() {
         </div>
       </section>
 
-      <div className="page-container">
+      <div className="page-container" style={contentBgStyle}>
         {/* 数据看板 */}
         <section>
           <SectionTitle title="方舟数据看板" subtitle="数字见证 · 薪火相传" />
