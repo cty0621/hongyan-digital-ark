@@ -32,8 +32,8 @@ function useCountUp(target, duration = 1200) {
   return value
 }
 
-function StatNumber({ target }) {
-  const value = useCountUp(target)
+function StatNumber({ target, duration }) {
+  const value = useCountUp(target, duration || 2000)
   return <>{value.toLocaleString('zh-CN')}</>
 }
 
@@ -56,10 +56,10 @@ export default function HomeView() {
     ? { backgroundImage: `url('${contentBgImg}')`, backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }
     : {}
 
-  // 研学打卡人次：实时跳动（每 4 秒 +1，模拟线上实时打卡）
+  // 研学打卡人次：实时跳动（每 8 秒 +1，模拟线上实时打卡）
   const [visits, setVisits] = useState(2847)
   useEffect(() => {
-    const t = setInterval(() => setVisits(v => v + 1), 4000)
+    const t = setInterval(() => setVisits(v => v + 1), 8000)
     return () => clearInterval(t)
   }, [])
 
