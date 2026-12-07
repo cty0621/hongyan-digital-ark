@@ -16,12 +16,7 @@
 
 <script setup>
 import { computed } from 'vue'
-
-// 临时内联：Task 7 完成后改为从 @/utils/heat 导入（签名保持一致）
-// 热度公式：浏览量 × 0.3 + 点赞 × 0.7（四舍五入）
-function heat(viewCount = 0, likeCount = 0) {
-  return Math.round(Number(viewCount) * 0.3 + Number(likeCount) * 0.7)
-}
+import { heat } from '@/utils/heat'
 
 const props = defineProps({ work: { type: Object, required: true } })
 defineEmits(['click'])
