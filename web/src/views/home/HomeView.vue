@@ -13,15 +13,10 @@
       </div>
     </section>
 
-    <div class="page-container">
-      <!-- 数据看板：图片版 -->
-      <section>
-        <SectionTitle title="方舟数据看板" subtitle="数字见证 · 薪火相传" />
-        <div class="dashboard-card linen-card">
-          <img :src="dashboardImg" alt="方舟数据看板" loading="lazy" />
-        </div>
-      </section>
+    <!-- 数据看板：全宽原生版（真实数据 + 点击跳转） -->
+    <DashboardPanel />
 
+    <div class="page-container">
       <!-- 快捷入口 -->
       <section>
         <SectionTitle title="四大核心体验" subtitle="一站直达" />
@@ -53,6 +48,7 @@ import SectionTitle from '@/components/common/SectionTitle.vue'
 import RedRibbon from '@/components/common/RedRibbon.vue'
 import Marquee from '@/components/common/Marquee.vue'
 import StateViews from '@/components/common/StateViews.vue'
+import DashboardPanel from '@/components/home/DashboardPanel.vue'
 
 const dataStore = useDataStore()
 const worksStore = useWorksStore()
@@ -63,9 +59,6 @@ const heroImg = img('assets/img/home/hero.webp')
 const heroStyle = heroImg !== FALLBACK
   ? { backgroundImage: `linear-gradient(rgba(36, 64, 51, 0.92), rgba(36, 64, 51, 0.88)), url('${heroImg}')` }
   : {}
-
-// 数据看板图片（用户提供）
-const dashboardImg = img('assets/img/home/dashboard.webp')
 
 const entries = [
   { path: '/digital-red', icon: '🏮', title: '数字红岩', desc: '狱中八条全息手稿、文物会说话、老照片修复' },
@@ -91,8 +84,6 @@ onMounted(async () => {
 .hero-title { font-size: var(--fs-hero); color: #F7F2E9; letter-spacing: 0.12em; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
 .hero-slogan { color: var(--gold); margin: 0.5rem 0 1.5rem; letter-spacing: 0.08em; }
 .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.dashboard-card { padding: 0.5rem; }
-.dashboard-card img { width: 100%; border-radius: 6px; display: block; }
 .entries { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-grid); }
 .entry-card { text-align: center; transition: transform var(--dur-mid) var(--ease-out); }
 .entry-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
