@@ -9,12 +9,12 @@
 
 /* 首页 */
 .home-scroll { width: 100%; }
-/* 首页卡片玻璃拟态：半透明 + 背景模糊，透出滚动区背景图 */
+/* 首页卡片玻璃拟态：70% 透明 + 背景模糊，透出滚动区背景图 */
 .home .linen-card {
-  background-color: rgba(252, 249, 242, 0.55);
+  background-color: rgba(252, 249, 242, 0.3);
   background-image: none;
-  backdrop-filter: blur(10px) saturate(1.15);
-  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
   border: 1px solid rgba(201, 160, 94, 0.38);
   box-shadow: 0 4px 18px rgba(43, 33, 24, 0.08);
 }
