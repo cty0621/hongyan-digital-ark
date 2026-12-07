@@ -1,0 +1,3937 @@
+{
+  "tag": "dialog",
+  "cls": "work-detail-workspace-module__t2l3iq__detailDialog",
+  "text": null,
+  "rect": {
+    "x": 43,
+    "y": 43,
+    "w": 1354,
+    "h": 814
+  },
+  "styles": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "color": "rgb(245, 245, 245)",
+    "margin": "43.2031px",
+    "width": "1353.59px",
+    "height": "813.594px",
+    "display": "block",
+    "flexDirection": "row",
+    "borderRadius": "24px",
+    "border": "0px none rgb(245, 245, 245)",
+    "overflow": "visible",
+    "overflowY": "visible",
+    "overflowX": "visible",
+    "position": "fixed",
+    "opacity": "1",
+    "transition": "--motdes-detail-scrollbar-thumb 0.22s ease-out",
+    "objectFit": "fill",
+    "textAlign": "start",
+    "flexShrink": "1"
+  },
+  "children": [
+    {
+      "tag": "div",
+      "cls": "work-detail-workspace-module__t2l3iq__closeControl",
+      "text": null,
+      "rect": {
+        "x": 1341,
+        "y": 55,
+        "w": 44,
+        "h": 44
+      },
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "rgb(245, 245, 245)",
+        "width": "44px",
+        "height": "44px",
+        "display": "block",
+        "flexDirection": "row",
+        "border": "0px none rgb(245, 245, 245)",
+        "overflow": "visible",
+        "overflowY": "visible",
+        "overflowX": "visible",
+        "position": "absolute",
+        "top": "12px",
+        "right": "12px",
+        "bottom": "757.594px",
+        "left": "1297.59px",
+        "zIndex": "8",
+        "opacity": "1",
+        "transition": "all",
+        "objectFit": "fill",
+        "textAlign": "start",
+        "flexShrink": "1"
+      },
+      "children": [
+        {
+          "tag": "a",
+          "cls": "work-detail-workspace-module__t2l3iq__backLink",
+          "text": null,
+          "rect": {
+            "x": 1341,
+            "y": 55,
+            "w": 44,
+            "h": 44
+          },
+          "styles": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+            "color": "rgb(245, 245, 245)",
+            "backgroundColor": "rgba(16, 16, 18, 0.85)",
+            "width": "44px",
+            "height": "44px",
+            "display": "inline-flex",
+            "flexDirection": "row",
+            "justifyContent": "center",
+            "alignItems": "center",
+            "borderRadius": "50%",
+            "border": "1px solid rgba(255, 255, 255, 0.08)",
+            "overflow": "visible",
+            "overflowY": "visible",
+            "overflowX": "visible",
+            "opacity": "1",
+            "transition": "background 0.16s, border-color 0.16s",
+            "cursor": "pointer",
+            "objectFit": "fill",
+            "backdropFilter": "blur(10px)",
+            "textAlign": "start",
+            "flexShrink": "1"
+          },
+          "children": [
+            {
+              "tag": "svg",
+              "cls": "[object SVGAnimatedString]",
+              "text": null,
+              "rect": {
+                "x": 1354,
+                "y": 68,
+                "w": 18,
+                "h": 18
+              },
+              "styles": {
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                "color": "rgb(245, 245, 245)",
+                "width": "18px",
+                "height": "18px",
+                "display": "block",
+                "flexDirection": "row",
+                "border": "0px none rgb(245, 245, 245)",
+                "overflow": "hidden",
+                "overflowY": "hidden",
+                "overflowX": "hidden",
+                "opacity": "1",
+                "transition": "all",
+                "cursor": "pointer",
+                "objectFit": "fill",
+                "textAlign": "start",
+                "flexShrink": "1"
+              },
+              "children": [
+                {
+                  "tag": "path",
+                  "cls": "[object SVGAnimatedString]",
+                  "text": null,
+                  "rect": {
+                    "x": 1358,
+                    "y": 73,
+                    "w": 9,
+                    "h": 9
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "display": "inline",
+                    "flexDirection": "row",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "cursor": "pointer",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  }
+                },
+                {
+                  "tag": "path",
+                  "cls": "[object SVGAnimatedString]",
+                  "text": null,
+                  "rect": {
+                    "x": 1358,
+                    "y": 73,
+                    "w": 9,
+                    "h": 9
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "display": "inline",
+                    "flexDirection": "row",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "cursor": "pointer",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "cls": "work-detail-workspace-module__t2l3iq__detailGrid",
+      "text": null,
+      "rect": {
+        "x": 43,
+        "y": 43,
+        "w": 1354,
+        "h": 814
+      },
+      "styles": {
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "rgb(245, 245, 245)",
+        "width": "1353.59px",
+        "height": "813.594px",
+        "display": "grid",
+        "flexDirection": "row",
+        "gap": "21.6px",
+        "gridTemplateColumns": "932.391px 399.594px",
+        "border": "0px none rgb(245, 245, 245)",
+        "overflow": "visible",
+        "overflowY": "visible",
+        "overflowX": "visible",
+        "opacity": "1",
+        "transition": "all",
+        "objectFit": "fill",
+        "textAlign": "start",
+        "flexShrink": "1"
+      },
+      "children": [
+        {
+          "tag": "section",
+          "cls": "work-detail-workspace-module__t2l3iq__workStage",
+          "text": null,
+          "rect": {
+            "x": 43,
+            "y": 43,
+            "w": 932,
+            "h": 814
+          },
+          "styles": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+            "color": "rgb(245, 245, 245)",
+            "backgroundColor": "rgb(8, 8, 8)",
+            "width": "932.391px",
+            "height": "813.594px",
+            "display": "block",
+            "flexDirection": "row",
+            "borderRadius": "24px",
+            "border": "1px solid rgba(255, 255, 255, 0.08)",
+            "overflow": "hidden auto",
+            "overflowX": "hidden",
+            "opacity": "1",
+            "transition": "--motdes-detail-scrollbar-thumb 0.22s ease-out",
+            "objectFit": "fill",
+            "textAlign": "start",
+            "flexShrink": "1"
+          },
+          "children": [
+            {
+              "tag": "section",
+              "cls": "work-detail-workspace-module__t2l3iq__mediaColumn",
+              "text": null,
+              "rect": {
+                "x": 44,
+                "y": 44,
+                "w": 930,
+                "h": 665
+              },
+              "styles": {
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                "color": "rgb(245, 245, 245)",
+                "backgroundColor": "rgb(16, 16, 18)",
+                "width": "930.391px",
+                "height": "664.562px",
+                "display": "block",
+                "flexDirection": "row",
+                "border": "0px none rgb(245, 245, 245)",
+                "overflow": "hidden",
+                "overflowY": "hidden",
+                "overflowX": "hidden",
+                "position": "relative",
+                "opacity": "1",
+                "transition": "all",
+                "objectFit": "fill",
+                "aspectRatio": "7 / 5",
+                "textAlign": "start",
+                "flexShrink": "1"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "cls": "work-detail-workspace-module__t2l3iq__mediaViewport",
+                  "text": null,
+                  "rect": {
+                    "x": 44,
+                    "y": 44,
+                    "w": 930,
+                    "h": 665
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "width": "930.391px",
+                    "height": "664.562px",
+                    "display": "block",
+                    "flexDirection": "row",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "hidden",
+                    "overflowY": "hidden",
+                    "overflowX": "hidden",
+                    "position": "relative",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "cls": "work-detail-workspace-module__t2l3iq__mediaTrack",
+                      "text": null,
+                      "rect": {
+                        "x": 44,
+                        "y": 44,
+                        "w": 930,
+                        "h": 665
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(245, 245, 245)",
+                        "width": "930.391px",
+                        "height": "664.562px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                        "transition": "transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1)",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "figure",
+                          "cls": "work-detail-workspace-module__t2l3iq__mediaFrame",
+                          "text": null,
+                          "rect": {
+                            "x": 44,
+                            "y": 44,
+                            "w": 930,
+                            "h": 665
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(245, 245, 245)",
+                            "backgroundColor": "rgb(16, 16, 18)",
+                            "width": "930.391px",
+                            "height": "664.562px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "hidden",
+                            "overflowY": "hidden",
+                            "overflowX": "hidden",
+                            "position": "relative",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "0"
+                          },
+                          "children": [
+                            {
+                              "tag": "video",
+                              "cls": "",
+                              "text": null,
+                              "rect": {
+                                "x": 44,
+                                "y": 44,
+                                "w": 930,
+                                "h": 665
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "930.391px",
+                                "height": "664.562px",
+                                "maxWidth": "100%",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "clip",
+                                "overflowY": "clip",
+                                "overflowX": "clip",
+                                "position": "absolute",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "contain",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "cls": "work-detail-workspace-module__t2l3iq__underPreview",
+              "text": null,
+              "rect": {
+                "x": 44,
+                "y": 709,
+                "w": 930,
+                "h": 365
+              },
+              "styles": {
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                "color": "rgb(245, 245, 245)",
+                "padding": "28px 32px 32px",
+                "width": "930.391px",
+                "height": "364.656px",
+                "display": "block",
+                "flexDirection": "row",
+                "overflow": "visible",
+                "overflowY": "visible",
+                "overflowX": "visible",
+                "opacity": "1",
+                "transition": "all",
+                "objectFit": "fill",
+                "textAlign": "start",
+                "flexShrink": "1"
+              },
+              "children": [
+                {
+                  "tag": "aside",
+                  "cls": "work-detail-workspace-module__t2l3iq__relatedColumn",
+                  "text": null,
+                  "rect": {
+                    "x": 76,
+                    "y": 738,
+                    "w": 866,
+                    "h": 304
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "width": "866.391px",
+                    "height": "303.656px",
+                    "display": "block",
+                    "flexDirection": "row",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "cls": "work-detail-workspace-module__t2l3iq__relatedHeading",
+                      "text": null,
+                      "rect": {
+                        "x": 76,
+                        "y": 738,
+                        "w": 866,
+                        "h": 36
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(245, 245, 245)",
+                        "margin": "0px 0px 14px",
+                        "width": "866.391px",
+                        "height": "36px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "justifyContent": "space-between",
+                        "alignItems": "center",
+                        "gap": "12px",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "h2",
+                          "cls": "",
+                          "text": "你可能还喜欢",
+                          "rect": {
+                            "x": 76,
+                            "y": 746,
+                            "w": 84,
+                            "h": 20
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "550",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(150, 150, 157)",
+                            "width": "84px",
+                            "height": "20px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(150, 150, 157)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          }
+                        },
+                        {
+                          "tag": "a",
+                          "cls": "work-detail-workspace-module__t2l3iq__relatedMore",
+                          "text": null,
+                          "rect": {
+                            "x": 874,
+                            "y": 738,
+                            "w": 69,
+                            "h": 36
+                          },
+                          "styles": {
+                            "fontSize": "12px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(170, 170, 176)",
+                            "width": "69px",
+                            "height": "36px",
+                            "display": "flex",
+                            "flexDirection": "row",
+                            "alignItems": "center",
+                            "gap": "7px",
+                            "border": "0px none rgb(170, 170, 176)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "span",
+                              "cls": "",
+                              "text": "浏览更多",
+                              "rect": {
+                                "x": 874,
+                                "y": 747,
+                                "w": 48,
+                                "h": 17
+                              },
+                              "styles": {
+                                "fontSize": "12px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(170, 170, 176)",
+                                "width": "48px",
+                                "height": "17px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(170, 170, 176)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "svg",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 929,
+                                "y": 749,
+                                "w": 14,
+                                "h": 14
+                              },
+                              "styles": {
+                                "fontSize": "12px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(170, 170, 176)",
+                                "width": "14px",
+                                "height": "14px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(170, 170, 176)",
+                                "overflow": "hidden",
+                                "overflowY": "hidden",
+                                "overflowX": "hidden",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "cls": "work-detail-workspace-module__t2l3iq__relatedTrack",
+                      "text": null,
+                      "rect": {
+                        "x": 76,
+                        "y": 788,
+                        "w": 866,
+                        "h": 254
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(245, 245, 245)",
+                        "width": "866.391px",
+                        "height": "253.656px",
+                        "display": "block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "position": "relative",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "div",
+                          "cls": "work-detail-workspace-module__t2l3iq__relatedList",
+                          "text": null,
+                          "rect": {
+                            "x": 76,
+                            "y": 788,
+                            "w": 866,
+                            "h": 254
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(245, 245, 245)",
+                            "padding": "0px 0px 5px",
+                            "width": "866.391px",
+                            "height": "253.656px",
+                            "display": "grid",
+                            "flexDirection": "row",
+                            "gap": "16px",
+                            "gridTemplateColumns": "278.125px 278.125px 278.125px 278.125px 278.125px 278.125px",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "auto hidden",
+                            "overflowY": "hidden",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "article",
+                              "cls": "work-detail-workspace-module__t2l3iq__relatedCard",
+                              "text": null,
+                              "rect": {
+                                "x": 76,
+                                "y": 788,
+                                "w": 278,
+                                "h": 249
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "278.125px",
+                                "height": "248.656px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "article",
+                              "cls": "work-detail-workspace-module__t2l3iq__relatedCard",
+                              "text": null,
+                              "rect": {
+                                "x": 370,
+                                "y": 788,
+                                "w": 278,
+                                "h": 249
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "278.125px",
+                                "height": "248.656px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "article",
+                              "cls": "work-detail-workspace-module__t2l3iq__relatedCard",
+                              "text": null,
+                              "rect": {
+                                "x": 664,
+                                "y": 788,
+                                "w": 278,
+                                "h": 249
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "278.125px",
+                                "height": "248.656px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "article",
+                              "cls": "work-detail-workspace-module__t2l3iq__relatedCard",
+                              "text": null,
+                              "rect": {
+                                "x": 959,
+                                "y": 788,
+                                "w": 278,
+                                "h": 249
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "278.125px",
+                                "height": "248.656px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "article",
+                              "cls": "work-detail-workspace-module__t2l3iq__relatedCard",
+                              "text": null,
+                              "rect": {
+                                "x": 1253,
+                                "y": 788,
+                                "w": 278,
+                                "h": 249
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "278.125px",
+                                "height": "248.656px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "article",
+                              "cls": "work-detail-workspace-module__t2l3iq__relatedCard",
+                              "text": null,
+                              "rect": {
+                                "x": 1547,
+                                "y": 788,
+                                "w": 278,
+                                "h": 249
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "278.125px",
+                                "height": "248.656px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "button",
+                          "cls": "work-detail-workspace-module__t2l3iq__relatedArrow",
+                          "text": null,
+                          "rect": {
+                            "x": 54,
+                            "y": 866,
+                            "w": 44,
+                            "h": 44
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(245, 245, 245)",
+                            "backgroundColor": "rgba(16, 16, 18, 0.85)",
+                            "width": "44px",
+                            "height": "44px",
+                            "display": "flex",
+                            "flexDirection": "row",
+                            "justifyContent": "center",
+                            "alignItems": "center",
+                            "borderRadius": "50%",
+                            "border": "1px solid rgba(255, 255, 255, 0.08)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "position": "absolute",
+                            "top": "99.8281px",
+                            "right": "844.391px",
+                            "bottom": "109.828px",
+                            "left": "-22px",
+                            "zIndex": "2",
+                            "opacity": "0.3",
+                            "transform": "matrix(1, 0, 0, 1, 0, -22)",
+                            "transition": "background 0.16s, border-color 0.16s",
+                            "cursor": "default",
+                            "objectFit": "fill",
+                            "backdropFilter": "blur(10px)",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "svg",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 67,
+                                "y": 879,
+                                "w": 18,
+                                "h": 18
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "18px",
+                                "height": "18px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "hidden",
+                                "overflowY": "hidden",
+                                "overflowX": "hidden",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "default",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "button",
+                          "cls": "work-detail-workspace-module__t2l3iq__relatedArrow",
+                          "text": null,
+                          "rect": {
+                            "x": 921,
+                            "y": 866,
+                            "w": 44,
+                            "h": 44
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(245, 245, 245)",
+                            "backgroundColor": "rgba(16, 16, 18, 0.85)",
+                            "width": "44px",
+                            "height": "44px",
+                            "display": "flex",
+                            "flexDirection": "row",
+                            "justifyContent": "center",
+                            "alignItems": "center",
+                            "borderRadius": "50%",
+                            "border": "1px solid rgba(255, 255, 255, 0.08)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "position": "absolute",
+                            "top": "99.8281px",
+                            "right": "-22px",
+                            "bottom": "109.828px",
+                            "left": "844.391px",
+                            "zIndex": "2",
+                            "opacity": "1",
+                            "transform": "matrix(1, 0, 0, 1, 0, -22)",
+                            "transition": "background 0.16s, border-color 0.16s",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "backdropFilter": "blur(10px)",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "svg",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 934,
+                                "y": 879,
+                                "w": 18,
+                                "h": 18
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "18px",
+                                "height": "18px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "hidden",
+                                "overflowY": "hidden",
+                                "overflowX": "hidden",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "aside",
+          "cls": "work-detail-workspace-module__t2l3iq__panelColumn",
+          "text": null,
+          "rect": {
+            "x": 997,
+            "y": 43,
+            "w": 400,
+            "h": 814
+          },
+          "styles": {
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+            "color": "rgb(245, 245, 245)",
+            "width": "399.594px",
+            "height": "813.594px",
+            "display": "block",
+            "flexDirection": "row",
+            "borderRadius": "24px",
+            "border": "1px solid rgba(255, 255, 255, 0.12)",
+            "boxShadow": "rgba(255, 255, 255, 0.06) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.9) 0px 30px 80px -30px",
+            "overflow": "hidden auto",
+            "overflowX": "hidden",
+            "opacity": "1",
+            "transition": "--motdes-detail-scrollbar-thumb 0.22s ease-out",
+            "objectFit": "fill",
+            "backgroundImage": "linear-gradient(160deg, rgb(28, 28, 28) 0%, rgb(17, 17, 17) 42%, rgb(14, 14, 14) 100%)",
+            "textAlign": "start",
+            "flexShrink": "1"
+          },
+          "children": [
+            {
+              "tag": "section",
+              "cls": "work-detail-workspace-module__t2l3iq__infoPanel",
+              "text": null,
+              "rect": {
+                "x": 998,
+                "y": 44,
+                "w": 398,
+                "h": 780
+              },
+              "styles": {
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                "color": "rgb(245, 245, 245)",
+                "padding": "32px 23.04px 36px",
+                "width": "397.594px",
+                "height": "779.875px",
+                "display": "block",
+                "flexDirection": "row",
+                "border": "0px none rgb(245, 245, 245)",
+                "overflow": "visible",
+                "overflowY": "visible",
+                "overflowX": "visible",
+                "opacity": "1",
+                "transition": "all",
+                "objectFit": "fill",
+                "textAlign": "start",
+                "flexShrink": "1"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "cls": "work-detail-workspace-module__t2l3iq__infoTopline",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 76,
+                    "w": 352,
+                    "h": 20
+                  },
+                  "styles": {
+                    "fontSize": "12px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "lineHeight": "18px",
+                    "color": "rgb(245, 245, 245)",
+                    "padding": "0px 34px 0px 0px",
+                    "width": "351.531px",
+                    "height": "20px",
+                    "display": "flex",
+                    "flexDirection": "row",
+                    "alignItems": "center",
+                    "gap": "10px",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__accessLabel",
+                      "text": "作品预览",
+                      "rect": {
+                        "x": 1021,
+                        "y": 77,
+                        "w": 60,
+                        "h": 18
+                      },
+                      "styles": {
+                        "fontSize": "12px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "18px",
+                        "color": "rgb(180, 180, 187)",
+                        "width": "60px",
+                        "height": "18px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "alignItems": "center",
+                        "gap": "9px",
+                        "border": "0px none rgb(180, 180, 187)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "h1",
+                  "cls": "work-detail-workspace-module__t2l3iq__infoTitle",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 116,
+                    "w": 352,
+                    "h": 33
+                  },
+                  "styles": {
+                    "fontSize": "28.8px",
+                    "fontWeight": "600",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "lineHeight": "33.408px",
+                    "letterSpacing": "-1.008px",
+                    "color": "rgb(245, 245, 245)",
+                    "margin": "20px 0px 0px",
+                    "width": "351.531px",
+                    "height": "33.3906px",
+                    "display": "block",
+                    "flexDirection": "row",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__titlePhrase",
+                      "text": "Chocolate",
+                      "rect": {
+                        "x": 1021,
+                        "y": 116,
+                        "w": 132,
+                        "h": 33
+                      },
+                      "styles": {
+                        "fontSize": "28.8px",
+                        "fontWeight": "600",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "33.408px",
+                        "letterSpacing": "-1.008px",
+                        "color": "rgb(245, 245, 245)",
+                        "width": "132.031px",
+                        "height": "33.3906px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__titlePhrase",
+                      "text": "Bars",
+                      "rect": {
+                        "x": 1159,
+                        "y": 116,
+                        "w": 59,
+                        "h": 33
+                      },
+                      "styles": {
+                        "fontSize": "28.8px",
+                        "fontWeight": "600",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "33.408px",
+                        "letterSpacing": "-1.008px",
+                        "color": "rgb(245, 245, 245)",
+                        "width": "58.9531px",
+                        "height": "33.3906px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "cls": "work-detail-workspace-module__t2l3iq__workMeta",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 164,
+                    "w": 352,
+                    "h": 21
+                  },
+                  "styles": {
+                    "fontSize": "12px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "lineHeight": "21px",
+                    "color": "rgb(168, 168, 174)",
+                    "margin": "14px 0px 0px",
+                    "width": "351.531px",
+                    "height": "21px",
+                    "display": "flex",
+                    "flexDirection": "row",
+                    "alignItems": "baseline",
+                    "gap": "6px 12px",
+                    "border": "0px none rgb(168, 168, 174)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__typeLabel",
+                      "text": "网页设计",
+                      "rect": {
+                        "x": 1021,
+                        "y": 164,
+                        "w": 48,
+                        "h": 21
+                      },
+                      "styles": {
+                        "fontSize": "12px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "21px",
+                        "color": "rgb(197, 197, 202)",
+                        "width": "48px",
+                        "height": "21px",
+                        "display": "block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(197, 197, 202)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "0"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "cls": "work-detail-workspace-module__t2l3iq__summary",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 197,
+                    "w": 352,
+                    "h": 53
+                  },
+                  "styles": {
+                    "fontSize": "15px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "lineHeight": "26.25px",
+                    "color": "rgb(168, 168, 174)",
+                    "margin": "12px 0px 0px",
+                    "width": "351.531px",
+                    "height": "52.5px",
+                    "display": "block",
+                    "flexDirection": "row",
+                    "border": "0px none rgb(168, 168, 174)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "Chocolate",
+                      "rect": {
+                        "x": 1021,
+                        "y": 197,
+                        "w": 70,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "69.7031px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "Bars",
+                      "rect": {
+                        "x": 1095,
+                        "y": 197,
+                        "w": 31,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "31.1719px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "网页",
+                      "rect": {
+                        "x": 1130,
+                        "y": 197,
+                        "w": 30,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "30px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "模板，",
+                      "rect": {
+                        "x": 1160,
+                        "y": 197,
+                        "w": 45,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "45px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "提供",
+                      "rect": {
+                        "x": 1205,
+                        "y": 197,
+                        "w": 30,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "30px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "完整预览、",
+                      "rect": {
+                        "x": 1235,
+                        "y": 197,
+                        "w": 75,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "75px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "原始",
+                      "rect": {
+                        "x": 1310,
+                        "y": 197,
+                        "w": 30,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "30px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "提示词与",
+                      "rect": {
+                        "x": 1021,
+                        "y": 223,
+                        "w": 60,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "60px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "HTML",
+                      "rect": {
+                        "x": 1085,
+                        "y": 223,
+                        "w": 40,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "39.7812px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    },
+                    {
+                      "tag": "span",
+                      "cls": "work-detail-workspace-module__t2l3iq__textPhrase",
+                      "text": "源码。",
+                      "rect": {
+                        "x": 1129,
+                        "y": 223,
+                        "w": 45,
+                        "h": 26
+                      },
+                      "styles": {
+                        "fontSize": "15px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "26.25px",
+                        "color": "rgb(168, 168, 174)",
+                        "width": "45px",
+                        "height": "26.25px",
+                        "maxWidth": "100%",
+                        "display": "inline-block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(168, 168, 174)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "cls": "work-detail-workspace-module__t2l3iq__primaryActions",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 273,
+                    "w": 352,
+                    "h": 106
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "margin": "24px 0px 0px",
+                    "width": "351.531px",
+                    "height": "106px",
+                    "display": "grid",
+                    "flexDirection": "row",
+                    "gap": "10px",
+                    "gridTemplateColumns": "351.531px",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "button",
+                      "cls": "work-detail-workspace-module__t2l3iq__copyButton",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 273,
+                        "w": 352,
+                        "h": 48
+                      },
+                      "styles": {
+                        "fontSize": "13px",
+                        "fontWeight": "500",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(238, 238, 240)",
+                        "padding": "8px 16px",
+                        "width": "351.531px",
+                        "height": "48px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                        "alignItems": "center",
+                        "gap": "8px",
+                        "borderRadius": "10px",
+                        "border": "1px solid rgba(255, 255, 255, 0.12)",
+                        "boxShadow": "rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "background 0.16s, color 0.16s",
+                        "cursor": "pointer",
+                        "objectFit": "fill",
+                        "backgroundImage": "linear-gradient(rgb(37, 37, 37), rgb(25, 25, 25))",
+                        "textAlign": "center",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "svg",
+                          "cls": "[object SVGAnimatedString]",
+                          "text": null,
+                          "rect": {
+                            "x": 1153,
+                            "y": 290,
+                            "w": 15,
+                            "h": 15
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "500",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(164, 118, 255)",
+                            "width": "15px",
+                            "height": "15px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(164, 118, 255)",
+                            "overflow": "hidden",
+                            "overflowY": "hidden",
+                            "overflowX": "hidden",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "center",
+                            "flexShrink": "0"
+                          },
+                          "children": [
+                            {
+                              "tag": "rect",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1158,
+                                "y": 295,
+                                "w": 9,
+                                "h": 9
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(164, 118, 255)",
+                                "width": "14px",
+                                "height": "14px",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(164, 118, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1154,
+                                "y": 291,
+                                "w": 9,
+                                "h": 9
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(164, 118, 255)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(164, 118, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "span",
+                          "cls": "",
+                          "text": "复制提示词",
+                          "rect": {
+                            "x": 1176,
+                            "y": 288,
+                            "w": 65,
+                            "h": 18
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "500",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(238, 238, 240)",
+                            "width": "65px",
+                            "height": "18px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(238, 238, 240)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "button",
+                      "cls": "work-detail-workspace-module__t2l3iq__copyButton",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 331,
+                        "w": 352,
+                        "h": 48
+                      },
+                      "styles": {
+                        "fontSize": "13px",
+                        "fontWeight": "500",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(238, 238, 240)",
+                        "padding": "8px 16px",
+                        "width": "351.531px",
+                        "height": "48px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                        "alignItems": "center",
+                        "gap": "8px",
+                        "borderRadius": "10px",
+                        "border": "1px solid rgba(255, 255, 255, 0.12)",
+                        "boxShadow": "rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "background 0.16s, color 0.16s",
+                        "cursor": "pointer",
+                        "objectFit": "fill",
+                        "backgroundImage": "linear-gradient(rgb(37, 37, 37), rgb(25, 25, 25))",
+                        "textAlign": "center",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "svg",
+                          "cls": "[object SVGAnimatedString]",
+                          "text": null,
+                          "rect": {
+                            "x": 1159,
+                            "y": 348,
+                            "w": 15,
+                            "h": 15
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "500",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(164, 118, 255)",
+                            "width": "15px",
+                            "height": "15px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(164, 118, 255)",
+                            "overflow": "hidden",
+                            "overflowY": "hidden",
+                            "overflowX": "hidden",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "center",
+                            "flexShrink": "0"
+                          },
+                          "children": [
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1171,
+                                "y": 353,
+                                "w": 3,
+                                "h": 5
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(164, 118, 255)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(164, 118, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1161,
+                                "y": 353,
+                                "w": 3,
+                                "h": 5
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(164, 118, 255)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(164, 118, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1165,
+                                "y": 350,
+                                "w": 3,
+                                "h": 10
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(164, 118, 255)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(164, 118, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "span",
+                          "cls": "",
+                          "text": "复制代码",
+                          "rect": {
+                            "x": 1182,
+                            "y": 346,
+                            "w": 52,
+                            "h": 18
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "500",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(238, 238, 240)",
+                            "width": "52px",
+                            "height": "18px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(238, 238, 240)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "cls": "work-detail-workspace-module__t2l3iq__downloadSlot",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 397,
+                    "w": 352,
+                    "h": 111
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "margin": "16px 0px 0px",
+                    "width": "351.531px",
+                    "height": "111px",
+                    "display": "block",
+                    "flexDirection": "row",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "section",
+                      "cls": "template-download-module__n971pG__root",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 397,
+                        "w": 352,
+                        "h": 111
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(245, 245, 245)",
+                        "margin": "18px 0px 0px",
+                        "width": "351.531px",
+                        "height": "111px",
+                        "display": "grid",
+                        "flexDirection": "row",
+                        "gap": "10px",
+                        "gridTemplateColumns": "351.531px",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "position": "relative",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "button",
+                          "cls": "download-action-module__qddYKa__action template-download-module__n971pG__button",
+                          "text": null,
+                          "rect": {
+                            "x": 1021,
+                            "y": 397,
+                            "w": 352,
+                            "h": 52
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "500",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(8, 8, 8)",
+                            "backgroundColor": "rgb(245, 245, 245)",
+                            "padding": "1px 18px",
+                            "width": "351.531px",
+                            "height": "52px",
+                            "maxWidth": "100%",
+                            "display": "flex",
+                            "flexDirection": "row",
+                            "justifyContent": "center",
+                            "alignItems": "center",
+                            "gap": "8px",
+                            "borderRadius": "999px",
+                            "border": "0px none rgb(8, 8, 8)",
+                            "overflow": "hidden",
+                            "overflowY": "hidden",
+                            "overflowX": "hidden",
+                            "position": "relative",
+                            "opacity": "1",
+                            "transition": "opacity 0.18s, background-color 0.18s",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "whiteSpace": "nowrap",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "span",
+                              "cls": "download-action-module__qddYKa__label",
+                              "text": "下载模板",
+                              "rect": {
+                                "x": 1179,
+                                "y": 414,
+                                "w": 52,
+                                "h": 18
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(8, 8, 8)",
+                                "width": "52px",
+                                "height": "18px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(8, 8, 8)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "transform 0.28s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "whiteSpace": "nowrap",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "span",
+                              "cls": "download-action-module__qddYKa__overlay",
+                              "text": null,
+                              "rect": {
+                                "x": 1069,
+                                "y": 397,
+                                "w": 352,
+                                "h": 52
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(255, 255, 255)",
+                                "width": "351.531px",
+                                "height": "52px",
+                                "display": "flex",
+                                "flexDirection": "row",
+                                "justifyContent": "center",
+                                "alignItems": "center",
+                                "gap": "8px",
+                                "border": "0px none rgb(255, 255, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "position": "absolute",
+                                "opacity": "0",
+                                "transform": "matrix(1, 0, 0, 1, 48, 0)",
+                                "transition": "transform 0.26s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "whiteSpace": "nowrap",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "cls": "template-download-module__n971pG__status",
+                          "text": "请先登录，再下载模板。",
+                          "rect": {
+                            "x": 1023,
+                            "y": 459,
+                            "w": 348,
+                            "h": 20
+                          },
+                          "styles": {
+                            "fontSize": "12px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "19.2px",
+                            "color": "rgb(168, 168, 174)",
+                            "margin": "0px 2px",
+                            "width": "347.531px",
+                            "height": "20px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(168, 168, 174)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          }
+                        },
+                        {
+                          "tag": "p",
+                          "cls": "template-download-module__n971pG__hint",
+                          "text": "登录后会回到当前作品页面。",
+                          "rect": {
+                            "x": 1023,
+                            "y": 489,
+                            "w": 348,
+                            "h": 19
+                          },
+                          "styles": {
+                            "fontSize": "11px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "17.6px",
+                            "color": "rgb(168, 168, 174)",
+                            "margin": "0px 2px",
+                            "width": "347.531px",
+                            "height": "19px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(168, 168, 174)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "cls": "work-detail-workspace-module__t2l3iq__secondaryActions",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 524,
+                    "w": 352,
+                    "h": 44
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "margin": "16px 0px 0px",
+                    "width": "351.531px",
+                    "height": "44px",
+                    "display": "grid",
+                    "flexDirection": "row",
+                    "alignItems": "center",
+                    "gap": "8px",
+                    "gridTemplateColumns": "44px 129.562px 161.969px",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "cls": "work-detail-workspace-module__t2l3iq__detailSave",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 524,
+                        "w": 44,
+                        "h": 44
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(245, 245, 245)",
+                        "width": "44px",
+                        "height": "44px",
+                        "display": "block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "div",
+                          "cls": "",
+                          "text": null,
+                          "rect": {
+                            "x": 1021,
+                            "y": 524,
+                            "w": 44,
+                            "h": 44
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(245, 245, 245)",
+                            "width": "44px",
+                            "height": "44px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "button",
+                              "cls": "save-button-module__tSu4gW__button",
+                              "text": null,
+                              "rect": {
+                                "x": 1021,
+                                "y": 524,
+                                "w": 44,
+                                "h": 44
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(197, 197, 202)",
+                                "backgroundColor": "rgb(20, 20, 21)",
+                                "width": "44px",
+                                "height": "44px",
+                                "display": "inline-grid",
+                                "flexDirection": "row",
+                                "alignItems": "center",
+                                "gridTemplateColumns": "42px",
+                                "borderRadius": "10px",
+                                "border": "1px solid rgba(255, 255, 255, 0.08)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "color 0.18s, background-color 0.18s, transform 0.18s",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "backdropFilter": "blur(14px)",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "button",
+                      "cls": "work-detail-workspace-module__t2l3iq__shareButton",
+                      "text": null,
+                      "rect": {
+                        "x": 1073,
+                        "y": 524,
+                        "w": 130,
+                        "h": 44
+                      },
+                      "styles": {
+                        "fontSize": "13px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(197, 197, 202)",
+                        "backgroundColor": "rgb(20, 20, 21)",
+                        "padding": "0px 10px",
+                        "width": "129.562px",
+                        "height": "44px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                        "alignItems": "center",
+                        "gap": "7px",
+                        "borderRadius": "10px",
+                        "border": "1px solid rgba(255, 255, 255, 0.08)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "background 0.16s, border-color 0.16s",
+                        "cursor": "pointer",
+                        "objectFit": "fill",
+                        "textAlign": "center",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "svg",
+                          "cls": "[object SVGAnimatedString]",
+                          "text": null,
+                          "rect": {
+                            "x": 1113,
+                            "y": 537,
+                            "w": 18,
+                            "h": 18
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(197, 197, 202)",
+                            "width": "18px",
+                            "height": "18px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(197, 197, 202)",
+                            "overflow": "hidden",
+                            "overflowY": "hidden",
+                            "overflowX": "hidden",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1120,
+                                "y": 539,
+                                "w": 9,
+                                "h": 10
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(197, 197, 202)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(197, 197, 202)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1114,
+                                "y": 544,
+                                "w": 9,
+                                "h": 10
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(197, 197, 202)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(197, 197, 202)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "span",
+                          "cls": "",
+                          "text": "分享",
+                          "rect": {
+                            "x": 1138,
+                            "y": 537,
+                            "w": 26,
+                            "h": 18
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(197, 197, 202)",
+                            "width": "26px",
+                            "height": "18px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(197, 197, 202)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "cls": "work-detail-workspace-module__t2l3iq__planLink",
+                      "text": null,
+                      "rect": {
+                        "x": 1211,
+                        "y": 524,
+                        "w": 162,
+                        "h": 44
+                      },
+                      "styles": {
+                        "fontSize": "13px",
+                        "fontWeight": "550",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(23, 23, 23)",
+                        "backgroundColor": "rgb(237, 237, 240)",
+                        "padding": "0px 12px",
+                        "width": "161.969px",
+                        "height": "44px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                        "alignItems": "center",
+                        "gap": "10px",
+                        "borderRadius": "10px",
+                        "border": "1px solid rgb(237, 237, 240)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "background 0.16s",
+                        "cursor": "pointer",
+                        "objectFit": "fill",
+                        "whiteSpace": "nowrap",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "svg",
+                          "cls": "[object SVGAnimatedString]",
+                          "text": null,
+                          "rect": {
+                            "x": 1314,
+                            "y": 538,
+                            "w": 16,
+                            "h": 16
+                          },
+                          "styles": {
+                            "fontSize": "13px",
+                            "fontWeight": "550",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(97, 0, 255)",
+                            "width": "16px",
+                            "height": "16px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(97, 0, 255)",
+                            "overflow": "hidden",
+                            "overflowY": "hidden",
+                            "overflowX": "hidden",
+                            "opacity": "1",
+                            "transition": "all",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "whiteSpace": "nowrap",
+                            "textAlign": "start",
+                            "flexShrink": "0"
+                          },
+                          "children": [
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1318,
+                                "y": 543,
+                                "w": 7,
+                                "h": 7
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "550",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(97, 0, 255)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(97, 0, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "whiteSpace": "nowrap",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "path",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1318,
+                                "y": 543,
+                                "w": 7,
+                                "h": 7
+                              },
+                              "styles": {
+                                "fontSize": "13px",
+                                "fontWeight": "550",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(97, 0, 255)",
+                                "display": "inline",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(97, 0, 255)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "whiteSpace": "nowrap",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "section",
+                  "cls": "work-build-links-module__Ig6vYW__root",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 592,
+                    "w": 352,
+                    "h": 196
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "color": "rgb(245, 245, 245)",
+                    "padding": "20px 0px 0px",
+                    "margin": "24px 0px 0px",
+                    "width": "351.531px",
+                    "height": "195.984px",
+                    "display": "block",
+                    "flexDirection": "row",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "cls": "work-build-links-module__Ig6vYW__heading",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 613,
+                        "w": 352,
+                        "h": 24
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(245, 245, 245)",
+                        "padding": "0px 8px",
+                        "width": "351.531px",
+                        "height": "23.7969px",
+                        "display": "flex",
+                        "flexDirection": "row",
+                        "justifyContent": "space-between",
+                        "alignItems": "baseline",
+                        "gap": "4px 12px",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "h2",
+                          "cls": "",
+                          "text": "AI 建站",
+                          "rect": {
+                            "x": 1029,
+                            "y": 613,
+                            "w": 44,
+                            "h": 24
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "23.8px",
+                            "color": "rgb(168, 168, 174)",
+                            "width": "44.3594px",
+                            "height": "23.7969px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(168, 168, 174)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          }
+                        },
+                        {
+                          "tag": "p",
+                          "cls": "",
+                          "text": "复制提示词后使用",
+                          "rect": {
+                            "x": 1253,
+                            "y": 613,
+                            "w": 112,
+                            "h": 24
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "23.8px",
+                            "color": "rgb(168, 168, 174)",
+                            "width": "112px",
+                            "height": "23.7969px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(168, 168, 174)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "cls": "work-build-links-module__Ig6vYW__links",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 645,
+                        "w": 352,
+                        "h": 143
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "color": "rgb(245, 245, 245)",
+                        "margin": "8px 0px 0px",
+                        "width": "351.531px",
+                        "height": "143.188px",
+                        "display": "grid",
+                        "flexDirection": "row",
+                        "gap": "4px",
+                        "gridTemplateColumns": "351.531px",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "a",
+                          "cls": "work-build-links-module__Ig6vYW__link",
+                          "text": null,
+                          "rect": {
+                            "x": 1021,
+                            "y": 645,
+                            "w": 352,
+                            "h": 70
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(245, 245, 245)",
+                            "padding": "10px 8px",
+                            "width": "351.531px",
+                            "height": "69.5938px",
+                            "display": "grid",
+                            "flexDirection": "row",
+                            "alignItems": "center",
+                            "gap": "12px",
+                            "gridTemplateColumns": "28px 267.531px 16px",
+                            "borderRadius": "8px",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "background 0.15s",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "span",
+                              "cls": "work-build-links-module__Ig6vYW__icon",
+                              "text": null,
+                              "rect": {
+                                "x": 1029,
+                                "y": 666,
+                                "w": 28,
+                                "h": 28
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "28px",
+                                "height": "28px",
+                                "display": "grid",
+                                "flexDirection": "row",
+                                "alignItems": "center",
+                                "gridTemplateColumns": "28px",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "span",
+                              "cls": "work-build-links-module__Ig6vYW__copy",
+                              "text": null,
+                              "rect": {
+                                "x": 1069,
+                                "y": 655,
+                                "w": 268,
+                                "h": 50
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "23.8px",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "267.531px",
+                                "height": "49.5938px",
+                                "display": "grid",
+                                "flexDirection": "row",
+                                "gap": "2px",
+                                "gridTemplateColumns": "267.531px",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "svg",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1349,
+                                "y": 672,
+                                "w": 16,
+                                "h": 16
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(168, 168, 174)",
+                                "width": "16px",
+                                "height": "16px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(168, 168, 174)",
+                                "overflow": "hidden",
+                                "overflowY": "hidden",
+                                "overflowX": "hidden",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "a",
+                          "cls": "work-build-links-module__Ig6vYW__link",
+                          "text": null,
+                          "rect": {
+                            "x": 1021,
+                            "y": 718,
+                            "w": 352,
+                            "h": 70
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "color": "rgb(245, 245, 245)",
+                            "padding": "10px 8px",
+                            "width": "351.531px",
+                            "height": "69.5938px",
+                            "display": "grid",
+                            "flexDirection": "row",
+                            "alignItems": "center",
+                            "gap": "12px",
+                            "gridTemplateColumns": "28px 267.531px 16px",
+                            "borderRadius": "8px",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "background 0.15s",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "span",
+                              "cls": "work-build-links-module__Ig6vYW__icon",
+                              "text": null,
+                              "rect": {
+                                "x": 1029,
+                                "y": 739,
+                                "w": 28,
+                                "h": 28
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "28px",
+                                "height": "28px",
+                                "display": "grid",
+                                "flexDirection": "row",
+                                "alignItems": "center",
+                                "gridTemplateColumns": "28px",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "span",
+                              "cls": "work-build-links-module__Ig6vYW__copy",
+                              "text": null,
+                              "rect": {
+                                "x": 1069,
+                                "y": 728,
+                                "w": 268,
+                                "h": 50
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "23.8px",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "267.531px",
+                                "height": "49.5938px",
+                                "display": "grid",
+                                "flexDirection": "row",
+                                "gap": "2px",
+                                "gridTemplateColumns": "267.531px",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "svg",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1349,
+                                "y": 745,
+                                "w": 16,
+                                "h": 16
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "color": "rgb(168, 168, 174)",
+                                "width": "16px",
+                                "height": "16px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(168, 168, 174)",
+                                "overflow": "hidden",
+                                "overflowY": "hidden",
+                                "overflowX": "hidden",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "cls": "work-detail-workspace-module__t2l3iq__guidePanel",
+              "text": null,
+              "rect": {
+                "x": 998,
+                "y": 824,
+                "w": 398,
+                "h": 825
+              },
+              "styles": {
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                "color": "rgb(245, 245, 245)",
+                "padding": "0px 23.04px 28px",
+                "width": "397.594px",
+                "height": "825.188px",
+                "display": "block",
+                "flexDirection": "row",
+                "border": "0px none rgb(245, 245, 245)",
+                "overflow": "visible",
+                "overflowY": "visible",
+                "overflowX": "visible",
+                "opacity": "1",
+                "transition": "all",
+                "objectFit": "fill",
+                "textAlign": "start",
+                "flexShrink": "1"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "cls": "work-usage-guide-module__Dm59_a__root",
+                  "text": null,
+                  "rect": {
+                    "x": 1021,
+                    "y": 861,
+                    "w": 352,
+                    "h": 760
+                  },
+                  "styles": {
+                    "fontSize": "14px",
+                    "fontWeight": "400",
+                    "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                    "lineHeight": "24.5px",
+                    "color": "rgb(245, 245, 245)",
+                    "width": "351.531px",
+                    "height": "760.188px",
+                    "display": "grid",
+                    "flexDirection": "row",
+                    "gap": "32px",
+                    "gridTemplateColumns": "351.531px",
+                    "border": "0px none rgb(245, 245, 245)",
+                    "overflow": "visible",
+                    "overflowY": "visible",
+                    "overflowX": "visible",
+                    "opacity": "1",
+                    "transition": "all",
+                    "objectFit": "fill",
+                    "textAlign": "start",
+                    "flexShrink": "1"
+                  },
+                  "children": [
+                    {
+                      "tag": "section",
+                      "cls": "work-usage-guide-module__Dm59_a__guideBox",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 861,
+                        "w": 352,
+                        "h": 267
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "24.5px",
+                        "color": "rgb(245, 245, 245)",
+                        "backgroundColor": "rgb(16, 16, 16)",
+                        "padding": "16px 18px 18px",
+                        "width": "351.531px",
+                        "height": "267.188px",
+                        "display": "block",
+                        "flexDirection": "row",
+                        "borderRadius": "12px",
+                        "border": "1px solid rgba(255, 255, 255, 0.08)",
+                        "overflow": "hidden",
+                        "overflowY": "hidden",
+                        "overflowX": "hidden",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "header",
+                          "cls": "work-usage-guide-module__Dm59_a__sectionHeader",
+                          "text": null,
+                          "rect": {
+                            "x": 1040,
+                            "y": 878,
+                            "w": 314,
+                            "h": 53
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "24.5px",
+                            "color": "rgb(245, 245, 245)",
+                            "margin": "0px 0px 32px",
+                            "width": "313.531px",
+                            "height": "53.1875px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "div",
+                              "cls": "work-usage-guide-module__Dm59_a__guideHeading",
+                              "text": null,
+                              "rect": {
+                                "x": 1040,
+                                "y": 878,
+                                "w": 314,
+                                "h": 24
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "313.531px",
+                                "height": "24px",
+                                "display": "flex",
+                                "flexDirection": "row",
+                                "justifyContent": "space-between",
+                                "alignItems": "center",
+                                "gap": "6px 16px",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "p",
+                              "cls": "",
+                              "text": "从提示词到网页上线",
+                              "rect": {
+                                "x": 1040,
+                                "y": 906,
+                                "w": 314,
+                                "h": 25
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "25.2px",
+                                "color": "rgb(170, 170, 170)",
+                                "margin": "4px 0px 0px",
+                                "width": "313.531px",
+                                "height": "25.1875px",
+                                "maxWidth": "680px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(170, 170, 170)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "cls": "work-usage-guide-module__Dm59_a__stepsViewport",
+                          "text": null,
+                          "rect": {
+                            "x": 1040,
+                            "y": 963,
+                            "w": 314,
+                            "h": 112
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "24.5px",
+                            "color": "rgb(245, 245, 245)",
+                            "margin": "14px 0px 0px",
+                            "width": "313.531px",
+                            "height": "112px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "hidden",
+                            "overflowY": "hidden",
+                            "overflowX": "hidden",
+                            "position": "relative",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "ol",
+                              "cls": "work-usage-guide-module__Dm59_a__steps",
+                              "text": null,
+                              "rect": {
+                                "x": 1040,
+                                "y": 963,
+                                "w": 314,
+                                "h": 253
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "width": "313.531px",
+                                "height": "252.5px",
+                                "display": "grid",
+                                "flexDirection": "row",
+                                "gap": "22px",
+                                "gridTemplateColumns": "313.531px",
+                                "border": "0px none rgb(245, 245, 245)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "button",
+                          "cls": "work-usage-guide-module__Dm59_a__expandButton",
+                          "text": null,
+                          "rect": {
+                            "x": 1022,
+                            "y": 1083,
+                            "w": 350,
+                            "h": 44
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "500",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "24.5px",
+                            "color": "rgb(198, 198, 198)",
+                            "padding": "8px 12px",
+                            "margin": "8px -18px -18px",
+                            "width": "349.531px",
+                            "height": "44px",
+                            "display": "flex",
+                            "flexDirection": "row",
+                            "justifyContent": "center",
+                            "alignItems": "center",
+                            "gap": "7px",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "color 0.15s, background 0.15s",
+                            "cursor": "pointer",
+                            "objectFit": "fill",
+                            "textAlign": "center",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "span",
+                              "cls": "",
+                              "text": "展开全部步骤",
+                              "rect": {
+                                "x": 1143,
+                                "y": 1094,
+                                "w": 84,
+                                "h": 25
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(198, 198, 198)",
+                                "width": "84px",
+                                "height": "24.5px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(198, 198, 198)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "svg",
+                              "cls": "[object SVGAnimatedString]",
+                              "text": null,
+                              "rect": {
+                                "x": 1234,
+                                "y": 1098,
+                                "w": 16,
+                                "h": 16
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "500",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(198, 198, 198)",
+                                "width": "16px",
+                                "height": "16px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "border": "0px none rgb(198, 198, 198)",
+                                "overflow": "hidden",
+                                "overflowY": "hidden",
+                                "overflowX": "hidden",
+                                "opacity": "1",
+                                "transition": "all",
+                                "cursor": "pointer",
+                                "objectFit": "fill",
+                                "textAlign": "center",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "section",
+                      "cls": "work-usage-guide-module__Dm59_a__faq",
+                      "text": null,
+                      "rect": {
+                        "x": 1021,
+                        "y": 1160,
+                        "w": 352,
+                        "h": 461
+                      },
+                      "styles": {
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                        "lineHeight": "24.5px",
+                        "color": "rgb(245, 245, 245)",
+                        "width": "351.531px",
+                        "height": "461px",
+                        "display": "block",
+                        "flexDirection": "row",
+                        "border": "0px none rgb(245, 245, 245)",
+                        "overflow": "visible",
+                        "overflowY": "visible",
+                        "overflowX": "visible",
+                        "opacity": "1",
+                        "transition": "all",
+                        "objectFit": "fill",
+                        "textAlign": "start",
+                        "flexShrink": "1"
+                      },
+                      "children": [
+                        {
+                          "tag": "h2",
+                          "cls": "",
+                          "text": "常见问题",
+                          "rect": {
+                            "x": 1021,
+                            "y": 1160,
+                            "w": 352,
+                            "h": 21
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "550",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "21px",
+                            "color": "rgb(150, 150, 157)",
+                            "width": "351.531px",
+                            "height": "21px",
+                            "display": "block",
+                            "flexDirection": "row",
+                            "border": "0px none rgb(150, 150, 157)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          }
+                        },
+                        {
+                          "tag": "div",
+                          "cls": "work-usage-guide-module__Dm59_a__questions",
+                          "text": null,
+                          "rect": {
+                            "x": 1021,
+                            "y": 1197,
+                            "w": 352,
+                            "h": 424
+                          },
+                          "styles": {
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                            "lineHeight": "24.5px",
+                            "color": "rgb(245, 245, 245)",
+                            "margin": "16px 0px 0px",
+                            "width": "351.531px",
+                            "height": "424px",
+                            "display": "grid",
+                            "flexDirection": "row",
+                            "gap": "8px",
+                            "gridTemplateColumns": "351.531px",
+                            "border": "0px none rgb(245, 245, 245)",
+                            "overflow": "visible",
+                            "overflowY": "visible",
+                            "overflowX": "visible",
+                            "opacity": "1",
+                            "transition": "all",
+                            "objectFit": "fill",
+                            "textAlign": "start",
+                            "flexShrink": "1"
+                          },
+                          "children": [
+                            {
+                              "tag": "details",
+                              "cls": "work-usage-guide-module__Dm59_a__question",
+                              "text": null,
+                              "rect": {
+                                "x": 1021,
+                                "y": 1197,
+                                "w": 352,
+                                "h": 64
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "backgroundColor": "rgb(10, 10, 10)",
+                                "width": "351.531px",
+                                "height": "64px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "borderRadius": "12px",
+                                "border": "1px solid rgba(255, 255, 255, 0.08)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "details",
+                              "cls": "work-usage-guide-module__Dm59_a__question",
+                              "text": null,
+                              "rect": {
+                                "x": 1021,
+                                "y": 1269,
+                                "w": 352,
+                                "h": 64
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "backgroundColor": "rgb(10, 10, 10)",
+                                "width": "351.531px",
+                                "height": "64px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "borderRadius": "12px",
+                                "border": "1px solid rgba(255, 255, 255, 0.08)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "details",
+                              "cls": "work-usage-guide-module__Dm59_a__question",
+                              "text": null,
+                              "rect": {
+                                "x": 1021,
+                                "y": 1341,
+                                "w": 352,
+                                "h": 64
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "backgroundColor": "rgb(10, 10, 10)",
+                                "width": "351.531px",
+                                "height": "64px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "borderRadius": "12px",
+                                "border": "1px solid rgba(255, 255, 255, 0.08)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "details",
+                              "cls": "work-usage-guide-module__Dm59_a__question",
+                              "text": null,
+                              "rect": {
+                                "x": 1021,
+                                "y": 1413,
+                                "w": 352,
+                                "h": 64
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "backgroundColor": "rgb(10, 10, 10)",
+                                "width": "351.531px",
+                                "height": "64px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "borderRadius": "12px",
+                                "border": "1px solid rgba(255, 255, 255, 0.08)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "details",
+                              "cls": "work-usage-guide-module__Dm59_a__question",
+                              "text": null,
+                              "rect": {
+                                "x": 1021,
+                                "y": 1485,
+                                "w": 352,
+                                "h": 64
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "backgroundColor": "rgb(10, 10, 10)",
+                                "width": "351.531px",
+                                "height": "64px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "borderRadius": "12px",
+                                "border": "1px solid rgba(255, 255, 255, 0.08)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            },
+                            {
+                              "tag": "details",
+                              "cls": "work-usage-guide-module__Dm59_a__question",
+                              "text": null,
+                              "rect": {
+                                "x": 1021,
+                                "y": 1557,
+                                "w": 352,
+                                "h": 64
+                              },
+                              "styles": {
+                                "fontSize": "14px",
+                                "fontWeight": "400",
+                                "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+                                "lineHeight": "24.5px",
+                                "color": "rgb(245, 245, 245)",
+                                "backgroundColor": "rgb(10, 10, 10)",
+                                "width": "351.531px",
+                                "height": "64px",
+                                "display": "block",
+                                "flexDirection": "row",
+                                "borderRadius": "12px",
+                                "border": "1px solid rgba(255, 255, 255, 0.08)",
+                                "overflow": "visible",
+                                "overflowY": "visible",
+                                "overflowX": "visible",
+                                "opacity": "1",
+                                "transition": "all",
+                                "objectFit": "fill",
+                                "textAlign": "start",
+                                "flexShrink": "1"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "cls": "work-detail-workspace-module__t2l3iq__toast",
+      "text": null,
+      "rect": {
+        "x": 1380,
+        "y": 862,
+        "w": 36,
+        "h": 24
+      },
+      "styles": {
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "fontFamily": "EraGeist, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+        "color": "rgb(17, 17, 17)",
+        "backgroundColor": "rgb(243, 242, 245)",
+        "padding": "12px 18px",
+        "width": "36px",
+        "height": "24px",
+        "maxWidth": "1392px",
+        "display": "block",
+        "flexDirection": "row",
+        "borderRadius": "999px",
+        "border": "0px none rgb(17, 17, 17)",
+        "overflow": "visible",
+        "overflowY": "visible",
+        "overflowX": "visible",
+        "position": "fixed",
+        "top": "852px",
+        "right": "24px",
+        "bottom": "24px",
+        "left": "1380px",
+        "zIndex": "10",
+        "opacity": "0",
+        "transform": "matrix(1, 0, 0, 1, 0, 10)",
+        "transition": "opacity 0.16s, transform 0.16s",
+        "objectFit": "fill",
+        "textAlign": "start",
+        "flexShrink": "1"
+      }
+    }
+  ]
+}

@@ -1,17 +1,7 @@
 <template>
   <div class="home">
-    <!-- Hero -->
-    <section class="hero" :style="heroStyle">
-      <div class="hero-inner">
-        <h1 class="hero-title">红岩·非遗数字方舟</h1>
-        <RedRibbon :width="300" />
-        <p class="hero-slogan">以非遗为舟，载红岩精神 · 以 AI 为桥，跨时空对话</p>
-        <div class="hero-cta">
-          <router-link to="/ai-dream/xiaolubu"><button class="btn btn-primary">与小萝卜头对话</button></router-link>
-          <router-link to="/plaza"><button class="btn btn-outline">逛共创广场</button></router-link>
-        </div>
-      </div>
-    </section>
+    <!-- Hero：方舟工作台（结构/交互对齐 motdes 参考页，内容为红岩主题） -->
+    <HeroWorkspace />
 
     <div class="page-container">
       <!-- 数据看板 -->
@@ -60,24 +50,17 @@ import { computed, onMounted, onBeforeUnmount, ref, nextTick } from 'vue'
 import { useDataStore } from '@/stores/data'
 import { useWorksStore } from '@/stores/works'
 import { heat } from '@/utils/heat'
-import { img, FALLBACK } from '@/utils/assets'
+import { img } from '@/utils/assets'
 import echarts from '@/utils/echarts'
 import SectionTitle from '@/components/common/SectionTitle.vue'
-import RedRibbon from '@/components/common/RedRibbon.vue'
 import Marquee from '@/components/common/Marquee.vue'
 import StateViews from '@/components/common/StateViews.vue'
+import HeroWorkspace from '@/components/home/HeroWorkspace.vue'
 
 const dataStore = useDataStore()
 const worksStore = useWorksStore()
 const chartRef = ref(null)
 let chart = null
-
-// hero 背景图尚未提供（Task 5 取消，用户后续自供）：缺失时仅保留渐变底，
-// 图片到位后由 img() 解析为真实 URL 自动生效，避免 CSS 直接引 url() 造成构建失败。
-const heroImg = img('assets/img/home/hero.webp')
-const heroStyle = heroImg !== FALLBACK
-  ? { backgroundImage: `linear-gradient(rgba(36, 64, 51, 0.92), rgba(36, 64, 51, 0.88)), url('${heroImg}')` }
-  : {}
 
 const statCards = computed(() => [
   { label: '红岩相关非遗项目', value: dataStore.intangible.length + ' 项' },
@@ -127,10 +110,6 @@ onBeforeUnmount(() => chart && chart.dispose())
 </script>
 
 <style scoped>
-.hero { background: linear-gradient(rgba(36, 64, 51, 0.92), rgba(36, 64, 51, 0.88)) center/cover; padding: 4.5rem 1rem; text-align: center; }
-.hero-title { font-size: var(--fs-hero); color: #F7F2E9; letter-spacing: 0.12em; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
-.hero-slogan { color: var(--gold); margin: 0.5rem 0 1.5rem; letter-spacing: 0.08em; }
-.hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-grid); margin-bottom: var(--gap-grid); }
 .stat-card { text-align: center; }
 .stat-num { font-family: var(--font-title); font-size: 2rem; color: var(--red-primary); }

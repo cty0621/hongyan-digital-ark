@@ -1,0 +1,24 @@
+[
+  {
+    "tag": "aside",
+    "cls": "work-detail-workspace-module__t2l3iq__panelColumn",
+    "clientH": 812,
+    "scrollH": 1605,
+    "x": 997,
+    "y": 43,
+    "w": 400,
+    "overflowY": "auto",
+    "position": "static"
+  },
+  {
+    "tag": "section",
+    "cls": "work-detail-workspace-module__t2l3iq__workStage",
+    "clientH": 812,
+    "scrollH": 1029,
+    "x": 43,
+    "y": 43,
+    "w": 932,
+    "overflowY": "auto",
+    "position": "static"
+  }
+]

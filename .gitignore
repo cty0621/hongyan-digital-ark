@@ -6,3 +6,6 @@ server/.env
 Thumbs.db
 ~$*.docx
 .superpowers/sdd/review-*.diff
+.tools/
+docs/research/motdes/page.html
+docs/research/motdes/shots/*.png

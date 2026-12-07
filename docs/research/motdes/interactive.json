@@ -1,0 +1,299 @@
+[
+  {
+    "tag": "a",
+    "cls": "era-brand",
+    "text": "",
+    "href": "/",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "发现作品",
+    "href": "/",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "精选设计",
+    "href": "/featured",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "UI 组件",
+    "href": "/components#/get-started/index",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "AI 学习",
+    "href": "/learn",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "喜欢的模版",
+    "href": "/saved",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "",
+    "href": "/contact",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "",
+    "href": "/",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "发现作品",
+    "href": "/",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "精选设计",
+    "href": "/featured",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "",
+    "text": "喜欢的模版",
+    "href": "/saved",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__backLink",
+    "text": "",
+    "href": "/",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedMore",
+    "text": "浏览更多",
+    "href": "/works?type=site",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+    "text": "",
+    "href": "/works/work-296bfd487b6e4f419a11351de3548e5d?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedTitle",
+    "text": "GTA VI Vice City 互动网页",
+    "href": "/works/work-296bfd487b6e4f419a11351de3548e5d?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+    "text": "",
+    "href": "/works/work-b6ba0aaf2a3541508756f21a5a84aba6?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedTitle",
+    "text": "Calder Venn 法律事务所互动网页",
+    "href": "/works/work-b6ba0aaf2a3541508756f21a5a84aba6?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+    "text": "",
+    "href": "/works/work-1a72a29176254ea2b6b5bc49fce83a59?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedTitle",
+    "text": "Curve Reel 弧形产品卡片轮播区块",
+    "href": "/works/work-1a72a29176254ea2b6b5bc49fce83a59?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+    "text": "",
+    "href": "/works/work-a3e52ac4f90744a7825f1285d50dbb28?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedTitle",
+    "text": "Boarding Pass 登机牌叠卡定价区块",
+    "href": "/works/work-a3e52ac4f90744a7825f1285d50dbb28?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+    "text": "",
+    "href": "/works/work-5b7eaefab67447e4ae9c9ba6c19c3a29?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedTitle",
+    "text": "Chalk Trail 粉笔小径影片展示区块",
+    "href": "/works/work-5b7eaefab67447e4ae9c9ba6c19c3a29?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+    "text": "",
+    "href": "/works/work-bd1c9b243d0240d89c16cd6841f83078?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__relatedTitle",
+    "text": "Gilded Frame 镀金画框互动影片区块",
+    "href": "/works/work-bd1c9b243d0240d89c16cd6841f83078?returnTo=%2F",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "button",
+    "cls": "work-detail-workspace-module__t2l3iq__copyButton",
+    "text": "复制提示词",
+    "href": null,
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "button",
+    "cls": "work-detail-workspace-module__t2l3iq__copyButton",
+    "text": "复制代码",
+    "href": null,
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "button",
+    "cls": "download-action-module__qddYKa__action template-download-module__n971pG__button",
+    "text": "下载模板下载模板",
+    "href": null,
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "button",
+    "cls": "work-detail-workspace-module__t2l3iq__shareButton",
+    "text": "分享",
+    "href": null,
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-detail-workspace-module__t2l3iq__planLink",
+    "text": "了解 Pro",
+    "href": "/plans",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-build-links-module__Ig6vYW__link",
+    "text": "在 Manus 中创建通用 AI 智能体",
+    "href": "https://manus.im/app",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "a",
+    "cls": "work-build-links-module__Ig6vYW__link",
+    "text": "在 AI Studio 中创建使用 Gemini 构建应用",
+    "href": "https://aistudio.google.com/apps",
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  },
+  {
+    "tag": "button",
+    "cls": "work-usage-guide-module__Dm59_a__expandButton",
+    "text": "展开全部步骤",
+    "href": null,
+    "role": null,
+    "ariaPressed": null,
+    "ariaCurrent": null
+  }
+]

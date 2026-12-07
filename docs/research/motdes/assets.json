@@ -1,0 +1,284 @@
+{
+  "images": [
+    {
+      "src": "https://motdes.com/brand/motdes-mark-light.png",
+      "alt": "",
+      "nw": 250,
+      "nh": 250,
+      "rect": {
+        "x": 17,
+        "y": 17,
+        "w": 38,
+        "h": 38
+      },
+      "position": "static",
+      "zIndex": "auto",
+      "objectFit": "contain",
+      "parentCls": "era-logo",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://motdes.com/brand/motdes-mark-light.png",
+      "alt": "",
+      "nw": 250,
+      "nh": 250,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "position": "static",
+      "zIndex": "auto",
+      "objectFit": "contain",
+      "parentCls": "era-logo",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/296bfd48-7b6e-4f41-9a11-351de3548e5d/cover-32bc6423-8ca8-4d86-be29-4e22e0c51949.png?width=480&",
+      "alt": "",
+      "nw": 480,
+      "nh": 360,
+      "rect": {
+        "x": 24,
+        "y": 100,
+        "w": 448,
+        "h": 376
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/b6ba0aaf-2a35-4150-8756-f21a5a84aba6/cover-350e702a-9cbe-432c-aad8-ed3399eb43b8.png?width=480&",
+      "alt": "",
+      "nw": 480,
+      "nh": 360,
+      "rect": {
+        "x": 496,
+        "y": 100,
+        "w": 448,
+        "h": 376
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/1a72a291-7625-4ea2-b6b5-bc49fce83a59/cover-75d887b7-6e07-4eb7-ad35-be812d998145.png?width=480&",
+      "alt": "",
+      "nw": 480,
+      "nh": 360,
+      "rect": {
+        "x": 968,
+        "y": 100,
+        "w": 448,
+        "h": 376
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/a3e52ac4-f907-44a7-825f-1285d50dbb28/cover-45247090-0072-40af-b227-98ae30298b29.png?width=480&",
+      "alt": "",
+      "nw": 480,
+      "nh": 360,
+      "rect": {
+        "x": 24,
+        "y": 500,
+        "w": 448,
+        "h": 376
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/5b7eaefa-b674-47e4-ae9c-9ba6c19c3a29/cover-ce1c2ce2-d618-48f6-88ae-a9b4d9bf8313.png?width=480&",
+      "alt": "",
+      "nw": 480,
+      "nh": 360,
+      "rect": {
+        "x": 496,
+        "y": 500,
+        "w": 448,
+        "h": 376
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/bd1c9b24-3d02-40d8-9c16-cd6841f83078/cover-ffdd580a-a265-442f-b6ec-717a4106a0e7.png?width=480&",
+      "alt": "",
+      "nw": 480,
+      "nh": 360,
+      "rect": {
+        "x": 968,
+        "y": 500,
+        "w": 448,
+        "h": 376
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/296bfd48-7b6e-4f41-9a11-351de3548e5d/cover-32bc6423-8ca8-4d86-be29-4e22e0c51949.png?width=768&",
+      "alt": "Vice City 夜色中的 GTA VI 互动网页首屏",
+      "nw": 768,
+      "nh": 576,
+      "rect": {
+        "x": 77,
+        "y": 789,
+        "w": 276,
+        "h": 197
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/b6ba0aaf-2a35-4150-8756-f21a5a84aba6/cover-350e702a-9cbe-432c-aad8-ed3399eb43b8.png?width=768&",
+      "alt": "Calder Venn 法律事务所互动网页 作品封面",
+      "nw": 768,
+      "nh": 576,
+      "rect": {
+        "x": 371,
+        "y": 789,
+        "w": 276,
+        "h": 197
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/1a72a291-7625-4ea2-b6b5-bc49fce83a59/cover-75d887b7-6e07-4eb7-ad35-be812d998145.png?width=768&",
+      "alt": "Curve Reel 弧形产品卡片轮播区块 作品封面",
+      "nw": 768,
+      "nh": 576,
+      "rect": {
+        "x": 665,
+        "y": 789,
+        "w": 276,
+        "h": 197
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/a3e52ac4-f907-44a7-825f-1285d50dbb28/cover-45247090-0072-40af-b227-98ae30298b29.png?width=768&",
+      "alt": "Boarding Pass 登机牌叠卡定价区块 作品封面",
+      "nw": 768,
+      "nh": 576,
+      "rect": {
+        "x": 960,
+        "y": 789,
+        "w": 276,
+        "h": 197
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/5b7eaefa-b674-47e4-ae9c-9ba6c19c3a29/cover-ce1c2ce2-d618-48f6-88ae-a9b4d9bf8313.png?width=768&",
+      "alt": "Chalk Trail 粉笔小径影片展示区块 作品封面",
+      "nw": 768,
+      "nh": 576,
+      "rect": {
+        "x": 1254,
+        "y": 789,
+        "w": 276,
+        "h": 197
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://api.motdes.com/storage/v1/render/image/public/asset-media/bd1c9b24-3d02-40d8-9c16-cd6841f83078/cover-ffdd580a-a265-442f-b6ec-717a4106a0e7.png?width=768&",
+      "alt": "Gilded Frame 镀金画框互动影片区块 作品封面",
+      "nw": 768,
+      "nh": 576,
+      "rect": {
+        "x": 1548,
+        "y": 789,
+        "w": 276,
+        "h": 197
+      },
+      "position": "absolute",
+      "zIndex": "auto",
+      "objectFit": "cover",
+      "parentCls": "work-detail-workspace-module__t2l3iq__relatedMedia",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://motdes.com/_next/image?url=%2Fbrands%2Fmanus-white.png&w=48&q=75&dpl=tencent-desktopdance-plugin-20261206-r1",
+      "alt": "",
+      "nw": 32,
+      "nh": 32,
+      "rect": {
+        "x": 1031,
+        "y": 668,
+        "w": 24,
+        "h": 24
+      },
+      "position": "static",
+      "zIndex": "auto",
+      "objectFit": "contain",
+      "parentCls": "work-build-links-module__Ig6vYW__icon",
+      "siblingsImgs": 1
+    },
+    {
+      "src": "https://motdes.com/_next/image?url=%2Fbrands%2Fgoogle-ai-studio.png&w=48&q=75&dpl=tencent-desktopdance-plugin-20261206-r1",
+      "alt": "",
+      "nw": 32,
+      "nh": 32,
+      "rect": {
+        "x": 1031,
+        "y": 741,
+        "w": 24,
+        "h": 24
+      },
+      "position": "static",
+      "zIndex": "auto",
+      "objectFit": "contain",
+      "parentCls": "work-build-links-module__Ig6vYW__icon",
+      "siblingsImgs": 1
+    }
+  ],
+  "videos": [
+    {
+      "src": "https://api.motdes.com/storage/v1/object/public/asset-media/66141bc4-a2be-486b-8f65-b5a2183d16be/preview-b7dd2671-381a-4",
+      "autoplay": false,
+      "loop": true,
+      "muted": true
+    }
+  ]
+}

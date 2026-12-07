@@ -1,0 +1,56 @@
+{
+  "pageH": 900,
+  "sections": [
+    {
+      "tag": "div",
+      "cls": "route-transition-module__TEKMMW__entry module-entry-module__STfvOW__entry",
+      "heading": null,
+      "text": "你可能还喜欢浏览更多GTA VI Vice City 互动网页网页设计Calder Venn 法律事务所互动网页网页设计Curve Reel 弧形产品卡片轮播区块网页设计Boarding Pass 登",
+      "y": 0,
+      "h": 820,
+      "w": 1328,
+      "position": "static",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImage": "none",
+      "animation": "module-entry-module__STfvOW__module-enter",
+      "transform": "none",
+      "overflow": "visible",
+      "overflowY": "visible"
+    },
+    {
+      "tag": "div",
+      "cls": "work-detail-workspace-module__t2l3iq__detailBackdrop",
+      "heading": null,
+      "text": "",
+      "y": 100,
+      "h": 776,
+      "w": 1392,
+      "position": "fixed",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImage": "none",
+      "animation": "none",
+      "transform": "none",
+      "overflow": "hidden",
+      "overflowY": "hidden"
+    },
+    {
+      "tag": "dialog",
+      "cls": "work-detail-workspace-module__t2l3iq__detailDialog",
+      "heading": null,
+      "text": "你可能还喜欢浏览更多GTA VI Vice City 互动网页网页设计Calder Venn 法律事务所互动网页网页设计Curve Reel 弧形产品卡片轮播区块网页设计Boarding Pass 登",
+      "y": 43,
+      "h": 814,
+      "w": 1354,
+      "position": "fixed",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImage": "none",
+      "animation": "none",
+      "transform": "none",
+      "overflow": "visible",
+      "overflowY": "visible"
+    }
+  ]
+}
