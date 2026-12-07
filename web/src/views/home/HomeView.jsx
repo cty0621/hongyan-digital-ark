@@ -104,11 +104,11 @@ export default function HomeView() {
 
     // 赛跑模型：每个功能有自己的节奏（不同周期的正弦波），交替领先与垫底
     const RACERS = [
-      { name: '小萝卜头对话', mid: 820, amp: 210, period: 24, phase: 0 },
-      { name: '渣滓洞 VR 漫游', mid: 790, amp: 220, period: 30, phase: 1.7 },
-      { name: '版画生成器', mid: 760, amp: 200, period: 21, phase: 3.2 },
-      { name: '剪纸模拟器', mid: 740, amp: 230, period: 34, phase: 4.4 },
-      { name: '知识库问答', mid: 720, amp: 210, period: 27, phase: 5.8 }
+      { name: '小萝卜头对话', mid: 820, amp: 210, period: 12, phase: 0 },
+      { name: '渣滓洞 VR 漫游', mid: 790, amp: 220, period: 15, phase: 1.7 },
+      { name: '版画生成器', mid: 760, amp: 200, period: 10.5, phase: 3.2 },
+      { name: '剪纸模拟器', mid: 740, amp: 230, period: 17, phase: 4.4 },
+      { name: '知识库问答', mid: 720, amp: 210, period: 13.5, phase: 5.8 }
     ]
     const raceValue = (r, t) =>
       Math.max(400, Math.min(1200, Math.round(r.mid + r.amp * Math.sin((2 * Math.PI * t) / r.period + r.phase))))
@@ -139,23 +139,23 @@ export default function HomeView() {
       }]
     })
 
-    // 赛跑循环：每 1.5 秒推进一轮，各功能此起彼伏、名次交替
+    // 赛跑循环：每 0.75 秒推进一轮，各功能此起彼伏、名次交替
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return () => chart.dispose()
     }
     let t = 0
     const timer = setInterval(() => {
-      t += 1.5
+      t += 0.75
       const values = RACERS.map(r => raceValue(r, t))
       const rows = RACERS.map((r, i) => ({ name: r.name, value: values[i] }))
         .sort((a, b) => b.value - a.value)
       chart.setOption({
-        animationDurationUpdate: 1200,
+        animationDurationUpdate: 700,
         animationEasingUpdate: 'cubicInOut',
         yAxis: { data: rows.map(r => r.name) },
         series: [{ data: rows.map(r => r.value) }]
       })
-    }, 1500)
+    }, 750)
 
     return () => {
       clearInterval(timer)
