@@ -39,8 +39,7 @@ export default function SiteFooter() {
           <button className="footer-link-btn" onClick={() => setCreditsVisible(true)}>素材授权说明</button>
         </p>
         <p className="footer-copy">
-          红岩·非遗数字方舟 · 仅供红色研学教育传播，全部作品禁止商用<br />
-          史料来源：红岩联线、红岩革命历史博物馆、重庆市非遗保护中心公开资料
+          仅供红色研学教育传播，全部作品禁止商用 · 史料来源：红岩联线等公开资料
         </p>
       </div>
       <Modal open={creditsVisible} onCancel={() => setCreditsVisible(false)} footer={null}

@@ -24,11 +24,11 @@
 .site-footer {
   background: var(--pine-deep);
   color: var(--footer-text, #E8E0D0);
-  min-height: 135px;
+  min-height: 90px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 1.2rem var(--sp-page);
+  padding: 0.8rem var(--sp-page);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -36,8 +36,10 @@
 /* GhostFibers 背景层：铺满页尾，不挡链接（交互监听在 window 层，不受影响） */
 .site-footer-fibers { position: absolute; inset: 0; pointer-events: none; }
 .footer-inner { position: relative; z-index: 1; }
-.footer-inner > * + * { margin-top: 0.6rem; }
-@media (max-width: 768px) { .site-footer { min-height: 128px; } }
+.footer-inner > * + * { margin-top: 0.3rem; }
+.footer-slogan { font-size: var(--fs-small); }
+.footer-copy { line-height: 1.5; }
+@media (max-width: 768px) { .site-footer { min-height: 88px; } }
 .footer-slogan { font-family: var(--font-title); font-size: var(--fs-h3); color: var(--gold); }
 .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
 .footer-links a { color: var(--footer-text, #E8E0D0); opacity: 0.85; }
