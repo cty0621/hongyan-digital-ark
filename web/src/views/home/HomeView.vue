@@ -4,8 +4,8 @@
     <section class="hero" :style="heroStyle">
       <div class="hero-inner">
         <div class="hero-cta">
-          <router-link to="/plaza"><button class="btn btn-outline btn-plaza">逛共创广场</button></router-link>
           <router-link to="/ai-dream/xiaolubu"><button class="btn btn-primary">与小萝卜头对话</button></router-link>
+          <router-link to="/plaza"><button class="btn btn-outline btn-plaza">逛共创广场</button></router-link>
         </div>
       </div>
     </section>
