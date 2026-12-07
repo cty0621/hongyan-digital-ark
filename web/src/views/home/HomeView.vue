@@ -127,7 +127,17 @@ onBeforeUnmount(() => chart && chart.dispose())
 </script>
 
 <style scoped>
-.hero { background: linear-gradient(rgba(36, 64, 51, 0.92), rgba(36, 64, 51, 0.88)) center/cover; padding: 4.5rem 1rem; text-align: center; }
+.hero {
+  background: linear-gradient(rgba(36, 64, 51, 0.92), rgba(36, 64, 51, 0.88)) center/cover;
+  min-height: calc(100vh - 64px);        /* 减去顶部导航高度，首屏满屏如壁纸 */
+  min-height: calc(100svh - 64px);       /* 移动端地址栏收缩时更稳 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1rem;
+  text-align: center;
+}
+.hero-inner { max-width: 900px; }
 .hero-title { font-size: var(--fs-hero); color: #F7F2E9; letter-spacing: 0.12em; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
 .hero-slogan { color: var(--gold); margin: 0.5rem 0 1.5rem; letter-spacing: 0.08em; }
 .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
