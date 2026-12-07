@@ -8,7 +8,7 @@
         <p class="hero-slogan">以非遗为舟，载红岩精神 · 以 AI 为桥，跨时空对话</p>
         <div class="hero-cta">
           <router-link to="/ai-dream/xiaolubu"><button class="btn btn-primary">与小萝卜头对话</button></router-link>
-          <router-link to="/plaza"><button class="btn btn-outline">逛共创广场</button></router-link>
+          <router-link to="/plaza"><button class="btn btn-outline btn-plaza">逛共创广场</button></router-link>
         </div>
       </div>
     </section>
@@ -142,6 +142,14 @@ onBeforeUnmount(() => chart && chart.dispose())
 .hero-title { font-size: var(--fs-hero); color: #F7F2E9; letter-spacing: 0.12em; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
 .hero-slogan { color: var(--gold); margin: 0.5rem 0 1.5rem; letter-spacing: 0.08em; }
 .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+/* 共创广场按钮：悬停描金，按下金光迸发 */
+.btn-plaza:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 14px rgba(201, 160, 94, 0.55); }
+.btn-plaza:active, .btn-plaza:focus-visible {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #2B2118;
+  box-shadow: 0 0 22px rgba(201, 160, 94, 0.95), 0 0 44px rgba(201, 160, 94, 0.5);
+}
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-grid); margin-bottom: var(--gap-grid); }
 .stat-card { text-align: center; }
 .stat-num { font-family: var(--font-title); font-size: 2rem; color: var(--red-primary); }
