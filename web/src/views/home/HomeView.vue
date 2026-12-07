@@ -72,11 +72,11 @@ const worksStore = useWorksStore()
 const chartRef = ref(null)
 let chart = null
 
-// hero 背景图尚未提供（Task 5 取消，用户后续自供）：缺失时仅保留渐变底，
+// hero 背景图（用户自供，放在 assets/img/home/ 下）：缺失时仅保留渐变底，
 // 图片到位后由 img() 解析为真实 URL 自动生效，避免 CSS 直接引 url() 造成构建失败。
 const heroImg = img('assets/img/home/hero.webp')
 const heroStyle = heroImg !== FALLBACK
-  ? { backgroundImage: `linear-gradient(rgba(36, 64, 51, 0.92), rgba(36, 64, 51, 0.88)), url('${heroImg}')` }
+  ? { backgroundImage: `linear-gradient(rgba(36, 64, 51, 0.55), rgba(36, 64, 51, 0.65)), url('${heroImg}')` }
   : {}
 
 const statCards = computed(() => [
