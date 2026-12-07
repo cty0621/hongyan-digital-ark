@@ -29,6 +29,7 @@
   padding: 4.5rem 1rem; text-align: center;
 }
 .hero-inner { max-width: 900px; }
+.hero-ribbon { cursor: pointer; padding: 0.5rem 0 1rem; }
 .hero-cta { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
 .hero-cta .btn { font-size: 1.05rem; padding: 0.7em 1.8em; }
 .btn-plaza { border-color: var(--gold); color: var(--gold); }
