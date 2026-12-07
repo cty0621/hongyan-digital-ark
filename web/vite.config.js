@@ -14,5 +14,18 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.spec.js']
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        // 分包：Three.js / ECharts / 其余依赖，减小首屏 chunk（rolldown 需函数形式）
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('/three/') || id.includes('examples/jsm/controls')) return 'three'
+          if (id.includes('/echarts/') || id.includes('/zrender/')) return 'echarts'
+          return 'vendor'
+        }
+      }
+    }
   }
 })

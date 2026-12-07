@@ -22,3 +22,9 @@ Task 4: complete (commits d018a52..cda7bbe, review clean after 1 fix round)
 - M10 Marquee items 动态变化边界（异步填充/清空）无守卫，Task 9 集成时加固
 - M11 无障碍（Marquee 指示点/WorkCard 键盘可达）留待 T20 统一处理
 Task 5: 已取消（用户决定自供图片素材）。数据与页面继续按原计划路径引用 assets/img/，图片到位后接入并登记授权清单。
+Task 6: complete (commit 90487a2..e88bbbe, 数据核验通过；works 类型 11/11/8 以明细表为准；资讯为模拟演示数据)
+Task 7: complete (commit e88bbbe..9289108, 19/19 tests pass 复跑确认)
+Task 8: complete (commit 9289108..b9d34fc, 26/26 tests pass 复跑确认)
+Task 9: complete (commit b9d34fc..b4acd21, build 通过；hero 缺图回退处理)
+Task 10: complete (commit b4acd21..efb4659, build 通过；运行时走查留 T20)
+Task 11: complete (commit efb4659..a878ea9, WebGL 实测通过；dispose 未释放纹理与触屏走查留 T20)
