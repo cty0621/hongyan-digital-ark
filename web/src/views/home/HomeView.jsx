@@ -25,7 +25,7 @@ export default function HomeView() {
   // 首页滚动区背景图（用户自供，放在 assets/img/home/ 下）：缺失时用默认米白夏布底
   const contentBgImg = img('assets/img/home/home-bg.webp')
   const contentBgStyle = contentBgImg !== FALLBACK
-    ? { backgroundImage: `linear-gradient(rgba(247, 242, 233, 0.82), rgba(247, 242, 233, 0.9)), url('${contentBgImg}')`, backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }
+    ? { backgroundImage: `url('${contentBgImg}')`, backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }
     : {}
 
   const statCards = [
@@ -85,8 +85,10 @@ export default function HomeView() {
         </div>
       </section>
 
-      <div className="page-container" style={contentBgStyle}>
-        {/* 数据看板 */}
+      {/* 滚动区：全屏背景 + 居中内容容器 */}
+      <div className="home-scroll" style={contentBgStyle}>
+        <div className="page-container">
+          {/* 数据看板 */}
         <section>
           <SectionTitle title="方舟数据看板" subtitle="数字见证 · 薪火相传" />
           {dataStore.loading ? (
@@ -126,11 +128,12 @@ export default function HomeView() {
           </div>
         </section>
 
-        {/* 轮播展区 */}
-        <section>
-          <SectionTitle title="方舟展区" subtitle="文物 · 非遗 · 共创精选" />
-          <Marquee items={marqueeItems} />
-        </section>
+          {/* 轮播展区 */}
+          <section>
+            <SectionTitle title="方舟展区" subtitle="文物 · 非遗 · 共创精选" />
+            <Marquee items={marqueeItems} />
+          </section>
+        </div>
       </div>
     </div>
   )

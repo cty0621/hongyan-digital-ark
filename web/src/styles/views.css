@@ -8,6 +8,7 @@
 @media (max-width: 768px) { .menu-toggle { display: flex; } .nav-desktop { display: none; } }
 
 /* 首页 */
+.home-scroll { width: 100%; }
 .hero {
   background: linear-gradient(rgba(36, 64, 51, 0.92), rgba(36, 64, 51, 0.88)) center/cover;
   min-height: calc(100vh - 64px);
