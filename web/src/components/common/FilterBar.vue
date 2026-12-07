@@ -8,10 +8,12 @@
     </el-radio-group>
     <el-select :model-value="modelValue.category" placeholder="非遗品类" clearable
                style="width: 140px" @update:model-value="patch('category', $event || 'all')">
+      <el-option label="全部" value="all" />
       <el-option v-for="c in CATEGORIES" :key="c" :label="c" :value="c" />
     </el-select>
     <el-select :model-value="modelValue.theme" placeholder="主题" clearable
                style="width: 140px" @update:model-value="patch('theme', $event || 'all')">
+      <el-option label="全部" value="all" />
       <el-option v-for="t in THEMES" :key="t" :label="t" :value="t" />
     </el-select>
     <el-select :model-value="modelValue.sort" style="width: 140px"
