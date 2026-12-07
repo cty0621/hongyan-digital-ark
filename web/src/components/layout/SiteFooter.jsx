@@ -1,11 +1,32 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Modal } from 'antd'
+import GhostFibers from '@/components/GhostFibers.jsx'
 
 export default function SiteFooter() {
   const [creditsVisible, setCreditsVisible] = useState(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
   return (
     <footer className="site-footer">
+      {/* 首页页尾：金色幽灵丝带动画背景（WebGL） */}
+      {isHome && (
+        <GhostFibers
+          className="site-footer-fibers"
+          glowColor="#C9A05E"
+          lineColor="#E4D3B0"
+          secondaryColor="#8B0000"
+          brightness={0.9}
+          glow={0.7}
+          layers={2}
+          waves={1.2}
+          threads={56}
+          vignette={0.15}
+          grain={0.04}
+          aria-hidden="true"
+        />
+      )}
       <div className="footer-inner">
         <p className="footer-slogan">以非遗为舟，载红岩精神 · 以 AI 为桥，跨时空对话</p>
         <p className="footer-links">

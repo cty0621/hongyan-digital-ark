@@ -21,7 +21,10 @@
 .m-sub { font-family: var(--font-body); padding-left: 24px; font-size: var(--fs-small); color: var(--ink-secondary); }
 
 /* SiteFooter */
-.site-footer { background: var(--pine-deep); color: var(--footer-text, #E8E0D0); padding: 2.5rem var(--sp-page); text-align: center; }
+.site-footer { background: var(--pine-deep); color: var(--footer-text, #E8E0D0); padding: 2.5rem var(--sp-page); text-align: center; position: relative; overflow: hidden; }
+/* GhostFibers 背景层：铺满页尾，不挡链接（交互监听在 window 层，不受影响） */
+.site-footer-fibers { position: absolute; inset: 0; pointer-events: none; }
+.footer-inner { position: relative; z-index: 1; }
 .footer-inner > * + * { margin-top: 0.75rem; }
 .footer-slogan { font-family: var(--font-title); font-size: var(--fs-h3); color: var(--gold); }
 .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
