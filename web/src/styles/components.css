@@ -34,7 +34,7 @@
   overflow: hidden;
 }
 /* GhostFibers 背景层：铺满页尾，不挡链接；scaleX 横向拉伸让丝带覆盖全宽 */
-.site-footer-fibers { position: absolute; inset: 0; pointer-events: none; transform: scaleX(2); transform-origin: center; }
+.site-footer-fibers { position: absolute; inset: 0; pointer-events: none; transform: scaleX(3); transform-origin: center; }
 .footer-inner { position: relative; z-index: 1; }
 .footer-inner > * + * { margin-top: 0.3rem; }
 .footer-slogan { font-size: var(--fs-small); }
