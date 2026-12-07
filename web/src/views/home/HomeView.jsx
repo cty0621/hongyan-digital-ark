@@ -102,11 +102,23 @@ export default function HomeView() {
     if (dataStore.loading || !chartRef.current) return
     const chart = echarts.init(chartRef.current)
 
-    const FEATURES = ['小萝卜头对话', '渣滓洞 VR 漫游', '版画生成器', '剪纸模拟器', '知识库问答']
-    let values = [1024, 860, 754, 640, 512]
-    const buildOption = (data, duration) => ({
-      animationDuration: duration,
-      animationDurationUpdate: 1600,
+    // 赛跑模型：每个功能有自己的节奏（不同周期的正弦波），交替领先与垫底
+    const RACERS = [
+      { name: '小萝卜头对话', mid: 820, amp: 210, period: 46, phase: 0 },
+      { name: '渣滓洞 VR 漫游', mid: 790, amp: 220, period: 58, phase: 1.7 },
+      { name: '版画生成器', mid: 760, amp: 200, period: 40, phase: 3.2 },
+      { name: '剪纸模拟器', mid: 740, amp: 230, period: 66, phase: 4.4 },
+      { name: '知识库问答', mid: 720, amp: 210, period: 52, phase: 5.8 }
+    ]
+    const raceValue = (r, t) =>
+      Math.max(400, Math.min(1200, Math.round(r.mid + r.amp * Math.sin((2 * Math.PI * t) / r.period + r.phase))))
+
+    const initial = RACERS.map((r, i) => raceValue(r, 0))
+    const initialRows = RACERS.map((r, i) => ({ name: r.name, value: initial[i] }))
+      .sort((a, b) => b.value - a.value)
+    chart.setOption({
+      animationDuration: 3000,
+      animationDurationUpdate: 2000,
       animationEasing: 'cubicOut',
       animationEasingUpdate: 'cubicInOut',
       animationDelay: (idx) => idx * 300,
@@ -115,42 +127,35 @@ export default function HomeView() {
       xAxis: { type: 'value', splitLine: { lineStyle: { color: '#E4D3B0' } } },
       yAxis: {
         type: 'category', inverse: true,
-        data,
+        data: initialRows.map(r => r.name),
         axisLabel: { color: '#2B2118' }
       },
       series: [{
         type: 'bar',
-        data: values,
+        data: initialRows.map(r => r.value),
         barWidth: 18,
         itemStyle: { color: '#8B0000', borderRadius: [0, 4, 4, 0] },
         label: { show: true, position: 'right', color: '#6B5F52' }
       }]
     })
 
-    // 初始：柱条以 3 倍慢速生长（约 3 秒）
-    chart.setOption(buildOption(FEATURES, 3000))
-
-    // 上下竞争：每 6 秒数值波动并重新排名，柱条平滑换位
+    // 赛跑循环：每 3 秒推进一轮，各功能此起彼伏、名次交替
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return () => chart.dispose()
     }
+    let t = 0
     const timer = setInterval(() => {
-      values = values.map(v =>
-        Math.max(430, Math.min(1160, v + Math.round((Math.random() - 0.5) * 46))))
-      // 偶尔一次冲刺，制造排名超越
-      if (Math.random() < 0.3) {
-        const i = Math.floor(Math.random() * FEATURES.length)
-        values[i] = Math.min(1200, values[i] + Math.round(30 + Math.random() * 50))
-      }
-      const rows = FEATURES.map((name, i) => ({ name, value: values[i] }))
+      t += 3
+      const values = RACERS.map(r => raceValue(r, t))
+      const rows = RACERS.map((r, i) => ({ name: r.name, value: values[i] }))
         .sort((a, b) => b.value - a.value)
       chart.setOption({
-        animationDurationUpdate: 1600,
+        animationDurationUpdate: 2000,
         animationEasingUpdate: 'cubicInOut',
         yAxis: { data: rows.map(r => r.name) },
         series: [{ data: rows.map(r => r.value) }]
       })
-    }, 6000)
+    }, 3000)
 
     return () => {
       clearInterval(timer)
