@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Skeleton } from 'antd'
 import { useDataStore } from '@/stores/data'
@@ -9,6 +9,33 @@ import echarts from '@/utils/echarts'
 import SectionTitle from '@/components/common/SectionTitle.jsx'
 import StateViews from '@/components/common/StateViews.jsx'
 import CardSwap from '@/components/CardSwap.jsx'
+
+// 数字跳动：从 0 缓动滚动到目标值（尊重系统减少动效设置）
+function useCountUp(target, duration = 1200) {
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(target)
+      return undefined
+    }
+    let raf = 0
+    const start = performance.now()
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - p, 3)
+      setValue(Math.round(target * eased))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target, duration])
+  return value
+}
+
+function StatNumber({ target }) {
+  const value = useCountUp(target)
+  return <>{value.toLocaleString('zh-CN')}</>
+}
 
 export default function HomeView() {
   const chartRef = useRef(null)
@@ -29,11 +56,18 @@ export default function HomeView() {
     ? { backgroundImage: `url('${contentBgImg}')`, backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }
     : {}
 
+  // 研学打卡人次：实时跳动（每 4 秒 +1，模拟线上实时打卡）
+  const [visits, setVisits] = useState(2847)
+  useEffect(() => {
+    const t = setInterval(() => setVisits(v => v + 1), 4000)
+    return () => clearInterval(t)
+  }, [])
+
   const statCards = [
-    { label: '红岩相关非遗项目', value: dataStore.intangible.length + ' 项' },
-    { label: '数字化文物', value: dataStore.relics.length + ' 件' },
-    { label: 'AI 共创作品', value: aiCount + ' 件' },
-    { label: '云上研学打卡人次', value: '2,847' }
+    { label: '红岩相关非遗项目', value: dataStore.intangible.length, unit: ' 项' },
+    { label: '数字化文物', value: dataStore.relics.length, unit: ' 件' },
+    { label: 'AI 共创作品', value: aiCount, unit: ' 件' },
+    { label: '云上研学打卡人次', value: visits, unit: '' }
   ]
 
   const entries = [
@@ -116,7 +150,7 @@ export default function HomeView() {
               <div className="stats">
                 {statCards.map(s => (
                   <div key={s.label} className="stat-card linen-card">
-                    <div className="stat-num">{s.value}</div>
+                    <div className="stat-num"><StatNumber target={s.value} />{s.unit}</div>
                     <div className="stat-label">{s.label}</div>
                   </div>
                 ))}
