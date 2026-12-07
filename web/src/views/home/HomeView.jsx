@@ -44,13 +44,11 @@ export default function HomeView() {
   const allWorks = useWorksStore(s => s.works)
   const aiCount = useMemo(() => allWorks.filter(w => w.type === 'AI').length, [allWorks])
 
-  // hero 背景图（用户自供）：图片直出，无任何蒙层
+  // hero 背景图（用户自供）：图片直出，无任何蒙层（按钮自带描边/阴影保证可读性）
+  const heroImg = img('assets/img/home/hero.webp')
   const heroStyle = heroImg !== FALLBACK
     ? { backgroundImage: `url('${heroImg}')` }
     : {}
-
-  // hero 背景图（用户自供）：图片直出，无任何蒙层（按钮自带描边/阴影保证可读性）
-  const heroImg = img('assets/img/home/hero.webp')
 
   // 首页滚动区背景图（用户自供，放在 assets/img/home/ 下）：缺失时用默认米白夏布底
   const contentBgImg = img('assets/img/home/home-bg.webp')
