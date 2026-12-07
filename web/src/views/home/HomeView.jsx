@@ -77,7 +77,7 @@ export default function HomeView() {
     { path: '/study-tour', icon: '🗺️', title: '云上研学', desc: '渣滓洞 VR 漫游、红色打卡地图、活动日历' }
   ]
 
-  // 方舟展区卡片数据（标题保持原内容，如「狱中八条意见手稿」）
+  // 方舟展区卡片数据：共 5 张（3 文物 + 2 精选作品），标题保持原内容
   const swapItems = [
     ...dataStore.relics.slice(0, 3).map(r => ({
       title: r.name,
@@ -86,7 +86,7 @@ export default function HomeView() {
       link: `/digital-red/relic/${r.id}`,
       icon: <span className="badge badge-red" style={{ fontSize: '11px', lineHeight: 1.6 }}>文物</span>
     })),
-    ...[...allWorks].sort((a, b) => heat(b.view_count, b.like_count) - heat(a.view_count, a.like_count)).slice(0, 3)
+    ...[...allWorks].sort((a, b) => heat(b.view_count, b.like_count) - heat(a.view_count, a.like_count)).slice(0, 2)
       .map(w => ({
         title: w.title,
         image: img(w.cover),
