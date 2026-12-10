@@ -5,6 +5,7 @@ import works from '@/data/works.json'
 import activities from '@/data/activities.json'
 import articles from '@/data/articles.json'
 import corpus from '@/data/corpus.json'
+import quiz from '@/data/quiz.json'
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms))
 
@@ -15,6 +16,7 @@ export const useDataStore = create((set, get) => ({
   activities: [],
   articles: [],
   corpus: [],
+  quiz: [],
   loading: false,
   error: '',
   relicById: (id) => get().relics.find(r => r.id === id),
@@ -26,7 +28,7 @@ export const useDataStore = create((set, get) => ({
     set({ loading: true, error: '' })
     try {
       await sleep(250)
-      set({ relics, intangible, works, activities, articles, corpus, loading: false })
+      set({ relics, intangible, works, activities, articles, corpus, quiz, loading: false })
     } catch (e) {
       set({ error: String(e), loading: false })
     }
