@@ -142,12 +142,6 @@
 .dream-card h3 { margin-bottom: 0.4rem; }
 .dream-card p { font-size: var(--fs-small); color: var(--ink-secondary); }
 .chat-wrap { padding: 0.5rem; }
-.avatar-grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap-grid); align-items: start; }
-.avatar-panel { min-height: 300px; }
-.avatar-result { text-align: center; }
-.avatar-img { max-width: 320px; margin: 0 auto 1rem; border-radius: var(--radius-card); box-shadow: var(--shadow-float); }
-.motto { font-family: var(--font-title); color: var(--red-primary); }
-.motto-note { font-size: var(--fs-tiny); color: var(--ink-secondary); margin-top: 0.25rem; }
 .poem-panel { display: flex; flex-direction: column; gap: 1rem; align-items: center; max-width: 560px; margin: 0 auto; }
 .kw-hints { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
 .kw { cursor: pointer; }
@@ -155,7 +149,7 @@
 .poem-title { margin-bottom: 1rem; }
 .poem-body { font-family: var(--font-title); font-size: 1.3rem; line-height: 2.4; color: var(--ink); }
 .poem-note { font-size: var(--fs-tiny); color: var(--ink-secondary); margin-top: 1rem; }
-@media (max-width: 768px) { .dream-grid { grid-template-columns: 1fr; } .avatar-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .dream-grid { grid-template-columns: 1fr; } }
 
 /* 共创广场 */
 .image-search { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.9rem var(--sp-card); margin-bottom: 1.5rem; }
@@ -235,3 +229,35 @@
 .audit-desc { font-size: var(--fs-small); color: var(--ink-secondary); margin-bottom: 0.75rem; }
 .audit-actions { display: flex; gap: 0.5rem; }
 @media (max-width: 768px) { .audit-card { grid-template-columns: 1fr; } .audit-cover { width: 100%; } }
+
+/* 研学答题 */
+.quiz-progress { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem 1.25rem; }
+.quiz-progress .ant-progress { flex: 1; margin: 0; }
+.quiz-progress-label { font-family: var(--font-title); color: var(--ink); }
+.quiz-progress-num { color: var(--ink-secondary); font-size: var(--fs-small); }
+.site-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 768px) { .site-picker { grid-template-columns: 1fr; } }
+.site-chip { display: flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1rem; border: 1px solid var(--gold-soft); border-radius: var(--radius-card); background: var(--linen-card); cursor: pointer; text-align: left; transition: box-shadow var(--dur-mid) var(--ease-out); }
+.site-chip:hover { box-shadow: var(--shadow-float); }
+.site-chip.on { border-color: var(--gold); }
+.site-chip.active { outline: 2px solid var(--red-primary); }
+.site-chip-icon { flex: none; }
+.site-chip-name { flex: 1; font-family: var(--font-title); color: var(--ink); }
+.site-chip-tag { font-size: var(--fs-tiny); color: var(--ink-secondary); }
+.quiz-play { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+.quiz-rule { color: var(--ink-secondary); font-size: var(--fs-small); }
+.quiz-item { padding: 1.25rem; }
+.quiz-item.ok { border-left: 4px solid var(--success); }
+.quiz-item.bad { border-left: 4px solid var(--red-primary); }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.75rem 0; }
+@media (max-width: 600px) { .quiz-options { grid-template-columns: 1fr; } }
+.quiz-option { padding: 0.55rem 0.9rem; border: 1px solid var(--gold-soft); border-radius: 6px; background: var(--linen-card); cursor: pointer; text-align: left; }
+.quiz-option.chosen { border-color: var(--red-primary); background: var(--red-soft); }
+.quiz-option.right { border-color: var(--success); color: var(--success); }
+.quiz-option.wrong { border-color: var(--red-primary); color: var(--red-primary); }
+.quiz-explain { margin-top: 0.5rem; font-size: var(--fs-small); color: var(--ink-secondary); }
+.quiz-explain.ok { color: var(--success); }
+.quiz-source { margin-top: 0.5rem; }
+.quiz-passed { font-family: var(--font-title); color: var(--success); text-align: center; padding: 1rem; }
+.badge-box { text-align: center; padding: 0.5rem; }
+.badge-name { font-family: var(--font-title); font-size: 1.4rem; color: var(--red-primary); margin-bottom: 0.5rem; }
