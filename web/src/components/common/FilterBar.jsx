@@ -13,6 +13,7 @@ export default function FilterBar({ modelValue, onChange, showSearch = true }) {
         <Radio.Button value="传承人">匠心标杆</Radio.Button>
         <Radio.Button value="AI">AI 星火</Radio.Button>
         <Radio.Button value="手工">指尖薪火</Radio.Button>
+        <Radio.Button value="文创">红忆工坊</Radio.Button>
       </Radio.Group>
       <Select value={modelValue.category === 'all' ? undefined : modelValue.category}
               placeholder="非遗品类" allowClear style={{ width: 140 }}
