@@ -17,7 +17,8 @@ export const NAV_ITEMS = [
     { path: '/ai-dream/xiaolubu', label: '跨时空对话·小萝卜头' },
     { path: '/ai-dream/qa', label: '方舟知识库问答' },
     { path: '/ai-dream/poem', label: '狱中诗风写诗' } ] },
-  { path: '/plaza', label: '共创广场', children: [] },
+  { path: '/plaza', label: '共创广场', children: [
+    { path: '/plaza/workshop', label: '红忆工坊·文创' } ] },
   { path: '/study-tour', label: '云上研学', children: [
     { path: '/study-tour/vr', label: '渣滓洞 VR 漫游' },
     { path: '/study-tour/map', label: '红色打卡地图' },
@@ -41,6 +42,9 @@ const XiaolubuView = lazy(() => import('@/views/ai-dream/XiaolubuView.jsx'))
 const QaView = lazy(() => import('@/views/ai-dream/QaView.jsx'))
 const PoemView = lazy(() => import('@/views/ai-dream/PoemView.jsx'))
 const PlazaView = lazy(() => import('@/views/plaza/PlazaView.jsx'))
+const WorkshopView = lazy(() => import('@/views/plaza/WorkshopView.jsx'))
+const BraceletStudio = lazy(() => import('@/views/plaza/workshop/BraceletStudio.jsx'))
+const PostcardStudio = lazy(() => import('@/views/plaza/workshop/PostcardStudio.jsx'))
 const WorkDetailView = lazy(() => import('@/views/plaza/WorkDetailView.jsx'))
 const StudyTourView = lazy(() => import('@/views/study-tour/StudyTourView.jsx'))
 const VrView = lazy(() => import('@/views/study-tour/VrView.jsx'))
@@ -73,6 +77,9 @@ export default function AppRoutes() {
         <Route path="/ai-dream/qa" element={<QaView />} />
         <Route path="/ai-dream/poem" element={<PoemView />} />
         <Route path="/plaza" element={<PlazaView />} />
+        <Route path="/plaza/workshop" element={<WorkshopView />} />
+        <Route path="/plaza/workshop/bracelet" element={<BraceletStudio />} />
+        <Route path="/plaza/workshop/postcard" element={<PostcardStudio />} />
         <Route path="/plaza/work/:id" element={<WorkDetailView />} />
         <Route path="/study-tour" element={<StudyTourView />} />
         <Route path="/study-tour/vr" element={<VrView />} />

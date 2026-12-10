@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Upload, message } from 'antd'
 import { useDataStore } from '@/stores/data'
 import { useWorksStore, filterWorks } from '@/stores/works'
@@ -68,6 +68,9 @@ export default function PlazaView() {
   return (
     <div className="page-container">
       <SectionTitle title="红岩共创广场" subtitle="匠心标杆 · AI 星火 · 指尖薪火——学习、体验、创作、沉淀" />
+      <Link to="/plaza/workshop" className="workshop-banner linen-card">
+        <span className="banner-text">🎨 红忆工坊 · 数字文创 DIY——串手串、写明信片，把红岩记忆做成属于你的纪念 →</span>
+      </Link>
       <FilterBar modelValue={filters} onChange={setFilters} />
       <div className="image-search linen-card">
         <span className="is-label">以图搜文创：</span>
