@@ -334,3 +334,9 @@
 .banner-text { font-family: var(--font-title); color: var(--red-primary); }
 .narration-btn { border: 1px solid var(--gold-soft); border-radius: 20px; background: none; color: var(--ink-secondary); cursor: pointer; padding: 0.3rem 0.8rem; font-size: var(--fs-small); }
 .narration-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 3D 文物书架入口 */
+.shelf-banner { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding: 1rem 1.25rem; transition: box-shadow var(--dur-mid) var(--ease-out); }
+.shelf-banner:hover { box-shadow: var(--shadow-float); }
+.shelf-banner-icon { font-size: 1.6rem; flex: none; }
+.shelf-banner-text { font-family: var(--font-title); color: var(--red-primary); }
