@@ -12,6 +12,10 @@ export default function IntangibleView() {
   return (
     <div className="page-container">
       <SectionTitle title="非遗匠心｜技艺传承" subtitle="把重庆本土非遗和红岩故事绑定——不止看介绍，还能上手体验" />
+      <a href="/shelf/index.html" className="shelf-banner linen-card" target="_blank" rel="noopener noreferrer">
+        <span className="shelf-banner-icon">📚</span>
+        <span className="shelf-banner-text">3D 非遗书架——五项红岩非遗做成精装书，悬停取书、翻开扉页，简介印在封面 →</span>
+      </a>
       {dataStore.loading ? <StateViews type="loading" />
         : dataStore.error ? <StateViews type="error" text={dataStore.error} onRetry={dataStore.loadAll} />
         : (

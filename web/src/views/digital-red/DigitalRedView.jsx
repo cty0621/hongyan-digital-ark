@@ -13,11 +13,6 @@ export default function DigitalRedView() {
     <div className="page-container">
       <SectionTitle title="数字红岩｜历史重构" subtitle="把渣滓洞、白公馆的文物与史实，从纸面搬到可交互的网页" />
 
-      <a href="/shelf/index.html" className="shelf-banner linen-card" target="_blank" rel="noopener noreferrer">
-        <span className="shelf-banner-icon">📚</span>
-        <span className="shelf-banner-text">3D 文物书架——八件文物做成精装书，悬停取书、翻开扉页，简介印在封面 →</span>
-      </a>
-
       {dataStore.loading ? <StateViews type="loading" />
         : dataStore.error ? <StateViews type="error" text={dataStore.error} onRetry={dataStore.loadAll} />
         : !dataStore.relics.length ? <StateViews type="empty" text="文物数据还在整理中。" />
