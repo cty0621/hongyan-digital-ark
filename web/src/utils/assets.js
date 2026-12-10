@@ -19,8 +19,17 @@ const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 )
 
 export function img(path) {
-  const key = '/src/assets/img/' + String(path || '').replace(/^assets\/img\//, '')
-  return imgMap[key] || FALLBACK
+  const rel = String(path || '').replace(/^assets\/img\//, '')
+  // 1. 优先取打包管理的图片（web/src/assets/img/）
+  const key = '/src/assets/img/' + rel
+  if (imgMap[key]) return imgMap[key]
+  // 2. 回退到静态目录（web/public/assets/img/）：用户直接放置图片即生效
+  return '/assets/img/' + rel
+}
+
+export function imgExists(path) {
+  const rel = String(path || '').replace(/^assets\/img\//, '')
+  return !!imgMap['/src/assets/img/' + rel]
 }
 
 export { FALLBACK }
