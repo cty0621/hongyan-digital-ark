@@ -261,3 +261,76 @@
 .quiz-passed { font-family: var(--font-title); color: var(--success); text-align: center; padding: 1rem; }
 .badge-box { text-align: center; padding: 0.5rem; }
 .badge-name { font-family: var(--font-title); font-size: 1.4rem; color: var(--red-primary); margin-bottom: 0.5rem; }
+
+/* 红忆工坊 */
+.studio-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.studio-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.wear-switch { display: flex; align-items: center; gap: 0.4rem; font-size: var(--fs-small); color: var(--ink-secondary); }
+.studio-grid { display: grid; grid-template-columns: 300px 1fr; gap: var(--gap-grid); align-items: start; }
+@media (max-width: 900px) { .studio-grid { grid-template-columns: 1fr; } }
+.material-panel { padding: 1rem; position: sticky; top: 90px; }
+.material-tabs { display: flex; gap: 0.25rem; margin-bottom: 0.75rem; }
+.material-tab { flex: 1; padding: 0.45rem 0; border: none; border-bottom: 2px solid transparent; background: none; cursor: pointer; color: var(--ink-secondary); font-family: var(--font-title); }
+.material-tab.on { border-bottom-color: var(--red-primary); color: var(--red-primary); }
+.material-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.material-item { display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.6rem; border: 1px solid var(--gold-soft); border-radius: 6px; background: var(--linen-card); cursor: pointer; }
+.material-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 1px solid rgba(0,0,0,0.15); }
+.material-name { font-size: var(--fs-small); color: var(--ink); }
+.material-symbol { margin-left: auto; font-size: var(--fs-tiny); color: var(--red-primary); }
+.material-story { margin-top: 1rem; padding: 0.75rem; border: 1px dashed var(--red-primary); border-radius: 8px; }
+.story-symbol { font-family: var(--font-title); color: var(--red-primary); }
+.story-text { font-size: var(--fs-small); color: var(--ink-secondary); margin: 0.4rem 0 0; }
+.studio-stage { padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.bracelet-stage { width: 100%; height: 460px; border-radius: var(--radius-card); overflow: hidden; cursor: grab; }
+.bracelet-stage:active { cursor: grabbing; }
+.bracelet-stage.fallback { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--ink-secondary); cursor: default; }
+.sort-rail { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-height: 44px; padding: 0.5rem; border: 1px dashed var(--gold-soft); border-radius: 8px; }
+.sort-empty { margin: 0; font-size: var(--fs-small); color: var(--ink-secondary); }
+.sort-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.6rem; border: 1px solid var(--gold-soft); border-radius: 20px; background: var(--linen-card); cursor: grab; font-size: var(--fs-small); }
+.sort-chip.charm { border-color: var(--gold); background: var(--gold-soft); }
+.sort-del { border: none; background: none; color: var(--ink-secondary); cursor: pointer; font-size: 1rem; line-height: 1; }
+.sort-del:hover { color: var(--red-primary); }
+.preset-themes { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.preset-label { font-size: var(--fs-small); color: var(--ink-secondary); }
+.preset-btn { padding: 0.35rem 0.8rem; border: 1px solid var(--red-primary); border-radius: 20px; background: none; color: var(--red-primary); cursor: pointer; font-size: var(--fs-small); }
+.preset-btn:hover { background: var(--red-primary); color: #F7F2E9; }
+.tpl-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tpl-btn { padding: 0.4rem 0.7rem; border: 1px solid var(--gold-soft); border-radius: 6px; background: none; cursor: pointer; font-size: var(--fs-small); }
+.tpl-btn.on { border-color: var(--red-primary); color: var(--red-primary); }
+.brush-row { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; flex-wrap: wrap; }
+.brush-color { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--gold-soft); cursor: pointer; }
+.stamp-shelf { display: flex; gap: 0.5rem; margin: 0.5rem 0; }
+.stamp-btn { padding: 0.35rem 0.7rem; border: 1px dashed var(--red-primary); border-radius: 6px; background: none; color: var(--red-primary); cursor: pointer; font-size: var(--fs-small); }
+.stamp-btn.on { background: var(--red-primary); color: #F7F2E9; }
+.quote-picker { margin-top: 0.5rem; }
+.quote-row { padding: 0.4rem 0; border-bottom: 1px dashed var(--gold-soft); }
+.quote-row.on .quote-text { color: var(--red-primary); }
+.quote-text { display: block; width: 100%; text-align: left; border: none; background: none; cursor: pointer; color: var(--ink); font-size: var(--fs-small); line-height: 1.6; }
+.quote-from { display: block; color: var(--ink-secondary); font-size: var(--fs-tiny); }
+.postcard-wrap { width: 100%; max-width: 820px; margin: 0 auto; cursor: crosshair; touch-action: none; }
+.postcard-canvas { width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-float); display: block; }
+.postcard-tip { text-align: center; color: var(--ink-secondary); font-size: var(--fs-small); margin-top: 0.5rem; }
+.workshop-hero { text-align: center; padding: 2.5rem 1.5rem; }
+.workshop-slogan { font-family: var(--font-title); font-size: 1.6rem; color: var(--red-primary); line-height: 1.8; margin-bottom: 0.5rem; }
+.workshop-note { color: var(--ink-secondary); font-size: var(--fs-small); }
+.workshop-entries { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.workshop-entry { display: flex; flex-direction: column; gap: 0.3rem; width: 260px; padding: 1.5rem 1rem; border: 1px solid var(--gold-soft); border-radius: var(--radius-card); background: var(--linen-card); text-align: center; transition: transform var(--dur-mid) var(--ease-out), box-shadow var(--dur-mid) var(--ease-out); }
+.workshop-entry:hover { transform: translateY(-4px); box-shadow: var(--shadow-float); }
+.entry-icon { font-size: 2.2rem; }
+.entry-title { font-family: var(--font-title); color: var(--ink); }
+.entry-sub { font-size: var(--fs-small); color: var(--ink-secondary); }
+.workshop-status { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: 0.75rem 1rem; flex-wrap: wrap; }
+.badge-pill { padding: 0.35rem 0.8rem; border-radius: 20px; border: 1px dashed var(--ink-secondary); color: var(--ink-secondary); font-size: var(--fs-small); }
+.badge-pill.on { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+.status-note { color: var(--ink-secondary); font-size: var(--fs-small); }
+.wall-title { font-family: var(--font-title); margin: 1.5rem 0 0.75rem; }
+.wall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-grid); }
+@media (max-width: 900px) { .wall-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .wall-grid { grid-template-columns: 1fr; } }
+.ritual-box { text-align: center; padding: 0.5rem; }
+.ritual-copy { font-family: var(--font-title); font-size: 1.15rem; color: var(--red-primary); margin-bottom: 0.5rem; }
+.workshop-banner { display: block; margin-bottom: 1.25rem; padding: 0.9rem 1.25rem; text-align: center; transition: box-shadow var(--dur-mid) var(--ease-out); }
+.workshop-banner:hover { box-shadow: var(--shadow-float); }
+.banner-text { font-family: var(--font-title); color: var(--red-primary); }
+.narration-btn { border: 1px solid var(--gold-soft); border-radius: 20px; background: none; color: var(--ink-secondary); cursor: pointer; padding: 0.3rem 0.8rem; font-size: var(--fs-small); }
+.narration-btn:disabled { opacity: 0.5; cursor: not-allowed; }
