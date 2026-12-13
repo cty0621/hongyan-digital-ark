@@ -6,7 +6,7 @@ export const NAV_ITEMS = [
   { path: '/', label: '首页', children: [] },
   { path: '/digital-red', label: '数字红岩', children: [
     { path: '/digital-red/manuscript', label: '狱中八条·全息手稿' },
-    { path: '/digital-red', label: '文物会说话' } ] },
+    { path: '/digital-red', label: '红岩人物展馆' } ] },
   { path: '/intangible', label: '非遗匠心', children: [
     { path: '/intangible', label: '非遗目录' },
     { path: '/intangible/papercut', label: '剪纸模拟器' },
