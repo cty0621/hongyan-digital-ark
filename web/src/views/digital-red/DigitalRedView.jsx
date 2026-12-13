@@ -39,10 +39,6 @@ export default function DigitalRedView() {
                 <h3>📜 狱中八条 · 全息手稿</h3>
                 <p>悬浮旋转、点击条目，逐条读懂八条意见的背景与来源</p>
               </Link>
-              <Link to="/digital-red/photo-restore" className="feature-card linen-card">
-                <h3>🖼️ AI 老照片修复</h3>
-                <p>上传模糊历史照片，见证修复前后对比</p>
-              </Link>
             </div>
           </>
         )}

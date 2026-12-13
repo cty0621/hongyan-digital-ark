@@ -1,13 +1,12 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 
 // 导航数据（两级：一级栏目 + 二级子菜单），SiteHeader 复用
 export const NAV_ITEMS = [
   { path: '/', label: '首页', children: [] },
   { path: '/digital-red', label: '数字红岩', children: [
     { path: '/digital-red/manuscript', label: '狱中八条·全息手稿' },
-    { path: '/digital-red', label: '文物会说话' },
-    { path: '/digital-red/photo-restore', label: 'AI 老照片修复' } ] },
+    { path: '/digital-red', label: '文物会说话' } ] },
   { path: '/intangible', label: '非遗匠心', children: [
     { path: '/intangible', label: '非遗目录' },
     { path: '/intangible/papercut', label: '剪纸模拟器' },
@@ -16,7 +15,8 @@ export const NAV_ITEMS = [
   { path: '/ai-dream', label: 'AI 造梦', children: [
     { path: '/ai-dream/xiaolubu', label: '跨时空对话·小萝卜头' },
     { path: '/ai-dream/qa', label: '方舟知识库问答' },
-    { path: '/ai-dream/poem', label: '狱中诗风写诗' } ] },
+    { path: '/ai-dream/poem', label: '狱中诗风写诗' },
+    { path: '/ai-dream/photo-restore', label: 'AI 老照片修复' } ] },
   { path: '/plaza', label: '共创广场', children: [
     { path: '/plaza/workshop', label: '红忆工坊·文创' } ] },
   { path: '/study-tour', label: '云上研学', children: [
@@ -31,7 +31,7 @@ const HomeView = lazy(() => import('@/views/home/HomeView.jsx'))
 const DigitalRedView = lazy(() => import('@/views/digital-red/DigitalRedView.jsx'))
 const ManuscriptView = lazy(() => import('@/views/digital-red/ManuscriptView.jsx'))
 const RelicDetailView = lazy(() => import('@/views/digital-red/RelicDetailView.jsx'))
-const PhotoRestoreView = lazy(() => import('@/views/digital-red/PhotoRestoreView.jsx'))
+const PhotoRestoreView = lazy(() => import('@/views/ai-dream/PhotoRestoreView.jsx'))
 const IntangibleView = lazy(() => import('@/views/intangible/IntangibleView.jsx'))
 const IntangibleDetailView = lazy(() => import('@/views/intangible/IntangibleDetailView.jsx'))
 const PapercutView = lazy(() => import('@/views/intangible/PapercutView.jsx'))
@@ -66,7 +66,7 @@ export default function AppRoutes() {
         <Route path="/digital-red" element={<DigitalRedView />} />
         <Route path="/digital-red/manuscript" element={<ManuscriptView />} />
         <Route path="/digital-red/relic/:id" element={<RelicDetailView />} />
-        <Route path="/digital-red/photo-restore" element={<PhotoRestoreView />} />
+        <Route path="/digital-red/photo-restore" element={<Navigate to="/ai-dream/photo-restore" replace />} />
         <Route path="/intangible" element={<IntangibleView />} />
         <Route path="/intangible/:id" element={<IntangibleDetailView />} />
         <Route path="/intangible/papercut" element={<PapercutView />} />
@@ -76,6 +76,7 @@ export default function AppRoutes() {
         <Route path="/ai-dream/xiaolubu" element={<XiaolubuView />} />
         <Route path="/ai-dream/qa" element={<QaView />} />
         <Route path="/ai-dream/poem" element={<PoemView />} />
+        <Route path="/ai-dream/photo-restore" element={<PhotoRestoreView />} />
         <Route path="/plaza" element={<PlazaView />} />
         <Route path="/plaza/workshop" element={<WorkshopView />} />
         <Route path="/plaza/workshop/bracelet" element={<BraceletStudio />} />
