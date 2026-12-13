@@ -1,13 +1,13 @@
 // AIService 适配层：检索在前端（语料匹配），生成走代理；任何失败自动降级本地模拟
 import { matchCorpus } from '@/utils/corpus'
 import { localPoem } from '@/utils/poem'
+import { fallbackForXiaolubu } from '@/utils/xiaolubu-fallback'
 import { useDataStore } from '@/stores/data'
 import { useSettingsStore } from '@/stores/settings'
 
 const FETCH_TIMEOUT = 20000
 
 const BOUNDARY = {
-  xiaolubu: '这个我不太明白哦，你可以去方舟知识库问问。',
   qa: '暂无相关权威记载，无法回答这个问题。'
 }
 
@@ -20,12 +20,9 @@ function sourcesOf(matched) {
 }
 
 // 纯函数：把匹配到的语料组装成两种模式的本地回答
-export function composeLocalAnswer(mode, matched) {
-  if (!matched.length) return { answer: BOUNDARY[mode], sources: [] }
-  if (mode === 'xiaolubu') {
-    const top = matched.find(m => m.entry.child) || matched[0]
-    return { answer: top.entry.child || BOUNDARY.xiaolubu, sources: sourcesOf(matched) }
-  }
+export function composeLocalAnswer(mode, matched, question) {
+  if (mode === 'xiaolubu') return fallbackForXiaolubu(question, matched)
+  if (!matched.length) return { answer: BOUNDARY.qa, sources: [] }
   return { answer: matched.map(m => m.entry.content).join('\n\n'), sources: sourcesOf(matched) }
 }
 
@@ -65,13 +62,13 @@ export async function chat({ mode, question, history = [] }) {
   // 无权威资料：不发请求，直接返回边界语
   if (!matched.length) {
     settings.setMockBadge(true)
-    return { ...composeLocalAnswer(mode, matched), simulated: true }
+    return { ...composeLocalAnswer(mode, matched, question), simulated: true }
   }
 
   // 强制本地模式（设置面板可切换）
   if (settings.mode === 'local') {
     settings.setMockBadge(true)
-    return { ...composeLocalAnswer(mode, matched), simulated: true }
+    return { ...composeLocalAnswer(mode, matched, question), simulated: true }
   }
 
   try {
@@ -88,7 +85,7 @@ export async function chat({ mode, question, history = [] }) {
     return { answer: data.answer, sources: data.sources || [], simulated: false }
   } catch {
     settings.setMockBadge(true)
-    return { ...composeLocalAnswer(mode, matched), simulated: true }
+    return { ...composeLocalAnswer(mode, matched, question), simulated: true }
   }
 }
 

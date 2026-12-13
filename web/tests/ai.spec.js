@@ -30,9 +30,14 @@ describe('composeLocalAnswer', () => {
     expect(r.sources[0]).toMatchObject({ title: '来源一', url: 'https://a.cn', excerpt: '内容甲' })
   })
   it('xiaolubu 模式使用 child 口吻', () => {
-    const r = composeLocalAnswer('xiaolubu', matched)
+    const r = composeLocalAnswer('xiaolubu', matched, '什么是狱中八条')
     expect(r.answer).toContain('孩子的话甲')
     expect(r.sources).toHaveLength(2)
+  })
+  it('xiaolubu 无匹配语料时走文学兜底', () => {
+    const r = composeLocalAnswer('xiaolubu', [], '你害怕吗')
+    expect(r.answer).toContain('铁门响')
+    expect(r.sources).toHaveLength(0)
   })
 })
 
