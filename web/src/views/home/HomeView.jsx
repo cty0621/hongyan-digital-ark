@@ -72,7 +72,7 @@ export default function HomeView() {
 
   const entries = [
     { path: '/digital-red', icon: '🏮', title: '数字红岩', desc: '狱中八条全息手稿、红岩人物展馆' },
-    { path: '/intangible', icon: '✂️', title: '非遗匠心', desc: '剪纸模拟器、版画生成器、夏布竹编技艺' },
+    { path: '/intangible', icon: '✂️', title: '非遗匠心', desc: '重庆非遗文化展馆、3D 文创数字展厅' },
     { path: '/ai-dream', icon: '💬', title: 'AI 造梦', desc: '与小萝卜头跨时空对话、知识库问答、写诗、老照片修复' },
     { path: '/study-tour', icon: '🗺️', title: '云上研学', desc: '渣滓洞 VR 漫游、红色打卡地图、活动日历' }
   ]

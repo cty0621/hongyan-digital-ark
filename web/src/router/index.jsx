@@ -9,9 +9,7 @@ export const NAV_ITEMS = [
     { path: '/digital-red', label: '红岩人物展馆' } ] },
   { path: '/intangible', label: '非遗匠心', children: [
     { path: '/intangible', label: '重庆非遗文化展馆' },
-    { path: '/intangible/papercut', label: '3D 文创数字展厅（文创+盲盒模块）' },
-    { path: '/intangible/print', label: '版画生成器' },
-    { path: '/intangible/crafts', label: '夏布·竹编文创' } ] },
+    { path: '/intangible/papercut', label: '3D 文创数字展厅（文创+盲盒模块）' } ] },
   { path: '/ai-dream', label: 'AI 造梦', children: [
     { path: '/ai-dream/xiaolubu', label: '跨时空对话·小萝卜头' },
     { path: '/ai-dream/qa', label: '方舟知识库问答' },
