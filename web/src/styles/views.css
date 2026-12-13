@@ -340,3 +340,37 @@
 .shelf-banner:hover { box-shadow: var(--shadow-float); }
 .shelf-banner-icon { font-size: 1.6rem; flex: none; }
 .shelf-banner-text { font-family: var(--font-title); color: var(--red-primary); }
+
+/* 红岩人物展馆 · Print Gallery 风格 */
+.people-hero { text-align: center; padding: 2.5rem 1rem 1.5rem; }
+.people-hero .eyebrow { display: inline-block; background: var(--yellow-accent); color: var(--ink-purple); font-size: var(--fs-tiny); font-weight: 600; padding: 4px 14px; border-radius: 20px; margin-bottom: 1rem; }
+.people-hero h1 { font-size: var(--fs-h1); color: var(--ink-purple); font-family: var(--font-title); margin-bottom: 0.75rem; }
+.people-hero p { color: var(--ink-secondary); font-size: var(--fs-body); max-width: 620px; margin: 0 auto; }
+.people-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 1.5rem 0 2rem; }
+.people-chip { border: 1px solid var(--card-cream); background: var(--linen-card); color: var(--ink-secondary); border-radius: 20px; padding: 6px 16px; font-size: var(--fs-small); cursor: pointer; transition: all var(--dur-fast) var(--ease-out); }
+.people-chip:hover { border-color: var(--yellow-accent); color: var(--ink-purple); }
+.people-chip.active { background: var(--yellow-accent); border-color: var(--yellow-accent); color: var(--ink-purple); font-weight: 600; }
+.people-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-grid); }
+.people-card { position: relative; background: var(--card-cream); border: 1px solid var(--gold-soft); border-radius: var(--radius-card); overflow: hidden; cursor: pointer; transition: transform var(--dur-mid) var(--ease-out), box-shadow var(--dur-mid) var(--ease-out); }
+.people-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-float); }
+.people-cover { background: var(--linen-card); }
+.people-cover img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; display: block; }
+.people-body { padding: 0.9rem 1rem 1rem; }
+.people-name { font-family: var(--font-title); font-size: var(--fs-h3); color: var(--ink-purple); }
+.people-years { font-size: var(--fs-tiny); color: var(--ink-secondary); margin-bottom: 0.4rem; }
+.people-motto { font-size: var(--fs-small); color: var(--ink-purple); font-weight: 600; margin-bottom: 0.5rem; }
+.people-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.people-tag { background: rgba(255, 255, 255, 0.7); border-radius: 4px; padding: 2px 8px; font-size: var(--fs-tiny); color: var(--ink-secondary); }
+.people-story-badge { position: absolute; top: 0.6rem; right: 0.6rem; background: var(--red-primary); color: #fff; font-size: var(--fs-tiny); padding: 4px 10px; border-radius: 14px; box-shadow: var(--shadow-card); }
+.people-band { background: var(--yellow-accent); border-radius: var(--radius-card); padding: 2rem 1.5rem; margin: 2.5rem 0; }
+.people-band-title { font-family: var(--font-title); font-size: var(--fs-h2); color: var(--ink-purple); text-align: center; margin-bottom: 1.2rem; }
+.people-band-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.people-band-col { background: rgba(255, 255, 255, 0.55); border-radius: 8px; padding: 1rem 1.2rem; }
+.people-band-col h4 { color: var(--ink-purple); margin-bottom: 0.5rem; }
+.people-band-col p { color: var(--ink-purple); font-size: var(--fs-small); opacity: 0.85; line-height: 1.7; }
+.people-more-note { text-align: center; color: var(--ink-secondary); font-size: var(--fs-small); margin-top: 1rem; }
+@media (max-width: 900px) { .people-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .people-grid { grid-template-columns: 1fr; }
+  .people-band-cols { grid-template-columns: 1fr; }
+}

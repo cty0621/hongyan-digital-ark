@@ -15,6 +15,11 @@
   --header-bg: rgba(247, 242, 233, 0.96);
   --footer-text: #E8E0D0;
   --footer-text-soft: rgba(232, 224, 208, 0.85);
+  /* 人物馆 · Print Gallery 风格 */
+  --yellow-accent: #fbe260;
+  --yellow-soft: #f4e7a8;
+  --ink-purple: #352f4b;
+  --card-cream: #edd9b9;
   --success: #4E7A5A;
   --warning: #B8860B;
   --danger: #A03A3A;
