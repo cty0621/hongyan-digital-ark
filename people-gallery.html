@@ -418,7 +418,7 @@ const warmFill = new THREE.PointLight(0xffd99a, 1.15, 13, 1.8); warmFill.positio
 
 const spaceTextureLoader = new THREE.TextureLoader();
 function spaceTexture(file, repeatX = 1, repeatY = 1) {
-  const t = spaceTextureLoader.load(`/assets/img/gallery-space/${file}`);
+  const t = spaceTextureLoader.load(`./assets/img/gallery-space/${file}`);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   t.wrapS = THREE.RepeatWrapping;
