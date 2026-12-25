@@ -1,229 +1,248 @@
-### Task 1: 工程脚手架与基础配置
+### Task 1: 答题题库数据 quiz.json
 
 **Files:**
-- Create: `web/package.json`、`web/vite.config.js`、`web/.npmrc`、`web/index.html`、`web/src/main.js`、`web/src/App.vue`、`web/.gitignore`、`server/package.json`、`server/.env.example`、`.gitignore`、`README.md`、`docs/collab/人机协同节点记录.md`、`docs/collab/设计说明素材.md`
-- 根目录执行 `git init`
+- Create: `web/src/data/quiz.json`
+- Modify: `web/src/stores/data.js`（loadAll 加载 quiz）
 
 **Interfaces:**
-- Produces: 根/`web`/`server` 三包结构；`npm run dev` 启动开发服务器（5173）；`npm run build` 产出 `web/dist`；Vite 代理 `/api` → `http://localhost:3000`；别名 `@` → `web/src`。
+- Consumes: 6 点位名称与 `MapView.jsx` SITES 一致；题目史实依据 `web/src/data/corpus.json` 语料。
+- Produces: `quiz.json` 结构 `{ sites: [{ id, name, desc, questions: [{ q, options[4], answer(0-3), explain, source:{title,url} }] }] }`，供 Task 2 纯函数与 Task 4 页面消费；`useDataStore` 新增 `quiz: []` 状态字段。
 
-- [ ] **Step 1: 初始化 git 仓库与 .gitignore**
+- [ ] **Step 1: 创建题库文件**
 
-```bash
-cd "D:\红岩·非遗数字方舟"
-git init
-```
-
-创建根 `.gitignore`：
-
-```gitignore
-node_modules/
-dist/
-*.local
-server/.env
-.DS_Store
-Thumbs.db
-~$*.docx
-```
-
-- [ ] **Step 2: 创建 web 脚手架**
-
-```bash
-cd "D:\红岩·非遗数字方舟"
-npm create vite@latest web -- --template vue
-cd web
-npm install
-npm install vue-router@4 pinia element-plus echarts three
-npm install -D vitest
-```
-
-创建 `web/.npmrc`：
-
-```
-registry=https://registry.npmmirror.com
-```
-
-- [ ] **Step 3: 编写 web/vite.config.js**
-
-```js
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import { fileURLToPath, URL } from 'node:url'
-
-export default defineConfig({
-  plugins: [vue()],
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) }
-  },
-  server: {
-    port: 5173,
-    proxy: { '/api': { target: 'http://localhost:3000', changeOrigin: true } }
-  },
-  test: {
-    environment: 'node',
-    include: ['tests/**/*.spec.js']
-  }
-})
-```
-
-修改 `web/package.json` 的 scripts：
-
-```json
-"scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "preview": "vite preview",
-  "test": "vitest run"
-}
-```
-
-- [ ] **Step 4: 编写 web/index.html**
-
-```html
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="红岩·非遗数字方舟——以非遗为舟，载红岩精神，以 AI 为桥，跨时空对话" />
-    <title>红岩·非遗数字方舟</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
-```
-
-- [ ] **Step 5: 编写 web/src/main.js 与 App.vue**
-
-`web/src/main.js`（全局样式装配见 Task 2，此处先引用占位）：
-
-```js
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
-import App from './App.vue'
-import router from './router'
-import './styles/tokens.css'
-import './styles/global.css'
-import './styles/element-override.css'
-
-createApp(App).use(createPinia()).use(router).use(ElementPlus, { locale: zhCn }).mount('#app')
-```
-
-`web/src/App.vue`：
-
-```vue
-<template>
-  <router-view />
-</template>
-```
-
-（为让 Task 1 可独立验收，`web/src/router/index.js` 先建最小路由指向 App 内的欢迎页，Task 3 再替换为完整路由。创建 `web/src/router/index.js`：）
-
-```js
-import { createRouter, createWebHistory } from 'vue-router'
-
-const router = createRouter({
-  history: createWebHistory(),
-  routes: [{ path: '/', component: () => import('@/App.vue') }]
-})
-
-export default router
-```
-
-同时创建三个样式占位文件（各一行注释即可）：
-
-```css
-/* tokens.css / global.css / element-override.css —— Task 2 填充 */
-```
-
-- [ ] **Step 6: 创建 server 骨架**
-
-`server/package.json`：
+创建 `web/src/data/quiz.json`，内容如下（6 点位 × 4 题，共 24 题；JSON 文件注释省略，中文内容直接使用）：
 
 ```json
 {
-  "name": "hongyan-ark-server",
-  "private": true,
-  "type": "module",
-  "scripts": { "start": "node index.js" },
-  "dependencies": { "express": "^4.19.2", "dotenv": "^16.4.5" }
+  "sites": [
+    {
+      "id": "zhazidong",
+      "name": "渣滓洞监狱旧址",
+      "desc": "全国重点文物保护单位，红岩精神重要载体。",
+      "questions": [
+        {
+          "q": "渣滓洞监狱位于重庆的哪座山？",
+          "options": ["歌乐山", "南山", "缙云山", "铁山坪"],
+          "answer": 0,
+          "explain": "渣滓洞位于沙坪坝区歌乐山麓，原是一座小煤窑，因煤少渣多而得名。",
+          "source": { "title": "红岩联线·渣滓洞旧址简介", "url": "" }
+        },
+        {
+          "q": "小说《红岩》中「江姐」的历史原型是？",
+          "options": ["江竹筠", "赵一曼", "刘胡兰", "江雪琴"],
+          "answer": 0,
+          "explain": "江姐的历史原型是江竹筠烈士，1949 年 11 月 14 日牺牲于歌乐山电台岚垭。",
+          "source": { "title": "红岩革命历史博物馆·江竹筠生平", "url": "" }
+        },
+        {
+          "q": "1949 年 11 月 27 日，渣滓洞发生了什么？",
+          "options": ["革命志士被集体屠杀", "监狱建成投入使用", "革命志士全部成功越狱", "监狱移交人民政府"],
+          "answer": 0,
+          "explain": "11·27 大屠杀中，特务对关押在渣滓洞、白公馆的革命者进行集体屠杀，殉难者 300 余人。",
+          "source": { "title": "红岩联线·11·27 烈士殉难纪念专题", "url": "" }
+        },
+        {
+          "q": "渣滓洞在被用作监狱之前是什么场所？",
+          "options": ["小煤窑", "兵工厂", "粮仓", "学校"],
+          "answer": 0,
+          "explain": "渣滓洞原为人工采煤的小煤窑，后由军统改为看守所关押革命者。",
+          "source": { "title": "红岩联线·渣滓洞旧址简介", "url": "" }
+        }
+      ]
+    },
+    {
+      "id": "baigongguan",
+      "name": "白公馆监狱旧址",
+      "desc": "小萝卜头一家曾被囚禁于此。",
+      "questions": [
+        {
+          "q": "「小萝卜头」的本名是？",
+          "options": ["宋振中", "宋振华", "宋绮云", "宋振国"],
+          "answer": 0,
+          "explain": "小萝卜头本名宋振中，出生 8 个月随父母入狱，牺牲时年仅 8 岁，是共和国最小的烈士。",
+          "source": { "title": "红岩革命历史博物馆·小萝卜头专题", "url": "" }
+        },
+        {
+          "q": "白公馆原是军阀谁的别墅？",
+          "options": ["白驹", "杨森", "刘湘", "卢作孚"],
+          "answer": 0,
+          "explain": "白公馆原是四川军阀白驹的郊外别墅，名为「香山别墅」。",
+          "source": { "title": "红岩联线·白公馆旧址简介", "url": "" }
+        },
+        {
+          "q": "小萝卜头牺牲时年仅几岁？",
+          "options": ["8 岁", "5 岁", "10 岁", "12 岁"],
+          "answer": 0,
+          "explain": "1949 年 9 月 6 日，宋振中与父母在松林坡被杀害，年仅 8 岁。",
+          "source": { "title": "红岩革命历史博物馆·小萝卜头专题", "url": "" }
+        },
+        {
+          "q": "白公馆曾囚禁过哪位发动西安事变的爱国将领？",
+          "options": ["杨虎城", "张学良", "冯玉祥", "戴安澜"],
+          "answer": 0,
+          "explain": "杨虎城将军及家眷曾被囚禁于白公馆，1949 年 9 月 6 日在此遇害。",
+          "source": { "title": "红岩联线·白公馆旧址简介", "url": "" }
+        }
+      ]
+    },
+    {
+      "id": "hongyancun",
+      "name": "红岩革命纪念馆",
+      "desc": "中共中央南方局暨八路军驻重庆办事处旧址所在地。",
+      "questions": [
+        {
+          "q": "红岩村曾是中共中央哪个机关的所在地？",
+          "options": ["南方局", "北方局", "长江局", "中原局"],
+          "answer": 0,
+          "explain": "红岩村是中共中央南方局暨八路军驻重庆办事处旧址所在地。",
+          "source": { "title": "红岩革命纪念馆·场馆介绍", "url": "" }
+        },
+        {
+          "q": "抗战时期在红岩村领导中共中央南方局工作的是？",
+          "options": ["周恩来", "刘少奇", "陈毅", "彭德怀"],
+          "answer": 0,
+          "explain": "周恩来同志长期在红岩村领导南方局工作，红岩村因此成为红岩精神的象征。",
+          "source": { "title": "红岩革命纪念馆·南方局历史陈列", "url": "" }
+        },
+        {
+          "q": "与「红岩精神」最常被一同提起的歌曲是？",
+          "options": ["《红梅赞》", "《歌唱祖国》", "《黄河大合唱》", "《东方红》"],
+          "answer": 0,
+          "explain": "歌剧《江姐》主题曲《红梅赞》中「红岩上红梅开」成为红岩精神的经典意象。",
+          "source": { "title": "歌剧《江姐》主题曲《红梅赞》", "url": "" }
+        },
+        {
+          "q": "红岩革命纪念馆位于重庆哪个区？",
+          "options": ["渝中区", "沙坪坝区", "南岸区", "江北区"],
+          "answer": 0,
+          "explain": "红岩革命纪念馆位于重庆市渝中区红岩村 52 号。",
+          "source": { "title": "红岩革命纪念馆·参观指南", "url": "" }
+        }
+      ]
+    },
+    {
+      "id": "qijiang",
+      "name": "綦江农民版画院",
+      "desc": "国家级非遗綦江农民版画的传承展示基地。",
+      "questions": [
+        {
+          "q": "綦江农民版画创作的主要工具是？",
+          "options": ["刻刀", "毛笔", "剪刀", "织机"],
+          "answer": 0,
+          "explain": "綦江农民版画以刀代笔，在木版上刻制图案再拓印成画。",
+          "source": { "title": "綦江农民版画院·技艺介绍", "url": "" }
+        },
+        {
+          "q": "綦江农民版画的题材多取自？",
+          "options": ["乡村生活与民间故事", "宫廷生活", "都市夜景", "海港贸易"],
+          "answer": 0,
+          "explain": "农民版画出自田间地头，题材多为乡村生活、丰收场景与民间故事。",
+          "source": { "title": "綦江农民版画院·技艺介绍", "url": "" }
+        },
+        {
+          "q": "版画制作中「拓印」的作用是？",
+          "options": ["把刻好的版转印到纸上", "给画面描线", "装裱画作", "裁切纸张"],
+          "answer": 0,
+          "explain": "拓印是把刻好的版刷上颜料，转印到纸上形成画面的工序。",
+          "source": { "title": "綦江农民版画院·技艺介绍", "url": "" }
+        },
+        {
+          "q": "红岩主题版画作品中最常见的意象是？",
+          "options": ["红梅", "荷花", "牡丹", "菊花"],
+          "answer": 0,
+          "explain": "红梅傲雪象征红岩英烈不屈精神，是红色主题版画的核心意象。",
+          "source": { "title": "綦江农民版画院·红色主题作品展", "url": "" }
+        }
+      ]
+    },
+    {
+      "id": "rongchang",
+      "name": "荣昌夏布小镇",
+      "desc": "国家级非遗荣昌夏布织造技艺的展示与体验地。",
+      "questions": [
+        {
+          "q": "夏布的主要原料是？",
+          "options": ["苎麻", "棉花", "蚕丝", "羊毛"],
+          "answer": 0,
+          "explain": "夏布由苎麻纤维绩纱织造而成，透气挺括，是千年历史的天然织物。",
+          "source": { "title": "荣昌夏布小镇·技艺介绍", "url": "" }
+        },
+        {
+          "q": "荣昌夏布织造技艺列入非遗名录的时间是？",
+          "options": ["2008 年", "1998 年", "2016 年", "2021 年"],
+          "answer": 0,
+          "explain": "2008 年荣昌夏布织造技艺列入第二批国家级非物质文化遗产名录。",
+          "source": { "title": "国家级非遗代表性项目名录", "url": "" }
+        },
+        {
+          "q": "夏布织造中「绩麻」指的是？",
+          "options": ["把麻纤维绩接成纱线", "给布染色", "裁剪布料", "刺绣装饰"],
+          "answer": 0,
+          "explain": "绩麻是将苎麻纤维撕细后绩接成纱线，是夏布织造最基础的工序。",
+          "source": { "title": "荣昌夏布小镇·技艺介绍", "url": "" }
+        },
+        {
+          "q": "体验「夏布红梅杯垫」制作的研学活动在？",
+          "options": ["荣昌夏布小镇", "渣滓洞旧址", "白公馆旧址", "重庆市川剧院"],
+          "answer": 0,
+          "explain": "项目研学活动「荣昌夏布小镇织造体验」含完成一方夏布红梅杯垫的环节。",
+          "source": { "title": "研学活动日历·荣昌夏布小镇织造体验", "url": "" }
+        }
+      ]
+    },
+    {
+      "id": "chuanju",
+      "name": "重庆市川剧院",
+      "desc": "国家级非遗川剧的演出与传承基地。",
+      "questions": [
+        {
+          "q": "川剧「变脸」属于哪一类技艺？",
+          "options": ["戏曲绝技", "魔术", "杂技", "舞蹈"],
+          "answer": 0,
+          "explain": "变脸是川剧特有的表演绝技，用以表现人物情绪的瞬间变化。",
+          "source": { "title": "重庆市川剧院·川剧知识", "url": "" }
+        },
+        {
+          "q": "川剧列入国家级非遗名录的时间是？",
+          "options": ["2006 年", "2000 年", "2012 年", "2018 年"],
+          "answer": 0,
+          "explain": "2006 年川剧列入第一批国家级非物质文化遗产名录。",
+          "source": { "title": "国家级非遗代表性项目名录", "url": "" }
+        },
+        {
+          "q": "江姐形象被搬上川剧舞台，体现的是？",
+          "options": ["非遗与红色文化的融合", "川剧的衰落", "现代影视的兴起", "旅游业的繁荣"],
+          "answer": 0,
+          "explain": "用川剧演绎红岩故事，是传统非遗与红色文化融合传承的典型。",
+          "source": { "title": "重庆市川剧院·红色题材剧目", "url": "" }
+        },
+        {
+          "q": "重庆市川剧院位于哪个区？",
+          "options": ["渝中区", "荣昌区", "綦江区", "沙坪坝区"],
+          "answer": 0,
+          "explain": "重庆市川剧院位于重庆市渝中区。",
+          "source": { "title": "重庆市川剧院·联系我们", "url": "" }
+        }
+      ]
+    }
+  ]
 }
 ```
 
-`server/.env.example`：
+- [ ] **Step 2: data store 加载 quiz**
 
-```
-# 供应商：deepseek 或 glm
-PROVIDER=deepseek
-DEEPSEEK_API_KEY=
-GLM_API_KEY=
-PORT=3000
-```
+修改 `web/src/stores/data.js`：
+1. 顶部 import 区加入 `import quiz from '@/data/quiz.json'`（放在 `import corpus` 之后）。
+2. 状态初始字段 `corpus: [],` 之后加入 `quiz: [],`。
+3. `set({ relics, intangible, works, activities, articles, corpus, loading: false })` 改为 `set({ relics, intangible, works, activities, articles, corpus, quiz, loading: false })`。
 
-- [ ] **Step 7: 创建毕业设计工作稿模板**
+- [ ] **Step 3: 验证加载并提交**
 
-`docs/collab/人机协同节点记录.md`：
+Run: `cd web && npm run test`
+Expected: 现有 33 例全部通过（新数据不影响旧用例）。
 
-```markdown
-# 人机协同节点记录（工作稿）
-
-> 对应模板要求：全文 ≥ 12 个节点，编号 N任务号-序号；指令原文必须一字不改粘贴。
-
-| 节点 | 任务 | 偏差类型(A-E) | 指令原文 | AI 结果 | 我的判断 | 调整 | 留痕 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-```
-
-`docs/collab/设计说明素材.md`：
-
-```markdown
-# 设计说明素材（工作稿）
-
-## 风格板（含色号）
-## 线框图
-## 否掉的方案（截图 + 理由）
-## AI 失败/偏离记录（≥3 处）
-```
-
-- [ ] **Step 8: 编写 README.md**
-
-```markdown
-# 红岩·非遗数字方舟
-
-集红岩史料数字化展示、重庆非遗体验、AI 跨时空交互、用户文创共创、线上研学导览于一体的沉浸式 Web 平台（毕业设计）。
-
-## 启动
-
+Run:
 ```bash
-cd web && npm install && npm run dev   # 前端 http://localhost:5173
-cd server && npm install && npm start  # AI 代理 http://localhost:3000（可选，未启动时 AI 自动模拟模式）
-```
-
-## 部署
-
-`npm run build` 产出 `web/dist`；云服务器 Nginx 托管 dist 并将 `/api` 反代到 Node 代理。
-
-## 文档
-
-- 设计规格：`docs/superpowers/specs/`
-- 实施计划：`docs/superpowers/plans/`
-```
-
-- [ ] **Step 9: 验证**
-
-```bash
-cd "D:\红岩·非遗数字方舟\web" && npm run build
-```
-
-Expected: 构建成功，产出 `dist/`。再执行 `npm run dev`，浏览器打开 http://localhost:5173 出现页面即通过。
-
-- [ ] **Step 10: 提交（须先向用户确认）**
-
-```bash
-git add -A && git commit -m "chore: 初始化工程脚手架与基础配置"
+cd /d/红岩·非遗数字方舟 && git add web/src/data/quiz.json web/src/stores/data.js && git commit -m "feat: 研学答题题库数据（6 点位 × 4 题）"
 ```
 
