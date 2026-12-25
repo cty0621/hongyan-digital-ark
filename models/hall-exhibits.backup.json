@@ -1,0 +1,18 @@
+[
+  { "id": "p1", "type": "image", "url": "/assets/img/exhibits/jiangjie.jpg", "width": 0.85, "height": 0, "position": [-5.646, 1.72, 4.725], "rotationY": 1.395, "title": "江姐 · 蜀绣", "desc": "原型江竹筠。一针一线绣红旗，竹之直节，是为共产党人的气节。" },
+  { "id": "p2", "type": "image", "url": "/assets/img/exhibits/101.jpg", "width": 1.25, "height": 0, "position": [-5.416, 1.72, 3.365], "rotationY": 1.395, "title": "红岩 · 非遗总览", "desc": "红岩精神与重庆非遗的相遇：以非遗为舟，载红岩精神，跨时空对话。" },
+  { "id": "p3", "type": "image", "url": "/assets/img/exhibits/chenggang.jpg", "width": 0.85, "height": 0, "position": [-2.6, 1.72, -5.726], "rotationY": 0, "title": "成岗 · 篆刻", "desc": "原型陈然，《挺进报》负责人。笔墨为刃，一枚火漆印鉴就是承诺的凭证。" },
+  { "id": "p4", "type": "image", "url": "/assets/img/exhibits/huaziliang.jpg", "width": 0.85, "height": 0, "position": [-1.4, 1.72, -5.726], "rotationY": 0, "title": "华子良 · 大漆", "desc": "原型韩子栋，白公馆装疯十五年。大漆七道工序，一道都不能省；等待黎明，十五年一天都不能松。" },
+
+  { "id": "a1", "type": "image", "url": "/assets/img/exhibits/feiyi-zonglan.jpg", "width": 0.8, "height": 0, "position": [-1.3, 1.12, -1.916], "rotationY": 0, "title": "重庆非遗文化", "desc": "一刀一线、一窑一漆，坚守跨越时空：重庆剪纸、蜀绣、奉节木雕、竹编、重庆竹编、大漆髹器、荣昌陶。" },
+  { "id": "a2", "type": "image", "url": "/assets/img/exhibits/daqi-ban.jpg", "width": 0.8, "height": 0, "position": [-0.43, 1.12, -1.916], "rotationY": 0, "title": "大漆漆器 · 一层一漆", "desc": "巴渝大漆取天然生漆，反复髹涂、层层阴干，器物坚硬温润、色泽沉静厚重。制胎—裱布—髹漆—打磨—装饰—推光，一道都不能省。" },
+  { "id": "a3", "type": "image", "url": "/assets/img/exhibits/zhubian-ban.jpg", "width": 0.8, "height": 0, "position": [0.44, 1.12, -1.916], "rotationY": 0, "title": "重庆竹编 · 经纬交错", "desc": "重庆山地多竹，竹编源远流长，粗编实用、细编可入画。采竹—刮青—劈丝—编织—锁边—抛光，一根一竹编成生活。" },
+  { "id": "a4", "type": "image", "url": "/assets/img/exhibits/mudiao-ban.jpg", "width": 0.8, "height": 0, "position": [1.3, 1.12, -1.916], "rotationY": 0, "title": "奉节木雕 · 一刀一木", "desc": "依托三峡文化，技法含圆雕、浮雕、透雕，风格雄浑大气，多用于建筑构件、摆件与祭祀造像。选料—打坯—细雕—打磨—上漆—打蜡。" },
+  { "id": "a5", "type": "image", "url": "/assets/img/exhibits/shuxiu-ban.jpg", "width": 0.8, "height": 0, "position": [-1.3, 1.95, -1.916], "rotationY": 0, "title": "蜀绣 · 一针一线", "desc": "以软缎和彩丝为原料，针法丰富、针脚平齐、片线光亮，具浓厚的巴渝地方特色。备料—描稿—配线—刺绣—整烫—装裱。" },
+  { "id": "a6", "type": "image", "url": "/assets/img/exhibits/jianzhi-ban.jpg", "width": 0.8, "height": 0, "position": [-0.43, 1.95, -1.916], "rotationY": 0, "title": "重庆剪纸 · 一刀一纸", "desc": "明清时期盛行于渝北、綦江、北碚等地，剪刻结合，线条顿挫有力。选纸—起稿—下剪—修刻—裱贴。" },
+  { "id": "a7", "type": "image", "url": "/assets/img/exhibits/zhubian-qiu.jpg", "width": 0.95, "height": 0, "position": [0.44, 1.95, -1.916], "rotationY": 0, "title": "竹编 · 经纬成器", "desc": "竹丝经纬交错，编出通透的球与器物，山水城郭都在篾丝之间。一屈一伸，守住骨气。" },
+  { "id": "a8", "type": "image", "url": "/assets/img/exhibits/mudiao-shan.jpg", "width": 0.95, "height": 0, "position": [1.3, 1.95, -1.916], "rotationY": 0, "title": "木雕 · 三峡入木", "desc": "三峡的崖壁与人家被一刀一凿留在木纹里：刀走木纹，山随刀起，人间烟火便在木上落了脚。" },
+
+  { "id": "b1", "type": "image", "url": "/assets/img/exhibits/rongchangtao.jpg", "width": 0.95, "height": 0, "position": [5.806, 1.68, 5.3], "rotationY": -1.571, "title": "荣昌陶 · 一窑一火", "desc": "荣昌陶取本地陶土，拉坯、施釉、入窑，火候定成败。素坯再朴实，烧成后也能映出光。" },
+  { "id": "b2", "type": "image", "url": "/assets/img/exhibits/daqi-qi.jpg", "width": 0.95, "height": 0, "position": [5.806, 1.68, 4.2], "rotationY": -1.571, "title": "大漆髹器 · 层层阴干", "desc": "黑漆作底，朱漆描金，一盘一盒都要反复髹涂、耐心阴干。慢，是它的工艺，也是它的性格。" }
+]

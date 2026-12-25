@@ -1,0 +1,135 @@
+{
+  "base": "./art/cover-base.webp",
+  "cover": "./art/cover.webp",
+  "size": [
+    940,
+    1316
+  ],
+  "winterEffects": false,
+  "items": [
+    {
+      "id": "cloud-left",
+      "src": "./art/elements/cloud-left.webp",
+      "box": [
+        190,
+        492,
+        190
+      ],
+      "lift": 0.01
+    },
+    {
+      "id": "star-top",
+      "src": "./art/elements/star-top.webp",
+      "box": [
+        700,
+        160,
+        98
+      ],
+      "lift": 0.012,
+      "bob": 0.0014
+    },
+    {
+      "id": "pine-right",
+      "src": "./art/elements/pine-right.webp",
+      "box": [
+        600,
+        732,
+        255
+      ],
+      "lift": 0.015
+    },
+    {
+      "id": "red-rock",
+      "src": "./art/elements/red-rock.webp",
+      "box": [
+        238,
+        552,
+        430
+      ],
+      "lift": 0.018
+    },
+    {
+      "id": "dove",
+      "src": "./art/elements/dove.webp",
+      "box": [
+        562,
+        355,
+        232
+      ],
+      "lift": 0.021,
+      "bob": 0.0012
+    },
+    {
+      "id": "plum-left",
+      "src": "./art/elements/plum-left.webp",
+      "box": [
+        145,
+        638,
+        285
+      ],
+      "lift": 0.024
+    },
+    {
+      "id": "cloud-sill",
+      "src": "./art/elements/cloud-left.webp",
+      "box": [
+        536,
+        846,
+        235
+      ],
+      "lift": 0.027
+    },
+    {
+      "id": "ribbon",
+      "src": "./art/elements/ribbon.webp",
+      "box": [
+        202,
+        952,
+        536
+      ],
+      "lift": 0.03
+    },
+    {
+      "id": "badge",
+      "src": "./art/elements/badge.webp",
+      "box": [
+        400,
+        1122,
+        140
+      ],
+      "lift": 0.034
+    }
+  ],
+  "motifs": [
+    {
+      "src": "./art/elements/badge.webp",
+      "px": 420
+    },
+    {
+      "src": "./art/elements/star-top.webp",
+      "px": 260
+    }
+  ],
+  "glow": {
+    "at": [
+      505,
+      400
+    ],
+    "color": "#ffd37a",
+    "size": 0.52,
+    "intensity": 0.5,
+    "flicker": true
+  },
+  "particles": {
+    "kind": "gold",
+    "area": [
+      230,
+      260,
+      450,
+      520
+    ],
+    "count": 36,
+    "size": 0.15
+  },
+  "backLine": ""
+}

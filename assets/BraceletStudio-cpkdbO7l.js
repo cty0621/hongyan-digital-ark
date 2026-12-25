@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-BpqhObb0.js";var t=e();function n(){return(0,t.jsx)(`iframe`,{src:`/hongyan-digital-ark/clone-beads/index.html?v=20261225-soundfix`,title:`盘串 · 禅意`,className:`beads-clone-frame`,style:{width:`100%`,height:`calc(100vh - 64px)`,border:0,display:`block`,background:`#111f16`}})}export{n as default};

@@ -1,0 +1,1 @@
+import{n as e}from"./vendor-BpqhObb0.js";var t=`hongyan-chat-sessions`;try{typeof localStorage<`u`&&localStorage.removeItem(t)}catch{}var n=e((e,t)=>({sessions:{xiaolubu:[],qa:[]},addMessage(n,r){let i=[...t().sessions[n],{ts:Date.now(),...r}].slice(-60);e({sessions:{...t().sessions,[n]:i}})},clear(n){e({sessions:{...t().sessions,[n]:[]}})}}));export{n as t};

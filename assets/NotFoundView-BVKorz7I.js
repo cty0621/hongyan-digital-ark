@@ -1,0 +1,1 @@
+import{t as e,y as t}from"./vendor-BpqhObb0.js";var n=e();function r(){return(0,n.jsxs)(`div`,{className:`page-container`,style:{textAlign:`center`},children:[(0,n.jsx)(`h1`,{style:{fontSize:`4rem`},children:`404`}),(0,n.jsx)(`p`,{style:{margin:`1rem 0`},children:`这一页沉入了历史的烟云，没有找到。`}),(0,n.jsx)(t,{to:`/`,className:`btn btn-primary`,children:`返回方舟首页`})]})}export{r as default};
