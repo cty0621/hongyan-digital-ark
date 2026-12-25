@@ -10,3 +10,26 @@ Thumbs.db
 docs/research/motdes/page.html
 docs/research/motdes/shots/*.png
 web/.npm-cache/
+
+# 本地临时/构建目录
+/.tmp-*
+/story-xiaoluobotou-tools/
+/馆阁楷_猫啃网/
+/%NODE_HOME%/
+/web/%NODE_HOME%/
+
+# 根目录大型模型与临时导出（另存部署包，不进 Git）
+/展厅.glb
+/展厅.skp
+/hero-standalone.html
+/motdes_payload.txt
+/code_try*.json
+
+# 备份、预览与日志文件
+*.bak
+*.bak-*
+*.log
+/web/public/story/_preview.html
+
+# 第三方参考抓取素材（体积大，仅本地研究使用）
+/docs/research/motdes-*/
