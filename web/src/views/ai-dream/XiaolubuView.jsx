@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import XiaolubuSceneChat from '@/components/chat/XiaolubuSceneChat.jsx'
+import kbXiaolubu from '@/data/kb-xiaolubu.json'
 
 // 跨时空对话：参考视频作场景背景（数字之海 + 光柱）+ 深色对话面板
 export default function XiaolubuView() {
@@ -27,7 +28,7 @@ export default function XiaolubuView() {
         </Link>
         <div className="xls-title">
           <h1>跨时空对话 · 小萝卜头</h1>
-          <p>宋振中（1941—1949）· 狱中长大的孩子 · 第一人称讲述（AI 演绎，关键史实有依据）</p>
+          <p>宋振中（1941—1949）· 独立知识库「小萝卜头知识库」{kbXiaolubu.length} 条口述 · 第一人称讲述（AI 演绎，关键史实有依据）</p>
         </div>
         <span className="xls-status"><i />跨时空连线中</span>
       </header>

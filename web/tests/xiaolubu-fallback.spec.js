@@ -2,19 +2,20 @@ import { describe, it, expect } from 'vitest'
 import { fallbackForXiaolubu, BOUNDARY_TEXT, DEFAULT_REPLY, LITERARY_REPLIES } from '@/utils/xiaolubu-fallback'
 
 const matched = [
-  { entry: { title: '白公馆', content: '白公馆位于重庆歌乐山……', child: '我就住在白公馆里。', source: { title: '来源一', url: 'https://a.cn' } }, score: 4 },
-  { entry: { title: '小萝卜头宋振中', content: '宋振中（1941—1949）……', source: { title: '来源二', url: 'https://b.cn' } }, score: 2 }
+  { entry: { title: '我住的白公馆', content: '我就住在白公馆里。', basis: '白公馆位于重庆歌乐山……', source: { title: '来源一', url: 'https://a.cn' } }, score: 4 },
+  { entry: { title: '我的名字', content: '我叫宋振中。', basis: '宋振中（1941—1949）……', source: { title: '来源二', url: 'https://b.cn' } }, score: 2 }
 ]
 
 describe('fallbackForXiaolubu', () => {
-  it('语料命中：取带 child 的第一条并带全部来源', () => {
+  it('命中知识库：取第一条第一人称回答并带全部来源', () => {
     const r = fallbackForXiaolubu('白公馆是什么', matched)
     expect(r.answer).toBe('我就住在白公馆里。')
     expect(r.sources).toHaveLength(2)
     expect(r.sources[0]).toMatchObject({ title: '来源一', url: 'https://a.cn' })
+    expect(r.sources[0].excerpt).toContain('白公馆位于重庆歌乐山')
   })
-  it('语料命中但均无 child：回落文学回复', () => {
-    const m = [{ entry: { title: 'x', content: 'y' }, score: 1 }]
+  it('命中但条目没有正文：回落文学回复', () => {
+    const m = [{ entry: { title: 'x', basis: 'y' }, score: 1 }]
     const r = fallbackForXiaolubu('你害怕吗', m)
     expect(r.answer).toContain('铁门响')
     expect(r.sources).toHaveLength(0)

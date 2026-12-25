@@ -1,4 +1,6 @@
 // 语料检索（轻量 RAG 召回）：
+// 方舟知识库（kb-fangzhou.json）与小萝卜头知识库（kb-xiaolubu.json）是两套独立数据，
+// 各自只检索自己那一套，不再共用同一份语料。
 // 第一轮：pattern 精确包含匹配（计分规则保持不变）；
 // 第二轮：首轮零命中时，用口语别名把“上学/坐牢/几岁”等问法归一到史料关键词；
 // 第三轮：仍无命中时，对长度 >=3 的词做高阈值字符 bigram 模糊匹配（容错漏字/错别字）。
@@ -12,7 +14,7 @@ export function scoreEntry(question, entry) {
   }, 0)
 }
 
-// 口语问法 -> 知识库规范检索词；右侧目标词必须是 corpus 中真实存在的 pattern。
+// 口语问法 -> 知识库规范检索词；右侧目标词必须是两套知识库中真实存在的 pattern。
 // 只在精确匹配零命中时启用，避免给“狱中八条”等本来就能命中的问题额外加分、改变排序。
 const QUERY_ALIAS_GROUPS = [
   { any: ['上学', '上过学', '上了学', '学校', '上课', '读书', '读过书', '念过书', '认字', '写字', '学习', '老师', '黑板', '课本', '学堂'], add: '狱中学习 识字' },
@@ -80,9 +82,8 @@ function rankBy(text, pool) {
     .filter(r => r.score > 0)
 }
 
-export function matchCorpus(question, corpus, { audiences = ['qa', 'both'], topK = 3 } = {}) {
-  const allowed = new Set(audiences)
-  const pool = (corpus || []).filter(e => allowed.has(e.audience))
+export function matchCorpus(question, kb, { topK = 3 } = {}) {
+  const pool = kb || []
   const q = String(question || '')
 
   // 第一轮：原始问题精确包含

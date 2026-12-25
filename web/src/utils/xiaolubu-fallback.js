@@ -1,4 +1,4 @@
-// 小萝卜头本地兜底回复库：语料 child 优先 → 文学关键词回复 → 政治边界语 → default
+// 小萝卜头本地兜底回复库：小萝卜头知识库命中优先 → 文学关键词回复 → 政治边界语 → default
 // 文学回复为借鉴 little-radish-chat 创作思路的重写文案（该仓库无 LICENSE，不逐字照搬）
 
 export const BOUNDARY_TEXT = '这个我不太明白哦，你可以去方舟知识库问问。'
@@ -23,14 +23,15 @@ export const LITERARY_REPLIES = [
 export function fallbackForXiaolubu(question, matched = []) {
   const q = String(question || '')
   if (matched.length) {
-    const top = matched.find(m => m.entry.child) || null
+    // 小萝卜头知识库条目：content 为第一人称回答，basis 为对应史实依据
+    const top = matched.find(m => m.entry.content) || null
     if (top) {
       return {
-        answer: top.entry.child,
+        answer: top.entry.content,
         sources: matched.map(m => ({
           title: m.entry.source?.title || m.entry.title,
           url: m.entry.source?.url || '',
-          excerpt: (m.entry.content || '').slice(0, 120)
+          excerpt: (m.entry.basis || m.entry.content || '').slice(0, 120)
         }))
       }
     }

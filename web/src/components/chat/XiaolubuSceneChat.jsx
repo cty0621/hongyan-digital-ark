@@ -4,6 +4,7 @@ import { chat } from '@/api/ai'
 import { useChatStore } from '@/stores/chat'
 import SourceCite from '@/components/common/SourceCite.jsx'
 import XiaoluoParticleAvatar from '@/components/xiaoluo/XiaoluoParticleAvatar.jsx'
+import kbXiaolubu from '@/data/kb-xiaolubu.json'
 
 const INTRO = '你好，我是小萝卜头。外面是什么样子的？你能跟我说说吗？'
 const QUICK_ASKS = ['你上过学吗？', '你害怕吗？', '每天吃什么？', '你想出去吗？']
@@ -80,7 +81,7 @@ export default function XiaolubuSceneChat({ onSpeakingChange }) {
         <XiaoluoParticleAvatar size={56} speaking={thinking} />
         <span className="xls-who">
           <b>小萝卜头 · 宋振中</b>
-          <em>1941—1949 · 最小的烈士</em>
+          <em>1941—1949 · 小萝卜头知识库 {kbXiaolubu.length} 条</em>
         </span>
         <span className={'xls-live' + (thinking ? ' on' : '')}>
           <i />{thinking ? '正在回应' : '在线'}

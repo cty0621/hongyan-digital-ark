@@ -9,30 +9,51 @@ globalThis.localStorage = {
 
 import { useDataStore } from '@/stores/data'
 import { useSettingsStore } from '@/stores/settings'
-import { composeLocalAnswer, chat, checkHealth } from '@/api/ai'
+import { composeLocalAnswer, chat, checkHealth, knowledgeBaseOf } from '@/api/ai'
 
 beforeEach(() => {
   store.clear()
-  useDataStore.setState({ relics: [], intangible: [], works: [], activities: [], articles: [], corpus: [], loading: false, error: '' })
+  useDataStore.setState({
+    relics: [], intangible: [], works: [], activities: [], articles: [],
+    kbFangzhou: [], kbXiaolubu: [], loading: false, error: ''
+  })
   useSettingsStore.setState({ mode: 'auto', provider: 'deepseek', resolved: 'unknown', mockBadge: false })
 })
 
+describe('knowledgeBaseOf', () => {
+  it('按模式返回对应知识库，两套互不混用', () => {
+    const stub = { kbFangzhou: [{ id: 'fz-01' }], kbXiaolubu: [{ id: 'xl-01' }] }
+    expect(knowledgeBaseOf('qa', stub)).toEqual([{ id: 'fz-01' }])
+    expect(knowledgeBaseOf('xiaolubu', stub)).toEqual([{ id: 'xl-01' }])
+  })
+  it('加载后两套知识库各自有 62 条与 30 条', async () => {
+    await useDataStore.getState().loadAll()
+    expect(useDataStore.getState().kbFangzhou).toHaveLength(62)
+    expect(useDataStore.getState().kbXiaolubu).toHaveLength(30)
+  })
+})
+
 describe('composeLocalAnswer', () => {
-  const matched = [
-    { entry: { title: '狱中八条', content: '内容甲', child: '孩子的话甲', source: { title: '来源一', url: 'https://a.cn' } }, score: 8 },
-    { entry: { title: '红岩精神', content: '内容乙', child: '孩子的话乙', source: { title: '来源二', url: 'https://b.cn' } }, score: 4 }
+  const matchedFz = [
+    { entry: { title: '狱中八条', content: '内容甲', source: { title: '来源一', url: 'https://a.cn' } }, score: 8 },
+    { entry: { title: '红岩精神', content: '内容乙', source: { title: '来源二', url: 'https://b.cn' } }, score: 4 }
+  ]
+  const matchedXl = [
+    { entry: { title: '我的名字', content: '孩子的话甲', basis: '宋振中（1941—1949），江苏邳县人……', source: { title: '来源一', url: 'https://a.cn' } }, score: 8 },
+    { entry: { title: '狱中八条', content: '孩子的话乙', basis: '狱中八条是 1949 年……', source: { title: '来源二', url: 'https://b.cn' } }, score: 4 }
   ]
   it('qa 模式拼接正文并带全部来源', () => {
-    const r = composeLocalAnswer('qa', matched)
+    const r = composeLocalAnswer('qa', matchedFz)
     expect(r.answer).toContain('内容甲')
     expect(r.answer).toContain('内容乙')
     expect(r.sources).toHaveLength(2)
     expect(r.sources[0]).toMatchObject({ title: '来源一', url: 'https://a.cn', excerpt: '内容甲' })
   })
-  it('xiaolubu 模式使用 child 口吻', () => {
-    const r = composeLocalAnswer('xiaolubu', matched, '什么是狱中八条')
+  it('xiaolubu 模式取小萝卜头知识库的第一人称回答，依据取 basis', () => {
+    const r = composeLocalAnswer('xiaolubu', matchedXl, '你叫什么名字')
     expect(r.answer).toContain('孩子的话甲')
     expect(r.sources).toHaveLength(2)
+    expect(r.sources[0].excerpt).toContain('宋振中（1941—1949）')
   })
   it('xiaolubu 无匹配语料时走文学兜底', () => {
     const r = composeLocalAnswer('xiaolubu', [], '你害怕吗')
@@ -74,6 +95,32 @@ describe('chat 降级与边界', () => {
     expect(r.answer).toContain('暂无相关权威记载')
     expect(r.simulated).toBe(true)
     vi.unstubAllGlobals()
+  })
+  it('小萝卜头只检索小萝卜头知识库：问上学命中口述条目并给出史实依据', async () => {
+    await useDataStore.getState().loadAll()
+    useSettingsStore.setState({ mode: 'local' })
+    const r = await chat({ mode: 'xiaolubu', question: '你上过学吗' })
+    expect(r.answer).toContain('学校')
+    expect(r.sources.length).toBeGreaterThan(0)
+    expect(r.sources[0].excerpt).toContain('小萝卜头')
+    expect(r.simulated).toBe(true)
+  })
+  it('方舟问答不检索小萝卜头知识库（“你的外号是什么”只在人物口述库里，问答不会命中）', async () => {
+    await useDataStore.getState().loadAll()
+    useSettingsStore.setState({ mode: 'local' })
+    const r = await chat({ mode: 'qa', question: '你的外号是什么' })
+    expect(r.answer).toContain('暂无相关权威记载')
+    expect(r.sources).toEqual([])
+  })
+  it('两套知识库各答各的：同名问题“狱中八条”分别给对方史料与孩子口述', async () => {
+    await useDataStore.getState().loadAll()
+    useSettingsStore.setState({ mode: 'local' })
+    const qa = await chat({ mode: 'qa', question: '什么是狱中八条' })
+    const xl = await chat({ mode: 'xiaolubu', question: '什么是狱中八条' })
+    expect(qa.answer).toContain('罗广斌')
+    expect(xl.answer).toContain('叔叔阿姨')
+    expect(qa.answer).not.toContain('叔叔阿姨')
+    expect(xl.answer).not.toContain('罗广斌')
   })
   it('网络失败时降级本地语料并标记 simulated', async () => {
     await useDataStore.getState().loadAll()
