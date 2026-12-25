@@ -29,7 +29,11 @@ web/.npm-cache/
 *.bak
 *.bak-*
 *.log
+*.backup.json
 /web/public/story/_preview.html
+/web/.restore-backup-*/
+/web/.quiz-ref/
+/web/tools/backup/
 
 # 第三方参考抓取素材（体积大，仅本地研究使用）
 /docs/research/motdes-*/
