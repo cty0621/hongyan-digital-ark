@@ -1,0 +1,3 @@
+# 单文件导出的独立故事页内嵌大量资源，体积很大；
+# 标记为生成文件，只影响 GitHub 语言统计，不影响网站部署和访问。
+web/public/story/*.html linguist-generated=true
