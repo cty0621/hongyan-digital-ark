@@ -152,3 +152,50 @@ export function buildWristModel() {
   g.name = 'wrist'
   return g
 }
+
+// —— 铭记珠链：按 slot 构建几何体素材 ——
+
+// 先烈主珠：圆润石珠，珠孔贯穿
+export function buildMainBead(color) {
+  const g = new THREE.Group()
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(R, 32, 24),
+    beadMaterial(color, { roughness: 0.32, metalness: 0.12 })
+  )
+  const hole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.06, 0.06, R * 2.6, 12),
+    new THREE.MeshStandardMaterial({ color: '#2B2118' })
+  )
+  hole.rotation.x = Math.PI / 2
+  g.add(sphere, hole)
+  return g
+}
+
+// 非遗隔珠：扁圆柱小珠，略小于主珠
+export function buildAccentBead(color) {
+  const g = new THREE.Group()
+  const disc = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.26, 0.26, 0.18, 24),
+    beadMaterial(color, { roughness: 0.45, metalness: 0.08 })
+  )
+  disc.rotation.z = Math.PI / 2
+  const hole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.05, 0.05, 0.3, 12),
+    new THREE.MeshStandardMaterial({ color: '#2B2118' })
+  )
+  hole.rotation.x = Math.PI / 2
+  g.add(disc, hole)
+  return g
+}
+
+// 铭记尾牌：复用现有几何体配饰造型
+export function buildTagByTagId(tagId) {
+  return buildCharmModel(tagId)
+}
+
+// 统一入口：按素材项构建模型
+export function buildMaterialModel(item) {
+  if (item.slot === 'accent') return buildAccentBead(item.color || '#8A6B4F')
+  if (item.slot === 'tag') return buildTagByTagId(item.id)
+  return buildMainBead(item.color || '#C23B22')
+}

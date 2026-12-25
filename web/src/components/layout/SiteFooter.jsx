@@ -1,41 +1,38 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Modal } from 'antd'
 import GhostFibers from '@/components/GhostFibers.jsx'
 
+// 全站统一页尾：金色幽灵丝带（WebGL）铺满整个页尾，文字层压在上面，丝带不糊字
 export default function SiteFooter() {
   const [creditsVisible, setCreditsVisible] = useState(false)
-  const { pathname } = useLocation()
-  const isHome = pathname === '/'
 
   return (
     <footer className="site-footer">
-      {/* 首页页尾：金色幽灵丝带动画背景（WebGL） */}
-      {isHome && (
-        <GhostFibers
-          className="site-footer-fibers"
-          glowColor="#C9A05E"
-          lineColor="#E4D3B0"
-          secondaryColor="#8B0000"
-          brightness={1}
-          glow={0.85}
-          layers={3}
-          waves={1.5}
-          threads={72}
-          scale={1.7}
-          spread={1.4}
-          rotation={10}
-          vignette={0.05}
-          grain={0.04}
-          aria-hidden="true"
-        />
-      )}
+      <GhostFibers
+        className="site-footer-fibers"
+        glowColor="#C9A05E"
+        lineColor="#E4D3B0"
+        secondaryColor="#8B0000"
+        brightness={1}
+        glow={0.85}
+        layers={3}
+        waves={1.5}
+        threads={72}
+        scale={1.7}
+        spread={1.4}
+        rotation={10}
+        vignette={0.05}
+        grain={0.04}
+        aria-hidden="true"
+      />
+      {/* 压光层已去掉：丝带保持原本的亮度，文字层靠 z-index 压在丝带上面 */}
       <div className="footer-inner">
         <p className="footer-slogan">以非遗为舟，载红岩精神 · 以 AI 为桥，跨时空对话</p>
         <p className="footer-links">
           <Link to="/">首页</Link>
           <Link to="/plaza">共创广场</Link>
-          <Link to="/study-tour">云上研学</Link>
+          <Link to="/story/xiaoluobotou">云上研学</Link>
           <Link to="/admin">管理入口</Link>
           <button className="footer-link-btn" onClick={() => setCreditsVisible(true)}>素材授权说明</button>
         </p>

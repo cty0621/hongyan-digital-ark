@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>非遗挂件 · 预览</title>
+<style>
+  html,body{margin:0;background:#1a130c;}
+  #row{display:flex;gap:12px;padding:12px;}
+  canvas{width:144px;height:144px;display:block;background:radial-gradient(circle at 50% 45%, #2a2015, #120b06 70%);border-radius:50%;border:1px solid rgba(231,207,161,.36)}
+</style>
+</head>
+<body>
+<div id="row"></div>
+<script type="module">
+import * as THREE from 'three';
+const src = await (await fetch('/tools/charm-kit.js')).text();
+const names = ['W','U','Tn','Nn','Xr','na','Ui','pi','Wi','Gi','Ci','fi','Vi'];
+const vals  = [THREE.Vector3,THREE.Vector2,THREE.Group,THREE.Scene,THREE.Mesh,THREE.MeshStandardMaterial,
+  THREE.SphereGeometry,THREE.CylinderGeometry,THREE.TorusGeometry,THREE.TubeGeometry,
+  THREE.CatmullRomCurve3,THREE.BoxGeometry,THREE.LatheGeometry];
+const makeCharms = new Function(...names, src + '\nreturn __makeCharms;')(...vals);
+const built = makeCharms();
+const row = document.getElementById('row');
+
+for (let i = 0; i < built.groups.length; i++) {
+  const cv = document.createElement('canvas');
+  cv.width = 144; cv.height = 144;
+  row.append(cv);
+  const renderer = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true});
+  renderer.setSize(144, 144, false);
+  renderer.setClearAlpha(0);
+  const scene = new THREE.Scene();
+  scene.add(built.root);
+  const cam = new THREE.OrthographicCamera(-1.04, 1.04, 1.04, -1.04, 0.1, 20);
+  cam.position.set(0, 0, 6);
+  const dl = new THREE.DirectionalLight(0xffe2c2, 2.8); dl.position.set(-4, 5, 6); scene.add(dl);
+  const hl = new THREE.HemisphereLight(0xfff5e8, 0x7f6b33, 1.45); scene.add(hl);
+  built.groups.forEach((g, j) => { g.visible = (j === i); });
+  built.root.position.set(0, 0, 0); built.root.rotation.set(0, 0, Math.PI); built.root.scale.setScalar(1);
+  built.root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(built.groups[i]);
+  const size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  const k = 1.82 / Math.max(size.y, size.x * 1.05);
+  built.root.scale.setScalar(k);
+  built.root.position.set(-ctr.x * k, -ctr.y * k, 0);
+  renderer.render(scene, cam);
+}
+window.__ready = true;
+</script>
+</body>
+</html>

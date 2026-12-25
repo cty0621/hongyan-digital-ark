@@ -9,7 +9,7 @@ function loadSaved() {
 const saved = typeof localStorage !== 'undefined' ? loadSaved() : {}
 
 export const useWorkshopStore = create((set, get) => ({
-  // 手串方案：素材序列 [{id, kind}]；kind: 'bead' 珠子 / 'charm' 配饰
+  // 手串方案：素材序列 [{slot, id}]；slot: 'main' 先烈主珠 / 'accent' 非遗隔珠 / 'tag' 铭记尾牌
   braceletPlan: saved.braceletPlan || [],
   cordId: saved.cordId || 'red',
   completed: saved.completed || { bracelet: false, postcard: false },

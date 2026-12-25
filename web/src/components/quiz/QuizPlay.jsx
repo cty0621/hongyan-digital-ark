@@ -33,8 +33,11 @@ export default function QuizPlay({ site, onPassed }) {
         const done = submitted
         const right = picked[qi] === q.answer
         return (
-          <div key={qi} className={`quiz-item linen-card${done ? (right ? ' ok' : ' bad') : ''}`}>
-            <h4>{qi + 1}. {q.q}</h4>
+          <div key={qi} className={`quiz-item${done ? (right ? ' ok' : ' bad') : ''}`}>
+            <div className="quiz-item-head">
+              <span className="quiz-num">{qi + 1}</span>
+              <h4>{q.q}</h4>
+            </div>
             <div className="quiz-options">
               {q.options.map((opt, oi) => {
                 const chosen = picked[qi] === oi

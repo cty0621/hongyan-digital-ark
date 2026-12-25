@@ -1,18 +1,26 @@
-// 手串 3D 场景：圆周装配珠子/配饰，拖拽旋转 + 滚轮缩放 + 点击聚焦 + 试戴视角 + 高清导出
+// 铭记珠链 3D 场景
+// studio 模式：拖拽旋转整串、滚轮缩放、点击选中素材（回调 onPick）
+// meditate 模式：拨珠漫游，整串环绕转动，珠子经过正前方触发 onBeadPassed，附带信念波纹光晕
 import * as THREE from 'three'
-import { buildBeadModel, buildCharmModel, buildCordTorus, buildWristModel } from './bead-models.js'
+import { buildMaterialModel, buildCordTorus, buildWristModel } from './bead-models.js'
 
 export const ITEM_RADIUS = 3 // 手串环半径
 
 export class BraceletScene {
-  constructor(container) {
+  constructor(container, opts = {}) {
     this.container = container
+    if (typeof window !== 'undefined') window.__braceletScene = this
+    this.onPick = opts.onPick || null
+    this.onBeadPassed = opts.onBeadPassed || null
+    this.mode = opts.mode || 'studio'
     this.itemsGroup = new THREE.Group()
     this.wrist = null
     this._items = []
     this._wear = false
     this._vel = 0      // 拖拽惯性角速度
     this._focus = null // 点击聚焦目标（世界坐标）
+    this._frontIdx = -1 // 拨珠体验中当前位于最前方的珠子
+    this._ripples = []  // 信念波纹 { mesh, t }
 
     this.scene = new THREE.Scene()
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
@@ -46,6 +54,10 @@ export class BraceletScene {
     this._loop()
   }
 
+  setMode(mode) { this.mode = mode; this._frontIdx = -1 }
+
+  resize() { this._resize() }
+
   _bindEvents() {
     const el = this.renderer.domElement
     let dragging = false, lastX = 0, downX = 0, downT = 0, moved = 0
@@ -67,19 +79,18 @@ export class BraceletScene {
     })
     el.addEventListener('pointerup', (e) => {
       dragging = false
-      // 短位移 + 短时间 = 点击：射线检测珠子聚焦
-      if (moved < 6 && Date.now() - downT < 350) this._tryPick(e)
+      // 短位移 + 短时间 = 点击：studio 模式下射线检测选中素材
+      if (moved < 6 && Date.now() - downT < 350 && this.mode === 'studio') this._tryPick(e)
     })
     el.addEventListener('pointerleave', () => { dragging = false })
     el.addEventListener('wheel', (e) => {
       e.preventDefault()
-      // 滚轮缩放相机距离（限制范围）
       this.camera.position.z = Math.min(13, Math.max(6, this.camera.position.z + e.deltaY * 0.01))
-      this._focus = null // 手动缩放取消聚焦
+      this._focus = null
     }, { passive: false })
   }
 
-  // 点击聚焦：命中珠子/配饰时相机靠向它，点空白恢复全景
+  // 点击选中：命中珠子时回调素材与序号
   _tryPick(e) {
     const rect = this.renderer.domElement.getBoundingClientRect()
     this._pointer.set(
@@ -89,12 +100,9 @@ export class BraceletScene {
     this.raycaster.setFromCamera(this._pointer, this.camera)
     const hits = this.raycaster.intersectObjects(this.itemsGroup.children, true)
     if (hits.length) {
-      const mesh = hits[0].object
-      const world = new THREE.Vector3()
-      mesh.getWorldPosition(world)
-      this._focus = { pos: world }
-    } else {
-      this._focus = null
+      let node = hits[0].object
+      while (node && !node.userData.item) node = node.parent
+      if (node && this.onPick) this.onPick(node.userData.item, node.userData.index)
     }
   }
 
@@ -104,30 +112,35 @@ export class BraceletScene {
     this.renderer.setSize(w, h)
     this.camera.aspect = w / h
     this.camera.updateProjectionMatrix()
-    this._stash = { width: w, height: h } // exportImage 恢复尺寸用
+    this._stash = { width: w, height: h }
   }
 
-  // 按 items 重建珠串：圆周均布，配饰略外移作焦点
+  // 按 items 重建珠串：圆周均布，尾牌略外移作焦点
   setItems(items) {
     this._items = items || []
-    // 清空旧模型并释放几何/材质
     this.itemsGroup.children.forEach(c => {
       c.traverse(o => { o.geometry?.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m?.dispose()) })
     })
     this.itemsGroup.clear()
+    this._ripples.forEach(r => this.scene.remove(r.mesh))
+    this._ripples = []
+    this._frontIdx = -1
+
     const n = this._items.length || 1
     this._items.forEach((item, i) => {
-      const model = item.kind === 'charm' ? buildCharmModel(item.id) : buildBeadModel(item.id)
+      const model = buildMaterialModel(item)
       const a = (i / n) * Math.PI * 2
       model.position.set(Math.cos(a) * ITEM_RADIUS, Math.sin(a) * ITEM_RADIUS, 0)
-      if (item.kind === 'charm') {
+      if (item.slot === 'tag') {
         model.scale.setScalar(1.25)
-        model.position.multiplyScalar(1 + 0.12 / ITEM_RADIUS) // 配饰外移
+        model.position.multiplyScalar(1 + 0.12 / ITEM_RADIUS)
       }
-      model.rotation.z = a + Math.PI / 2 // 珠孔朝向圆心
+      model.rotation.z = a + Math.PI / 2
+      model.userData.item = item
+      model.userData.index = i
       this.itemsGroup.add(model)
     })
-    this.itemsGroup.rotation.y = this._wear ? 0 : 0.4 // 初始角度
+    this.itemsGroup.rotation.y = this._wear ? 0 : 0.4
     this.cord.rotation.y = this.itemsGroup.rotation.y
     this._applyWear()
   }
@@ -137,7 +150,6 @@ export class BraceletScene {
     this.cord.material.color.set(color)
   }
 
-  // 佩戴视角：手串环平放套在手腕上
   setWearPreview(on) {
     this._wear = !!on
     this._applyWear()
@@ -157,7 +169,42 @@ export class BraceletScene {
     }
   }
 
-  // 高清导出：放大渲染，返回 dataURL（底部信息条由调用方合成）
+  // 信念波纹：在珠子位置扩散一圈金色光晕
+  _spawnRipple(worldPos) {
+    const geo = new THREE.RingGeometry(0.28, 0.36, 40)
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0xE8C27A, transparent: true, opacity: 0.75,
+      side: THREE.DoubleSide, depthWrite: false
+    })
+    const mesh = new THREE.Mesh(geo, mat)
+    mesh.position.copy(worldPos)
+    mesh.lookAt(this.camera.position)
+    this.scene.add(mesh)
+    this._ripples.push({ mesh, t: 0 })
+  }
+
+  // 拨珠漫游：检测最靠近相机的珠子，进入前方即触发叙事回调
+  _detectFront() {
+    if (!this.onBeadPassed || !this.itemsGroup.children.length) return
+    let best = -1, bestZ = -Infinity
+    const world = new THREE.Vector3()
+    this.itemsGroup.children.forEach((child, i) => {
+      child.getWorldPosition(world)
+      if (world.z > bestZ) { bestZ = world.z; best = i }
+    })
+    if (best !== this._frontIdx) {
+      this._frontIdx = best
+      const node = this.itemsGroup.children[best]
+      if (node && node.userData.item) {
+        const pos = new THREE.Vector3()
+        node.getWorldPosition(pos)
+        this._spawnRipple(pos)
+        this.onBeadPassed(node.userData.item, node.userData.index)
+      }
+    }
+  }
+
+  // 高清导出：放大渲染，返回 dataURL
   exportImage(size = 1200) {
     return new Promise((resolve, reject) => {
       const { width, height } = this._stash
@@ -184,7 +231,22 @@ export class BraceletScene {
       this.cord.rotation.y = this.itemsGroup.rotation.y
       this._vel *= 0.94
     }
-    // 聚焦动画：靠向选中珠子 / 恢复默认机位
+    // 拨珠漫游：前方珠子检测
+    if (this.mode === 'meditate') this._detectFront()
+    // 信念波纹扩散与衰减
+    this._ripples = this._ripples.filter(r => {
+      r.t += 0.03
+      const k = r.t
+      r.mesh.scale.setScalar(1 + k * 2.2)
+      r.mesh.material.opacity = Math.max(0, 0.75 * (1 - k))
+      if (k >= 1) {
+        this.scene.remove(r.mesh)
+        r.mesh.geometry.dispose(); r.mesh.material.dispose()
+        return false
+      }
+      return true
+    })
+    // 聚焦动画
     if (this._focus) {
       const target = this._focus.pos.clone().multiplyScalar(1.35).setZ(2.6)
       this.camera.position.lerp(target, 0.12)
@@ -198,6 +260,7 @@ export class BraceletScene {
 
   dispose() {
     cancelAnimationFrame(this._raf)
+    this._ripples.forEach(r => { this.scene.remove(r.mesh); r.mesh.geometry?.dispose(); r.mesh.material?.dispose() })
     this.renderer.dispose()
     this.renderer.domElement.remove()
   }

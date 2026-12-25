@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "card": "clone-postcard",
+  "entries": [
+    {
+      "key": "base|clone-postcard|1.15|1.5",
+      "name": "base",
+      "normal": "base-normal.webp",
+      "surface": "base-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/cloud-left.webp|360",
+      "name": "layer-cloud-left",
+      "normal": "layer-cloud-left-normal.webp",
+      "surface": "layer-cloud-left-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/star-top.webp|360",
+      "name": "layer-star-top",
+      "normal": "layer-star-top-normal.webp",
+      "surface": "layer-star-top-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/pine-right.webp|360",
+      "name": "layer-pine-right",
+      "normal": "layer-pine-right-normal.webp",
+      "surface": "layer-pine-right-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/red-rock.webp|360",
+      "name": "layer-red-rock",
+      "normal": "layer-red-rock-normal.webp",
+      "surface": "layer-red-rock-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/dove.webp|360",
+      "name": "layer-dove",
+      "normal": "layer-dove-normal.webp",
+      "surface": "layer-dove-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/plum-left.webp|360",
+      "name": "layer-plum-left",
+      "normal": "layer-plum-left-normal.webp",
+      "surface": "layer-plum-left-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/cloud-left.webp|360",
+      "name": "layer-cloud-sill",
+      "normal": "layer-cloud-sill-normal.webp",
+      "surface": "layer-cloud-sill-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/ribbon.webp|360",
+      "name": "layer-ribbon",
+      "normal": "layer-ribbon-normal.webp",
+      "surface": "layer-ribbon-surface.webp"
+    },
+    {
+      "key": "layer|./art/elements/badge.webp|360",
+      "name": "layer-badge",
+      "normal": "layer-badge-normal.webp",
+      "surface": "layer-badge-surface.webp"
+    }
+  ]
+}

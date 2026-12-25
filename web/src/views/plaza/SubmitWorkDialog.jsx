@@ -53,17 +53,18 @@ export default function SubmitWorkDialog({ open, onClose, preset = null }) {
                        optionType="button" buttonStyle="solid">
             <Radio.Button value="AI">AI 星火</Radio.Button>
             <Radio.Button value="手工">指尖薪火</Radio.Button>
+            <Radio.Button value="文创">红忆工坊</Radio.Button>
           </Radio.Group>
         </Form.Item>
         <Form.Item label="非遗载体">
           <Select value={form.category || undefined} placeholder="选择品类" allowClear
                   onChange={v => setForm(f => ({ ...f, category: v || '' }))}
-                  options={['版画', '剪纸', '夏布', '竹编', '川剧'].map(c => ({ label: c, value: c }))} />
+                  options={['版画', '剪纸', '夏布', '竹编', '川剧', '文创', '手串', '明信片'].map(c => ({ label: c, value: c }))} />
         </Form.Item>
         <Form.Item label="主题">
           <Select value={form.theme || undefined} placeholder="选择主题" allowClear
                   onChange={v => setForm(f => ({ ...f, theme: v || '' }))}
-                  options={['红梅', '小萝卜头', '江姐', '狱中八条', '黎明信仰'].map(t => ({ label: t, value: t }))} />
+                  options={['红梅', '小萝卜头', '江姐', '狱中八条', '黎明信仰', '红忆工坊'].map(t => ({ label: t, value: t }))} />
         </Form.Item>
         <Form.Item label="创作灵感描述">
           <Input.TextArea value={form.inspiration} rows={3} maxLength={200} showCount

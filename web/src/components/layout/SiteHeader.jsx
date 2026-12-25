@@ -2,14 +2,16 @@ import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Drawer } from 'antd'
 import { NAV_ITEMS } from '@/router/index.jsx'
-import logoUrl from '@/assets/decor/logo.svg'
+import logoUrl from '@/assets/decor/logo-mountain.png'
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
   const isActive = (item) =>
-    pathname === item.path || item.children.some(c => pathname.startsWith(c.path) && c.path !== item.path)
+    pathname === item.path ||
+    (item.activePrefixes || []).some(p => pathname === p || pathname.startsWith(p + '/')) ||
+    item.children.some(c => pathname.startsWith(c.path) && c.path !== item.path)
 
   return (
     <header className="site-header">
@@ -35,6 +37,16 @@ export default function SiteHeader() {
             </div>
           ))}
         </nav>
+
+        {pathname === '/digital-red' && (
+          <div className="header-guest" aria-label="游客身份">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c1.6-4.2 4.4-6 8-6s6.4 1.8 8 6" />
+            </svg>
+            <span>/ 游客</span>
+          </div>
+        )}
 
         <button className="menu-toggle" aria-label="打开菜单" onClick={() => setOpen(true)}>
           <span></span><span></span><span></span>

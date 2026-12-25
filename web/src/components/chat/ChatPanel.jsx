@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Collapse, Input, message } from 'antd'
 import { chat } from '@/api/ai'
 import { useChatStore } from '@/stores/chat'
@@ -11,6 +12,9 @@ export default function ChatPanel({ mode, intro }) {
   const sessions = useChatStore(s => s.sessions[mode])
   const addMessage = useChatStore(s => s.addMessage)
   const clearChat = useChatStore(s => s.clear)
+  // 支持从其他页面带着问题跳进来，例如 /ai-dream/qa?q=「狱中八条」第一条…
+  const [searchParams, setSearchParams] = useSearchParams()
+  const lastAutoQuestion = useRef('')
 
   const placeholder = mode === 'xiaolubu'
     ? '问问小萝卜头在狱中的见闻……'
@@ -22,15 +26,20 @@ export default function ChatPanel({ mode, intro }) {
     })
   }
 
+  const seededIntro = useRef(false)
   useEffect(() => {
-    if (!sessions.length && intro) addMessage(mode, { role: 'assistant', content: intro, sources: [] })
+    // StrictMode 下 effect 会跑两遍，用 ref 兜住，避免开场白被重复写入两条
+    if (!seededIntro.current && !sessions.length && intro) {
+      seededIntro.current = true
+      addMessage(mode, { role: 'assistant', content: intro, sources: [] })
+    }
     scrollBottom()
   }, [])
 
   useEffect(scrollBottom, [sessions.length, thinking])
 
-  const send = async () => {
-    const q = draft.trim()
+  const ask = async (text) => {
+    const q = String(text || '').trim()
     if (!q || thinking) return
     setDraft('')
     addMessage(mode, { role: 'user', content: q })
@@ -43,6 +52,20 @@ export default function ChatPanel({ mode, intro }) {
     if (r.simulated) message.info('当前为模拟模式：代理未连接或无匹配语料，已用本地语料回答')
     scrollBottom()
   }
+
+  const send = () => ask(draft)
+
+  // 地址栏带 ?q= 时自动追问一次，并清掉参数（刷新/返回不再重复提问）
+  useEffect(() => {
+    const q = searchParams.get('q')
+    if (!q) { lastAutoQuestion.current = ''; return }
+    if (lastAutoQuestion.current === q) return
+    lastAutoQuestion.current = q
+    const next = new URLSearchParams(searchParams)
+    next.delete('q')
+    setSearchParams(next, { replace: true })
+    ask(q)
+  }, [searchParams])
 
   return (
     <div className="chat-panel">

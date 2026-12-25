@@ -4,7 +4,7 @@
 .site-header { position: sticky; top: 0; z-index: 100; background: var(--header-bg, rgba(247, 242, 233, 0.96)); border-bottom: 1px solid var(--gold-soft); backdrop-filter: blur(6px); }
 .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 var(--sp-page); height: 64px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-logo { width: 36px; height: 36px; }
+.brand-logo { width: 38px; height: 38px; object-fit: cover; border-radius: 7px; box-shadow: 0 0 0 1px rgba(139, 0, 0, 0.14), 0 1px 3px rgba(90, 40, 20, 0.12); }
 .brand-name { font-family: var(--font-title); color: var(--red-primary); font-size: 1.15rem; white-space: nowrap; }
 .nav-desktop { display: flex; gap: 4px; }
 .nav-item { position: relative; }
@@ -25,6 +25,7 @@
   background: var(--pine-deep);
   color: var(--footer-text, #E8E0D0);
   min-height: 90px;
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -34,8 +35,8 @@
   overflow: hidden;
 }
 /* GhostFibers 背景层：铺满页尾，不挡链接；scaleX 横向拉伸让丝带覆盖全宽 */
-.site-footer-fibers { position: absolute; inset: 0; pointer-events: none; transform: scaleX(3); transform-origin: center; }
-.footer-inner { position: relative; z-index: 1; }
+.site-footer-fibers { position: absolute; inset: 0; pointer-events: none; transform: scaleX(3); transform-origin: center; z-index: 0; }
+.footer-inner { position: relative; z-index: 1; text-shadow: 0 1px 10px rgba(8, 22, 20, 0.72); }
 .footer-inner > * + * { margin-top: 0.3rem; }
 .footer-slogan { font-size: var(--fs-small); }
 .footer-copy { line-height: 1.5; }
@@ -81,8 +82,7 @@
   75% { transform: rotate(4deg) translateX(2px); }
   100% { transform: rotate(-4deg) translateX(-2px); }
 }
-.ribbon-path { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.2s var(--ease-out) forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+.ribbon-path { stroke-dasharray: 900; stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ribbon-path { stroke-dashoffset: 0; animation: none; }
   .red-ribbon { animation: none; }
@@ -132,7 +132,7 @@
 @media (max-width: 768px) { .bubble { max-width: 90%; } }
 
 /* XiaolubuChat 暖色对话卡片 */
-.xiaolubu-chat { display: flex; flex-direction: column; height: 620px; background: var(--linen-card); border-radius: var(--radius-card); overflow: hidden; }
+.xiaolubu-chat { display: flex; flex-direction: column; height: min(620px, calc(100vh - 400px)); min-height: 420px; background: var(--linen-card); border-radius: var(--radius-card); overflow: hidden; }
 .xl-head { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--gold-soft); flex-shrink: 0; }
 .xl-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #8a7f6e; color: #FCF9F4; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: var(--fs-small); font-weight: 600; }
 .xl-head-info { display: flex; flex-direction: column; gap: 2px; }

@@ -13,6 +13,7 @@
   --gold: #C9A05E;
   --gold-soft: #E4D3B0;
   --header-bg: rgba(247, 242, 233, 0.96);
+  --header-h: 64px;
   --footer-text: #E8E0D0;
   --footer-text-soft: rgba(232, 224, 208, 0.85);
   /* 人物馆 · Print Gallery 风格 */
@@ -49,11 +50,19 @@
   /* 字体栈 */
   --font-title: 'NotoSerifSC-Bold', 'Songti SC', 'STSong', 'SimSun', serif;
   --font-body: 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-kai: 'GuanGeKai', 'NotoSerifSC-Bold', 'Songti SC', 'STSong', 'SimSun', serif;
 }
 
 @font-face {
   font-family: 'NotoSerifSC-Bold';
   src: url('../assets/fonts/NotoSerifSC-Bold.woff2') format('woff2');
-  font-weight: 700;
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GuanGeKai';
+  src: url('../assets/fonts/GuanGeKai-Regular.woff2') format('woff2');
+  font-weight: 400 700;
   font-display: swap;
 }

@@ -11,6 +11,8 @@ import './styles/global.css'
 import './styles/element-override.css'
 import './styles/components.css'
 import './styles/views.css'
+import './styles/story.css'
+import './styles/scene.css'
 
 // 图片缺失时全局回退占位图（素材图尚未提供时避免裂图，提供后自动恢复真实图片）
 window.addEventListener('error', (e) => {

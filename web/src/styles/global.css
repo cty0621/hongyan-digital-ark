@@ -23,6 +23,10 @@ img { max-width: 100%; display: block; }
 .page-container { max-width: 1200px; margin: 0 auto; padding: var(--sp-section) var(--sp-page); }
 .page-container > * + * { margin-top: var(--sp-section); }
 
+/* 应用外壳：内容不足一屏时把页脚压到视口底部，避免页脚下悬空出一大条空白 */
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.app-main { flex: 1 0 auto; }
+
 /* 石刻线条分隔线 */
 .stone-divider {
   height: 28px;

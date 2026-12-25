@@ -22,7 +22,16 @@ export default function XiaolubuChat() {
   }
 
   useEffect(() => {
-    if (!sessions.length) addMessage('xiaolubu', { role: 'assistant', content: INTRO, sources: [] })
+    // 用 getState() 现读，避免 StrictMode 下 effect 跑两次把开场白插两遍；
+    // 同时把历史上已经重复插入的开场白清掉。
+    const list = useChatStore.getState().sessions.xiaolubu
+    const firstIntro = list.findIndex(m => m.role === 'assistant' && m.content === INTRO)
+    const next = list.filter((m, i) => !(m.role === 'assistant' && m.content === INTRO && i !== firstIntro))
+    if (!next.length) {
+      addMessage('xiaolubu', { role: 'assistant', content: INTRO, sources: [] })
+    } else if (next.length !== list.length) {
+      useChatStore.setState(s => ({ sessions: { ...s.sessions, xiaolubu: next } }))
+    }
     scrollBottom()
   }, [])
 

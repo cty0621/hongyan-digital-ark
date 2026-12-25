@@ -14,11 +14,13 @@ beforeEach(() => {
 })
 
 describe('解锁状态', () => {
-  it('解锁并持久化', () => {
+  it('解锁状态只保存在内存，不写入 localStorage', () => {
     useQuizStore.getState().unlockSite('zhazidong')
     const s = useQuizStore.getState()
     expect(s.isUnlocked('zhazidong')).toBe(true)
-    expect(store.get('hongyan-quiz-state')).toContain('zhazidong')
+    expect(s.unlockedCount()).toBe(1)
+    // 需求：刷新即归零，因此不应产生持久化存档
+    expect(store.has('hongyan-quiz-state')).toBe(false)
   })
   it('统计解锁数量', () => {
     const q = useQuizStore.getState()

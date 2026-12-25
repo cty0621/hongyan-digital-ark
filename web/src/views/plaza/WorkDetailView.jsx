@@ -10,8 +10,8 @@ import StateViews from '@/components/common/StateViews.jsx'
 import SourceCite from '@/components/common/SourceCite.jsx'
 import WorkCard from '@/components/common/WorkCard.jsx'
 
-const TYPE_LABELS = { '传承人': '匠心标杆', 'AI': 'AI 星火', '手工': '指尖薪火' }
-const TYPE_CLASS = { '传承人': 'badge-gold', 'AI': 'badge-red', '手工': 'badge-green' }
+const TYPE_LABELS = { '传承人': '匠心标杆', 'AI': 'AI 星火', '手工': '指尖薪火', '文创': '红忆工坊' }
+const TYPE_CLASS = { '传承人': 'badge-gold', 'AI': 'badge-red', '手工': 'badge-green', '文创': 'badge-gold' }
 
 export default function WorkDetailView() {
   const { id } = useParams()
@@ -21,7 +21,9 @@ export default function WorkDetailView() {
   const work = [...worksStore.works, ...worksStore.pending].find(w => w.id === id)
   const liked = !!worksStore.liked[id]
   const story = work?.red_story_id ? dataStore.relicById(work.red_story_id) : null
-  const related = worksStore.works.filter(w => w.theme === work?.theme && w.id !== work?.id).slice(0, 4)
+  const related = [...worksStore.pending, ...worksStore.works]
+    .filter(w => w.theme === work?.theme && w.id !== work?.id)
+    .slice(0, 4)
 
   useEffect(() => { dataStore.loadAll() }, [])
 

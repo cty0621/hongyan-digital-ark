@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import SectionTitle from '@/components/common/SectionTitle.jsx'
 
 const ENTRIES = [
-  { path: '/study-tour/vr', icon: '🥽', title: '渣滓洞 VR 漫游', desc: '第一人称走进院坝与牢房，配语音讲解' },
+  { path: '/story/xiaoluobotou', icon: '🥕', title: '小萝卜头·狱中微光', desc: '五幕交互故事，循着一束微光走进小萝卜头的狱中岁月' },
   { path: '/study-tour/map', icon: '🗺️', title: '非遗 + 红色打卡地图', desc: '红色遗址与非遗点位一图尽览' },
   { path: '/study-tour/activities', icon: '📅', title: '研学活动日历', desc: '报名中 / 即将开始 / 已结束一目了然' }
 ]

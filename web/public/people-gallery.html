@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红岩人物展馆 · 数字方舟</title>
+<style>
+@font-face{font-family:"NotoSerifSC-Bold";src:url("/assets/fonts/NotoSerifSC-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --wall:#FFF9EC;--floor:#F8E7D2;--ink:#3A3550;--lemon:#FBE46D;--blush:#F7D2D1;
+  --ink-60:rgba(58,53,80,.74);--ink-35:rgba(58,53,80,.4);--ink-15:rgba(58,53,80,.16);
+  --chip-on:#FCEB93;--page:#FFF9EF;
+  --u:min(calc(100vw / 1440),calc(100vh / 900));
+  --w:calc(100vw / 1440);
+  --serif:"NotoSerifSC-Bold","Songti SC","STSong","SimSun",serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+  --cond:"Arial Narrow",Impact,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--wall);color:var(--ink);overflow:hidden}
+body{font-family:var(--serif)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* ---------- gallery ---------- */
+#gallery{position:fixed;inset:0;touch-action:none;cursor:grab}
+#gallery.dragging{cursor:grabbing}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .3s ease}
+#veil{position:absolute;inset:0;background:var(--wall);pointer-events:none}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;height:calc(58*var(--u));display:flex;align-items:center;padding:0 calc(27*var(--u));z-index:30;pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo{display:inline-flex;align-items:center;min-height:24px;font-family:var(--serif);font-weight:700;font-size:calc(21*var(--u));letter-spacing:.02em;margin-right:calc(36*var(--u))}
+.links{display:flex;gap:calc(22*var(--u));font-size:max(12px,calc(13.5*var(--u)))}
+.links a{opacity:.85;display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:24px}.links a:hover{opacity:1}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:calc(14*var(--u))}
+.search{display:flex;align-items:center;gap:calc(7*var(--u));height:calc(27*var(--u));border:1px solid var(--ink-35);border-radius:99px;padding:0 calc(11*var(--u));font-size:max(12px,calc(12*var(--u)));color:var(--ink-60)}
+.search:hover{color:var(--ink);border-color:var(--ink)}
+.search svg{width:calc(12*var(--u));height:calc(12*var(--u))}
+.cur{display:flex;align-items:center;gap:calc(5*var(--u));height:calc(27*var(--u));border:1px solid var(--ink-35);border-radius:99px;padding:0 calc(10*var(--u));font-family:var(--mono);font-size:max(12px,calc(11*var(--u)))}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:max(24px,calc(26*var(--u)));height:max(24px,calc(26*var(--u)));position:relative}
+.icon svg{width:calc(18*var(--u));height:calc(18*var(--u))}
+
+/* gallery UI */
+.gui{position:fixed;inset:0;pointer-events:none;z-index:20}
+.gui>*{pointer-events:auto}
+.gui{transition:opacity .3s ease}
+body.paged .nav{background:var(--page);box-shadow:0 1px 0 var(--ink-15)}
+.nav{transition:background .3s}
+body.paged .gui{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.arrows{position:absolute;left:calc(27*var(--u));top:calc(262*var(--u));display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.rbtn{width:calc(50*var(--u));height:calc(50*var(--u));border:1.5px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.rbtn svg{width:calc(20*var(--u));height:calc(20*var(--u))}
+.rbtn:hover{background:var(--ink);color:var(--wall)}
+.hint{position:absolute;right:calc(27*var(--u));bottom:calc(229*var(--u));text-align:right;font-family:var(--mono);font-size:max(12px,calc(10*var(--u)));letter-spacing:.12em;line-height:1.65;pointer-events:none}
+.toggle{position:absolute;right:calc(29*var(--u));bottom:calc(174*var(--u));display:flex;border:1px solid var(--ink-35);border-radius:99px;padding:calc(2*var(--u));gap:calc(2*var(--u))}
+.toggle button{font-family:var(--serif);font-weight:700;font-size:max(12px,calc(11*var(--u)));letter-spacing:.12em;height:max(24px,calc(22*var(--u)));padding:0 calc(14*var(--u));border-radius:99px}
+.toggle button.on{background:var(--ink);color:var(--wall)}
+.cap{position:absolute;left:calc(25*var(--u));right:0;bottom:calc(30*var(--u));pointer-events:none}
+.kicker{width:max-content;font-family:var(--mono);font-size:max(12px,calc(11.5*var(--u)));letter-spacing:.18em;margin:0 0 calc(10*var(--u)) calc(3*var(--u))}
+.headrow{display:flex;align-items:flex-end;gap:calc(26*var(--u))}
+.headline{font-family:var(--serif);font-weight:700;font-size:calc(150*var(--u));line-height:.92;letter-spacing:.06em;white-space:nowrap}
+.enter{display:inline-flex;align-items:flex-end;min-height:24px;position:absolute;left:calc(780*var(--u));bottom:0;pointer-events:auto;font-family:var(--serif);font-weight:700;font-size:max(13px,calc(14*var(--u)));letter-spacing:.1em;border-bottom:1.5px solid var(--ink);padding-bottom:calc(2*var(--u));margin-bottom:calc(12*var(--u))}
+.mask{display:block;overflow:hidden;padding-bottom:.04em}
+.mask>span{display:inline-block}
+.pill{position:fixed;left:0;top:0;z-index:25;transform:translate(-50%,-50%);background:#1e1b2b;color:#fff;font-family:var(--serif);font-weight:700;font-size:max(12px,calc(11*var(--u)));letter-spacing:.1em;padding:calc(7*var(--u)) calc(13*var(--u));border-radius:99px;pointer-events:none;opacity:0;transition:opacity .12s}
+.pill.on{opacity:1}
+
+/* ---------- print page ---------- */
+#page{position:fixed;inset:0;z-index:15;background:var(--page);overflow-y:auto;overflow-x:hidden;visibility:hidden;opacity:0}
+#page.on{visibility:visible;opacity:1}
+.pwrap{position:relative;padding-top:calc(96*var(--w))}
+.pgrid{display:grid;grid-template-columns:calc(712*var(--w)) calc(638*var(--w));padding-left:0}
+.pleft{position:relative}
+.pstick{position:sticky;top:calc(96*var(--w));padding-left:calc(184*var(--w));width:calc(544*var(--w))}
+.pimg{width:calc(360*var(--w));aspect-ratio:3/4;background-repeat:no-repeat;background-size:cover;background-position:center;box-shadow:0 0 0 calc(10*var(--w)) #F6EAD8,0 calc(2*var(--w)) calc(10*var(--w)) calc(10*var(--w)) rgba(58,53,80,.06)}
+.pimg.ghost{visibility:hidden}
+.pmeta{display:flex;align-items:center;justify-content:space-between;width:calc(360*var(--w));margin-top:calc(34*var(--w));font-family:var(--mono);font-size:max(12px,calc(11*var(--w)))}
+.pmeta span{display:flex;align-items:center;gap:calc(8*var(--w))}
+.pmeta .back-meta{
+  display:flex;align-items:center;gap:calc(8*var(--w));
+  padding:6px 0;border:0;background:transparent;color:inherit;
+  font:inherit;letter-spacing:inherit;cursor:pointer;
+  transition:color .2s ease,transform .2s ease;
+}
+.pmeta .back-meta:hover{color:#941414;transform:translateX(-2px)}
+.pmeta .back-meta:focus-visible{outline:2px solid rgba(148,20,20,.45);outline-offset:4px;border-radius:6px}
+.pmeta svg{width:calc(17*var(--w));height:calc(17*var(--w))}
+.pright{padding-bottom:calc(60*var(--w))}
+.fade{opacity:1;transform:translateY(calc(10*var(--w)))}
+.ptitle{font-family:var(--serif);font-weight:700;font-size:calc(46*var(--w));line-height:1;letter-spacing:.05em}
+.partist{font-size:max(13px,calc(17*var(--w)));color:var(--ink-60);margin-top:calc(8*var(--w))}
+.pdesc{font-size:max(13px,calc(14.5*var(--w)));line-height:1.75;color:var(--ink-60);max-width:calc(560*var(--w));margin-top:calc(16*var(--w))}
+.grp{margin-top:calc(21*var(--w))}
+.glabel{font-family:var(--mono);font-size:max(12px,calc(10*var(--w)));letter-spacing:.1em;margin-bottom:calc(9*var(--w))}
+.glabel em{font-style:normal;color:var(--ink-60);letter-spacing:0;margin-left:calc(6*var(--w))}
+.glink{margin-left:calc(10*var(--w));color:var(--ink-60);border-bottom:1px solid transparent;padding-bottom:1px;transition:border-color .2s,color .2s}
+.glink:hover{color:var(--ink);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(13*var(--w))}
+.chip{font-family:var(--serif);font-weight:700;font-size:max(12px,calc(11*var(--w)));height:max(30px,calc(32*var(--w)));padding:0 calc(14*var(--w));border:1px solid var(--ink-35);background:transparent;transition:background .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--chip-on);border-color:var(--ink)}
+a.chip{display:inline-flex;align-items:center;gap:calc(6*var(--w));text-decoration:none}
+a.chip::after{content:'↗';font-family:var(--mono);font-size:max(11px,calc(10*var(--w)));opacity:.55}
+a.chip:hover{background:var(--chip-on)}
+/* 互文解读：一门技艺 × 一位人物 */
+.inter{margin-top:calc(24*var(--w));max-width:calc(560*var(--w));background:#FBF3E4;border-left:calc(3*var(--w)) solid var(--ink);padding:calc(18*var(--w)) calc(20*var(--w)) calc(16*var(--w))}
+.ihead{display:flex;align-items:baseline;gap:calc(9*var(--w));font-family:var(--mono);font-size:max(11px,calc(10*var(--w)));letter-spacing:.14em}
+.ihead .icraft{font-family:var(--serif);font-weight:700;font-size:max(13px,calc(14*var(--w)));letter-spacing:.06em}
+.ihead .ilabel{color:var(--ink-60)}
+.itext{font-family:var(--serif);font-size:max(13px,calc(14*var(--w)));line-height:1.85;margin-top:calc(10*var(--w))}
+.ilink{display:inline-flex;align-items:center;gap:calc(5*var(--w));margin-top:calc(12*var(--w));min-height:24px;font-family:var(--mono);font-size:max(11px,calc(10.5*var(--w)));letter-spacing:.1em;border-bottom:1px solid var(--ink-35);padding-bottom:calc(3*var(--w))}
+.ilink:hover{border-color:var(--ink)}
+.story-cta{margin-top:calc(28*var(--w));display:none}
+.story-cta a{display:flex;align-items:center;justify-content:center;height:calc(48*var(--w));border:1.5px solid var(--ink);font-family:var(--serif);font-weight:700;font-size:max(13px,calc(15*var(--w)));letter-spacing:.08em;transition:background .2s,color .2s}
+.story-cta a:hover{background:var(--ink);color:var(--wall)}
+.acc{margin-top:calc(36*var(--w));border-top:1px solid var(--ink-35)}
+.arow{border-bottom:1px solid var(--ink-35)}
+.arow>button{width:100%;display:flex;justify-content:space-between;align-items:center;height:max(32px,calc(40*var(--w)));font-family:var(--serif);font-weight:700;font-size:max(13px,calc(15*var(--w)))}
+.arow>button b{font-weight:400;font-family:var(--mono);font-size:max(13px,calc(16*var(--w)));transition:transform .3s}
+.arow.open>button b{transform:rotate(45deg)}
+.abody{height:0;overflow:hidden;transition:height .3s ease}
+.abody p{font-size:max(13px,calc(13.5*var(--w)));line-height:1.8;color:var(--ink-60);padding:0 0 calc(14*var(--w))}
+.coll{position:relative;margin-top:calc(70*var(--w));background:#FBF3E4;padding:calc(36*var(--w)) 0 calc(80*var(--w)) calc(48*var(--w))}
+.coll h2{font-family:var(--serif);font-weight:700;font-size:calc(32*var(--w));letter-spacing:.05em;margin:0 0 calc(30*var(--w)) calc(-15*var(--w))}
+.cards{display:flex;gap:calc(87*var(--w))}
+.card{width:calc(168*var(--w));text-align:left}
+.card i{display:block;width:100%;aspect-ratio:3/4;background-repeat:no-repeat;background-size:cover;background-position:center;box-shadow:0 0 0 calc(7*var(--w)) #F6EAD8;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover i{transform:translateY(calc(-4*var(--w)))}
+.card b{display:block;font-weight:700;font-size:max(13px,calc(15*var(--w)));margin-top:calc(22*var(--w))}
+.card em{display:block;font-style:normal;font-size:max(13px,calc(13*var(--w)));color:var(--ink-60);margin-top:calc(3*var(--w))}
+.card small{display:block;font-family:var(--mono);font-size:max(12px,calc(11*var(--w)));margin-top:calc(8*var(--w))}
+.flyer{position:fixed;z-index:16;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;background-size:cover;background-position:center;pointer-events:none;will-change:transform}
+
+/* list view */
+#list{position:fixed;inset:0;z-index:14;background:var(--page);overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+#list.on{visibility:visible;opacity:1;transition:opacity .3s}
+#list .lwrap{padding:calc(110*var(--w)) calc(48*var(--w)) calc(80*var(--w))}
+#list h2{font-family:var(--serif);font-weight:700;font-size:calc(32*var(--w));letter-spacing:.05em;margin-bottom:calc(30*var(--w))}
+#list .cards{flex-wrap:wrap;row-gap:calc(46*var(--w))}
+
+
+/* ---------- small screens ---------- */
+@media (max-width:819px), (orientation:portrait) and (max-width:1100px), (orientation:landscape) and (max-height:500px){
+  :root{--u:1px;--w:1px}
+  .pgrid{max-width:680px;margin:0 auto}
+  .coll{padding-left:max(20px,calc((100vw - 640px)/2))}
+  .enter{position:static}
+  .nav{height:52px;padding:0 16px}
+  .logo{font-size:19px;margin-right:auto}
+  .links,.cur,.nav-r .icon{display:none}
+  .search{display:none}
+  .nav-r{gap:8px}.icon{width:32px;height:32px}.icon svg{width:20px;height:20px}
+  .arrows{left:16px;top:auto;bottom:24px;flex-direction:row;gap:10px}
+  .rbtn{width:44px;height:44px}.rbtn svg{width:18px;height:18px}
+  .toggle{right:16px;bottom:30px;top:auto}
+  .toggle button{font-size:12px;height:26px;padding:0 13px}
+  .hint{right:16px;left:16px;bottom:auto;top:62px;text-align:left;font-size:12px}
+  .cap{left:14px;bottom:100px}
+  .kicker{font-size:12px;margin:0 0 8px 2px}
+  .headrow{flex-direction:column;align-items:flex-start;gap:12px}
+  .headline{font-size:min(20vw,17vh);white-space:normal;line-height:.92}
+  .enter{font-size:13px;margin:0 0 0 2px}
+  .pill{font-size:12px;padding:7px 12px}
+  .pwrap{padding-top:64px}
+  .pgrid{display:block;padding:0 20px}
+  .pstick{position:static;padding:0;width:auto}
+  .pimg{width:100%;max-width:420px;box-shadow:0 0 0 8px #F6EAD8}
+  .pmeta{width:100%;max-width:420px;font-size:12px;margin-top:22px}.pmeta svg{width:17px;height:17px}
+  .pright{padding-top:30px}
+  .ptitle{font-size:36px}.partist{font-size:16px}.pdesc{font-size:14.5px;max-width:none}
+  .glabel{font-size:12px}.chip{font-size:12px;height:36px;padding:0 12px}.chips{gap:8px}
+  .story-cta a{height:48px;font-size:15px}
+  .arow>button{height:46px;font-size:15px}.arow>button b{font-size:16px}.abody p{font-size:14px}
+  .coll{padding:30px 0 60px 20px;margin-top:40px}
+  .coll h2,#list h2{font-size:26px;margin:0 0 22px}
+  .cards{gap:16px;overflow-x:auto;padding-right:20px;scroll-snap-type:x mandatory}
+  .card{flex:none;width:150px;scroll-snap-align:start}.card b{font-size:15px;margin-top:16px}.card em{font-size:13px}.card small{font-size:12px}
+  #list .lwrap{padding:80px 20px 60px}
+  #list .cards{overflow:visible;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+  #list .card{width:auto}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .headline{font-size:min(13vw,26vh)}
+  .cap{bottom:18px;right:auto}
+  .hint{display:none}
+  .headrow{flex-direction:column;align-items:flex-start;gap:8px}
+  .arrows{left:auto;right:16px;bottom:18px}
+  .toggle{top:60px;bottom:auto}
+}
+@media (min-width:820px) and (max-aspect-ratio:1/1){
+  .headline{font-size:calc(130*var(--u))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- 暖金大理石环廊氛围层（保留原有长廊 UI 布局） ---------- */
+.nav{display:none}
+#gallery::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(42% 38% at 24% 42%,rgba(255,255,255,.12),transparent 72%),
+    linear-gradient(180deg,rgba(255,250,240,.12) 0%,transparent 27%,transparent 66%,rgba(116,84,45,.08) 100%);
+}
+.cap{bottom:clamp(24px,4.6vh,48px)}
+.headline{
+  color:#292d49;
+  font-size:clamp(64px,8.3vw,132px)!important;
+  line-height:.94;
+  text-shadow:0 3px 22px rgba(255,255,255,.5);
+}
+@media (max-width:819px),(orientation:portrait) and (max-width:1100px){
+  .cap{left:18px;right:18px;bottom:28px}
+  .headline{font-size:min(16vw,15vh)!important;line-height:.92}
+  .enter{margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#" data-go="gallery">红岩人物展馆</a>
+  <nav class="links">
+    <a href="#" data-go="gallery">长廊</a>
+    <a href="#" data-go="list">名录</a>
+    <a href="/intangible" target="_top">非遗匠心</a>
+    <a href="/ai-dream" target="_top">AI 造梦</a>
+    <a href="/archive" target="_top">档案资讯</a>
+  </nav>
+  <div class="nav-r">
+    <a class="search" href="/ai-dream/qa" target="_top" aria-label="知识库问答"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>知识库问答</a>
+    <span class="cur">重庆 · 红岩</span>
+  </div>
+</header>
+
+<main id="gallery">
+  <canvas id="gl"></canvas>
+  <div id="veil"></div>
+</main>
+
+<div class="gui" id="gui">
+  <div class="arrows">
+    <button class="rbtn" id="prev" aria-label="上一位"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+    <button class="rbtn" id="next" aria-label="下一位"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </div>
+  <p class="hint" id="hint"><span class="mask"><span>滚动或拖拽，漫步人物长廊</span></span><span class="mask"><span>点击画像，走近一位人物</span></span></p>
+  <div class="toggle" id="toggle"><button class="on" data-go="gallery">长廊</button><button data-go="list">名录</button></div>
+  <div class="cap">
+    <p class="kicker"><span class="mask"><span>你正走过</span></span></p>
+    <div class="headrow">
+      <h1 class="headline"><span class="mask"><span>红岩人物</span></span></h1>
+      <a href="#" class="enter" data-go="list"><span class="mask"><span>进入人物志 →</span></span></a>
+    </div>
+  </div>
+</div>
+<div class="pill" id="pill">打开人物档案</div>
+
+<section id="page" aria-label="人物档案">
+  <div class="pwrap">
+    <div class="pgrid">
+      <div class="pleft"><div class="pstick">
+        <div class="pimg" id="pimg"></div>
+        <div class="pmeta fade"><span id="pmNum">第 1 位 · 共 7 位</span><button type="button" class="back-meta" data-go="gallery" aria-label="回到长廊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>回到长廊</button></div>
+      </div></div>
+      <div class="pright fade" id="pright">
+        <h2 class="ptitle" id="ptitle"></h2>
+        <p class="partist" id="partist"></p>
+        <p class="pdesc" id="pdesc"></p>
+        <div class="grp"><p class="glabel">对应非遗<em id="lCraft"></em><a class="glink" id="gLink" href="/intangible/hall-3d" target="_top" aria-label="前往重庆非遗文化数字展厅">去展厅 ↗</a></p><div class="chips" id="craftChips" data-l="lCraft"></div></div>
+        <div class="inter" id="inter">
+          <div class="ihead"><span class="icraft" id="iCraft"></span><span class="ilabel">互文解读</span></div>
+          <p class="itext" id="iText"></p>
+          <a class="ilink" id="iLink" href="/intangible/hall-3d" target="_top">在重庆非遗文化数字展厅看这门技艺 →</a>
+        </div>
+        <div class="story-cta" id="storyCta"><a href="/ai-dream/xiaolubu" target="_top">📖 沉浸式读故事 →</a></div>
+        <div class="acc">
+          <div class="arow"><button>生平事迹<b>+</b></button><div class="abody"><p id="aDeeds"></p></div></div>
+          <div class="arow"><button>精神解读<b>+</b></button><div class="abody"><p id="aSpirit"></p></div></div>
+          <div class="arow"><button>资料来源<b>+</b></button><div class="abody"><p id="aSource"></p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="coll fade" id="coll"><h2>遇见更多人物</h2><div class="cards" id="cards"></div></div>
+  </div>
+</section>
+
+<section id="list" aria-label="全部人物"><div class="lwrap"><h2>红岩人物 · 名录</h2><div class="cards" id="lcards"></div></div></section>
+
+
+<script type="module">
+import * as THREE from '/shelf/vendor/three.module.js';
+
+/* ---------------- data ---------------- */
+const PEOPLE = [
+  { id:'jiangjie', name:'江姐', fullName:'江竹筠', years:'1920—1949', motto:'一针一线，坚贞不屈', intangible:'蜀绣', craft:{ id:'embroidery', name:'蜀绣' }, product:'蜀绣红梅手串、红梅折扇',
+    intertext:'蜀绣千针万线，慢而笃定，一针不可偏。正如江姐面对酷刑不改初心，漫长煎熬中守住信仰，针脚一般沉稳坚定。',
+    intro:'小说《红岩》中江姐的原型，四川自贡人。渣滓洞狱中受尽酷刑，仍坚贞不屈。',
+    deeds:'1939年加入中国共产党。1948年因叛徒出卖被捕，关押渣滓洞，受尽酷刑仍坚贞不屈，在狱中坚持斗争，教难友识字、绣红旗。1949年11月14日牺牲于电台岚垭，时年29岁。就义前留下遗言：孩子们决不要娇养，粗茶淡饭足矣。',
+    spirit:'一针一线绣红旗，一腔热血守信仰。竹之直节，是为共产党人的气节；蜀绣之韧，是为匠人一世的专注。',
+    source:'语料库·江竹筠烈士' },
+  { id:'xiaoluobotou', name:'小萝卜头', fullName:'宋振中', years:'1941—1949', motto:'纯粹赤诚，向往光明', intangible:'荣昌陶', craft:{ id:'pottery', name:'荣昌陶' }, product:'荣昌陶挂坠、年画明信片',
+    intertext:'泥土经烈火淬炼成型。小萝卜头困于牢笼，依旧保有纯粹赤诚之心，始终向往自由与光明。',
+    intro:'中国年龄最小的烈士，8个月大随父母入狱，在牢房中长到8岁。',
+    deeds:'宋绮云、徐林侠之子。8个月大时随父母入狱，因长期营养不良头大身小，被称为「小萝卜头」。在狱中用一截小铅笔头学认字，并利用年龄小、看守松懈的条件为狱中难友传递消息。1949年9月6日与父母一同遇害，年仅8岁。',
+    spirit:'牢房锁得住身体，锁不住一颗向往光明的童心。荣昌陶的胚土再朴实，烧出的器皿也能映出光。',
+    source:'语料库·小萝卜头宋振中' },
+  { id:'xuyunfeng', name:'许云峰', fullName:'原型许晓轩', years:'1916—1949', motto:'风骨刚毅，坚如磐石', intangible:'奉节木雕', craft:{ id:'woodcarving', name:'奉节木雕' }, product:'磐石珐琅吊坠、木雕摆件',
+    intertext:'木雕凿去多余，留存铮铮风骨。许云峰身陷牢狱傲骨不改，千凿万刻而本心不动，风骨刚毅，坚如磐石。',
+    intro:'小说《红岩》主要人物，原型为许晓轩，狱中秘密党组织的核心成员。',
+    deeds:'原型许晓轩，江苏江都人，1938年加入中国共产党，1939年起在重庆从事地下工作。1940年被捕，先后关押息烽集中营、白公馆，是狱中秘密党组织的核心成员。1949年11月27日牺牲于白公馆大屠杀，时年33岁。',
+    spirit:'风骨刚毅，坚如磐石——狱中战友共同的记忆，正是奉节木雕刀下那块不动的磐石。',
+    source:'语料库·红岩史料' },
+  { id:'chenggang', name:'成岗', fullName:'原型陈然', years:'1923—1949', motto:'笔墨为刃，传递信念', intangible:'传统篆刻火漆', product:'火漆印章、主题笔记本礼盒',
+    intro:'小说《红岩》人物，原型为陈然，《挺进报》负责人，以笔墨为刃。',
+    deeds:'原型陈然，河北香河人，《挺进报》负责人。在狱中写下《我的「自白」书》：「对着死亡我放声大笑，魔鬼的宫殿在笑声中动摇。」1949年10月28日牺牲于大坪刑场，时年26岁。',
+    spirit:'笔墨为刃，传递信念——一行油印小字，就是黑夜里的一盏灯；一枚火漆印鉴，就是承诺的凭证。',
+    source:'语料库·陈然诗稿' },
+  { id:'shuangqiang', name:'双枪老太婆', fullName:'原型陈联诗等', years:'小说人物', motto:'柔韧顽强、刚柔并济', intangible:'重庆竹编', craft:{ id:'bamboo', name:'竹编' }, product:'竹编红金手绳',
+    intertext:'竹篾交错，柔韧而不易折断。如同双枪老太婆，心怀柔情，亦有抗争勇气，刚柔并济，顽强斗争。',
+    intro:'小说《红岩》传奇人物，华蓥山游击队的「双枪老太婆」，智勇双全。',
+    deeds:'原型为华蓥山游击队多位女英雄的合体（陈联诗、邓惠中等）。小说中「双枪老太婆」智勇双全，令敌人闻风丧胆，是华蓥山游击队的精神象征，多次掩护革命同志、组织武装斗争。',
+    spirit:'柔韧顽强、刚柔并济——竹可编篮，亦可成枪；最软的竹篾，编出最韧的筋骨。',
+    source:'语料库·红岩史料' },
+  { id:'huaziliang', name:'华子良', fullName:'原型韩子栋', years:'1908—1992', motto:'隐忍坚守、静待曙光', intangible:'大漆漆器', craft:{ id:'lacquer', name:'大漆漆器' }, product:'大漆小摆件',
+    intertext:'大漆要一遍遍沉寂等待，方能生出温润光泽。华子良长期隐忍蛰伏，默默积蓄力量，在漫长等待之中静待曙光。',
+    intro:'小说《红岩》人物，原型为韩子栋，装疯十五年，隐忍坚守。',
+    deeds:'原型韩子栋，山东阳谷人，1934年被捕，辗转多地监狱，在白公馆装疯卖傻十五年，每日在院坝跑步锻炼身体。1947年借买菜之机成功脱险，是白公馆越狱的传奇人物，建国后曾任贵州省政协副主席。',
+    spirit:'隐忍坚守，静待曙光——大漆髹饰，七道工序一道都不能省；等待黎明，十五年一天都不能松。',
+    source:'语料库·红岩史料' },
+  { id:'pengsongtao', name:'彭松涛', fullName:'原型彭咏梧', years:'1915—1948', motto:'热血赤诚、不屈报国', intangible:'重庆剪纸', craft:{ id:'papercut', name:'重庆剪纸' }, product:'剪纸窗花、红岩剪影',
+    intertext:'剪纸一刀一镂，舍弃浮华、留住本心。彭松涛烈士于黑暗中坚守信仰，以热血镌刻理想，镂空之处即是光明。',
+    intro:'小说《红岩》人物，原型为彭咏梧，江姐的丈夫，下川东武装起义领导者。',
+    deeds:'原型彭咏梧，重庆云阳人，1938年加入中国共产党。1947年组织下川东武装起义，1948年1月在战斗中牺牲，敌人将其头颅悬挂示众。江竹筠得知噩耗后强忍悲痛，继续丈夫未竟的事业。',
+    spirit:'热血赤诚、不屈报国——红纸一刀一剪，剪去浮华留下筋骨；镂空之处透进的光，正是他未竟的理想。',
+    source:'语料库·红岩史料' },
+];
+const PRINTS = PEOPLE.map((p, i) => ({ i, ...p }));
+const ART_URL = (p) => '/assets/img/people/' + p.id + '.png';
+
+/* 画像加载（失败时用 canvas 占位） */
+const ACCENTS = ['#8B0000', '#E3A008', '#244033', '#2F5D8A', '#4E7A5A', '#7A5230', '#C96F2E'];
+const portraitCache = [];
+function portraitCanvas(i) {
+  if (portraitCache[i]) return portraitCache[i];
+  const p = PRINTS[i], w = 600, h = 800, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.fillStyle = '#F6EAD8'; x.fillRect(0, 0, w, h);
+  const accent = ACCENTS[i % ACCENTS.length];
+  x.fillStyle = accent; x.fillRect(0, 0, w, 64);
+  x.fillStyle = '#FFF9EC'; x.beginPath(); x.arc(w / 2, 64, 34, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 4; x.strokeStyle = accent; x.stroke();
+  x.fillStyle = accent; x.font = '700 30px "NotoSerifSC-Bold", "Songti SC", serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('红岩', w / 2, 64);
+  x.strokeStyle = '#352F4B'; x.lineWidth = 5; x.strokeRect(36, 96, w - 72, h - 132);
+  x.lineWidth = 1.5; x.strokeRect(52, 112, w - 104, h - 164);
+  const chars = [...p.name], fs = Math.min(180, 430 / chars.length);
+  x.fillStyle = '#352F4B'; x.font = `700 ${fs}px "NotoSerifSC-Bold", "Songti SC", serif`;
+  const total = chars.length * fs * 1.12, y0 = (h - total) / 2;
+  chars.forEach((ch, k) => x.fillText(ch, w / 2, y0 + fs * .5 + k * fs * 1.12));
+  x.fillStyle = '#352F4B'; x.font = '700 32px "NotoSerifSC-Bold", "Songti SC", serif';
+  x.fillText(p.intangible, w / 2, h - 78);
+  x.globalAlpha = .65; x.font = '700 26px "NotoSerifSC-Bold", "Songti SC", serif';
+  x.fillText(p.years, w / 2, h - 44);
+  x.globalAlpha = 1;
+  portraitCache[i] = c; return c;
+}
+const artUrl = PEOPLE.map(() => null);
+const imgs = PEOPLE.map(() => null);
+const ready = { art: false, fonts: false };
+let artSettled = 0;
+function artDone() { artSettled++; if (artSettled >= PEOPLE.length) { ready.art = true; maybeStart(); } }
+PEOPLE.forEach((p, i) => {
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => {
+    imgs[i] = im; artUrl[i] = im.src;
+    const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true;
+    printTexs[i] = t;
+    frames.forEach(f => { if (f.idx === i) { f.print.material.map = t; f.print.material.needsUpdate = true; } });
+    refreshArt(); artDone();
+  };
+  im.onerror = () => { artUrl[i] = portraitCanvas(i).toDataURL('image/png'); refreshArt(); artDone(); };
+  im.src = ART_URL(p);
+});
+
+const artEls = new Set();
+function bindArt(el, i) { el.dataset.art = i; artEls.add(el); cssArt(el, i); }
+function cssArt(el, i) {
+  el.style.backgroundImage = `url("${artUrl[i]}")`;
+  el.style.backgroundSize = 'cover';
+  el.style.backgroundPosition = 'center';
+}
+function refreshArt() { artEls.forEach(el => el.isConnected && cssArt(el, +el.dataset.art)); }
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const ease = { expo: t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t), out3: t => 1 - Math.pow(1 - t, 3), inout: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 };
+
+/* ---------------- three.js room ---------------- */
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+const WALL = new THREE.Color('#f1e7d8');
+scene.background = WALL.clone();
+scene.fog = new THREE.Fog(new THREE.Color('#f1e7d8'), 15, 72);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 100);
+
+const R = 8.6, RIN = 5.2, H = 6.2, EYE = 1.62, N = 24, STEP = Math.PI * 2 / N;
+const PW = 1.36, PH = PW * (4 / 3), PY = 1.95;
+
+scene.add(new THREE.HemisphereLight(0xfffbf1, 0xd9bd91, 1.9));
+const amb = new THREE.AmbientLight(0xfff3df, 0.72); scene.add(amb);
+const sun = new THREE.DirectionalLight(0xffefd4, 1.35); sun.position.set(-5, 7, 4); scene.add(sun);
+const warmFill = new THREE.PointLight(0xffd99a, 1.15, 13, 1.8); warmFill.position.set(0, 4.4, 0); scene.add(warmFill);
+
+const spaceTextureLoader = new THREE.TextureLoader();
+function spaceTexture(file, repeatX = 1, repeatY = 1) {
+  const t = spaceTextureLoader.load(`/assets/img/gallery-space/${file}`);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeatX, repeatY);
+  return t;
+}
+
+function gradTex(stops, w = 4, h = 256, horiz = false) {
+  const c = document.createElement('canvas'); c.width = horiz ? h : w; c.height = horiz ? w : h; const x = c.getContext('2d');
+  const g = horiz ? x.createLinearGradient(0, 0, c.width, 0) : x.createLinearGradient(0, 0, 0, c.height);
+  stops.forEach(([o, col]) => g.addColorStop(o, col)); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+/* ---------- 档案环廊背景：白空间 + 弧形档案展墙（旧地图/报章/卷宗拼贴）+ 中心圆柱 + 圆形顶棚 ---------- */
+function makeRng(seed) { let s = (seed >>> 0) || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const DOC_CHARS = '红岩档案人物档案重大线舆图行军路线挺进报狱中八条江竹筠许云峰成岗小萝卜头双枪老太婆华子良彭松涛重庆解放前夕信仰坚定不屈斗争渣滓洞白公馆歌乐山烈士陵园革命历史铭记缅怀致敬英雄岁月如歌薪火相传砥砺前行初心不忘牢记使命密电交通站联络员护送转移隐蔽战线1948';
+const HW = 3.55;
+function archiveWallTexture(o) {
+  const bays = o.bays || 4, W = 4096, H = 1158, bayW = W / bays;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const rnd = makeRng(o.seed || 23);
+  const RAIL_T = 74, RAIL_B = 96, PT = RAIL_T, PB = H - RAIL_B;
+  x.fillStyle = '#EBDDC4'; x.fillRect(0, 0, W, H);
+  const txt = (cx, y, s, size, col, bold = false, align = 'center') => {
+    x.fillStyle = col; x.font = `${bold ? 700 : 400} ${size}px "NotoSerifSC-Bold","Songti SC","STSong",serif`; x.textAlign = align; x.textBaseline = 'alphabetic'; x.fillText(s, cx, y);
+  };
+  const vtext = (cx, y, n, size, col) => { for (let i = 0; i < n; i++) txt(cx, y + i * size * 1.14, DOC_CHARS[Math.floor(rnd() * DOC_CHARS.length)], size, col); };
+  // 文档纸片
+  const sheet = (px, py, w, h, rot, fill) => {
+    x.save(); x.translate(px + w / 2, py + h / 2); x.rotate(rot);
+    x.fillStyle = 'rgba(88,62,36,.16)'; x.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);
+    x.fillStyle = fill; x.fillRect(-w / 2, -h / 2, w, h);
+    x.strokeStyle = 'rgba(126,98,66,.28)'; x.lineWidth = 1.6; x.strokeRect(-w / 2, -h / 2, w, h);
+    x.restore();
+  };
+  const seal = (cx, cy, s, label) => {
+    x.save(); x.translate(cx, cy); x.rotate((rnd() - .5) * .14);
+    x.strokeStyle = 'rgba(172,54,40,.72)'; x.lineWidth = 3; x.strokeRect(-s, -s, s * 2, s * 2);
+    x.strokeStyle = 'rgba(172,54,40,.55)'; x.lineWidth = 1.4; x.strokeRect(-s + 5, -s + 5, s * 2 - 10, s * 2 - 10);
+    txt(0, s * .34, label, s * 1.05, 'rgba(172,54,40,.8)', true); x.restore();
+  };
+  // 旧地图：等高线 + 河流 + 路线 + 标注
+  const drawMap = (px, py, w, h, rot) => {
+    x.save(); x.translate(px + w / 2, py + h / 2); x.rotate(rot);
+    x.fillStyle = 'rgba(88,62,36,.15)'; x.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);
+    const g = x.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#EFE4CE'); g.addColorStop(1, '#E6D7BC');
+    x.fillStyle = g; x.fillRect(-w / 2, -h / 2, w, h);
+    x.strokeStyle = 'rgba(126,98,66,.3)'; x.lineWidth = 1.6; x.strokeRect(-w / 2, -h / 2, w, h);
+    x.save(); x.beginPath(); x.rect(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12); x.clip();
+    // 等高线群
+    for (let k = 0; k < 3; k++) {
+      const cx0 = (rnd() - .5) * w * .7, cy0 = (rnd() - .5) * h * .6, base = 26 + rnd() * 24, ph = rnd() * 6, amp = 8 + rnd() * 12;
+      for (let j = 0; j < 9; j++) {
+        x.beginPath();
+        for (let a = 0; a <= 48; a++) {
+          const th = a / 48 * Math.PI * 2, rr = base + j * (11 + rnd() * 1.2) + Math.sin(th * 3 + ph + j * .3) * amp * (.55 + j * .05);
+          const qx = cx0 + Math.cos(th) * rr * 1.35, qy = cy0 + Math.sin(th) * rr;
+          a ? x.lineTo(qx, qy) : x.moveTo(qx, qy);
+        }
+        x.strokeStyle = `rgba(140,108,72,${.34 - j * .02})`; x.lineWidth = 1.6; x.stroke();
+      }
+    }
+    // 河流
+    x.beginPath(); x.moveTo(-w / 2, -h * .28); x.bezierCurveTo(-w * .15, -h * .1, -w * .28, h * .08, 0, h * .12); x.bezierCurveTo(w * .24, h * .16, w * .16, -h * .06, w / 2, h * .2);
+    x.strokeStyle = 'rgba(126,152,168,.75)'; x.lineWidth = 6; x.lineCap = 'round'; x.stroke();
+    x.strokeStyle = 'rgba(150,176,190,.5)'; x.lineWidth = 12; x.globalAlpha = .35; x.stroke(); x.globalAlpha = 1;
+    // 路线虚线 + 点位
+    x.setLineDash([10, 8]); x.strokeStyle = 'rgba(168,60,44,.75)'; x.lineWidth = 3.5;
+    x.beginPath(); x.moveTo(-w * .36, h * .34); x.bezierCurveTo(-w * .1, h * .2, w * .05, h * .42, w * .34, h * .1); x.stroke(); x.setLineDash([]);
+    [[-w * .36, h * .34], [-w * .08, h * .27], [w * .12, h * .33], [w * .34, h * .1]].forEach(([qx, qy]) => { x.fillStyle = '#A83C2C'; x.beginPath(); x.arc(qx, qy, 5, 0, Math.PI * 2); x.fill(); });
+    // 小标注
+    for (let i = 0; i < 9; i++) txt((rnd() - .5) * w * .8, (rnd() - .5) * h * .82, DOC_CHARS[Math.floor(rnd() * DOC_CHARS.length)] + DOC_CHARS[Math.floor(rnd() * DOC_CHARS.length)], 13 + rnd() * 3, 'rgba(92,68,44,.66)', rnd() < .3);
+    x.restore(); x.restore();
+  };
+  // 报章剪报
+  const drawClipping = (px, py, w, h, rot) => {
+    x.save(); x.translate(px + w / 2, py + h / 2); x.rotate(rot);
+    x.fillStyle = 'rgba(88,62,36,.15)'; x.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);
+    x.fillStyle = '#F0E6D2'; x.fillRect(-w / 2, -h / 2, w, h);
+    x.strokeStyle = 'rgba(126,98,66,.26)'; x.lineWidth = 1.6; x.strokeRect(-w / 2, -h / 2, w, h);
+    txt(0, -h / 2 + 34, '挺 进 报', 26, 'rgba(74,50,30,.8)', true);
+    x.fillStyle = 'rgba(120,90,60,.4)'; x.fillRect(-w / 2 + 14, -h / 2 + 46, w - 28, 2);
+    const cols = Math.floor(w / 46);
+    for (let c0 = 0; c0 < cols; c0++) {
+      const cx0 = -w / 2 + 24 + c0 * ((w - 36) / cols);
+      let yy = -h / 2 + 68;
+      while (yy < h / 2 - 16) { const n = 4 + Math.floor(rnd() * 5); for (let k = 0; k < n && yy < h / 2 - 14; k++) { txt(cx0, yy, DOC_CHARS[Math.floor(rnd() * DOC_CHARS.length)], 12, `rgba(92,68,44,${.42 + rnd() * .2})`); yy += 13.4; } yy += 6; }
+    }
+    x.restore();
+  };
+  // 卷宗/信笺（横格 + 朱红抬头）
+  const drawDossier = (px, py, w, h, rot, red = true) => {
+    x.save(); x.translate(px + w / 2, py + h / 2); x.rotate(rot);
+    x.fillStyle = 'rgba(88,62,36,.15)'; x.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);
+    const g = x.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#F4ECDA'); g.addColorStop(1, '#ECE0C8');
+    x.fillStyle = g; x.fillRect(-w / 2, -h / 2, w, h);
+    x.strokeStyle = 'rgba(126,98,66,.26)'; x.lineWidth = 1.6; x.strokeRect(-w / 2, -h / 2, w, h);
+    if (red) { x.fillStyle = 'rgba(168,56,42,.62)'; x.fillRect(-w / 2 + 18, -h / 2 + 22, w - 36, 3); txt(0, -h / 2 + 54, '红 岩 档 案', 22, 'rgba(168,56,42,.6)', true); }
+    for (let yy = -h / 2 + 74; yy < h / 2 - 14; yy += 17) {
+      x.strokeStyle = 'rgba(120,140,150,.22)'; x.lineWidth = 1; x.beginPath(); x.moveTo(-w / 2 + 14, yy + 5); x.lineTo(w / 2 - 14, yy + 5); x.stroke();
+      let cx0 = -w / 2 + 22; const end = w / 2 - 14 - rnd() * w * .2;
+      while (cx0 < end) { txt(cx0, yy, DOC_CHARS[Math.floor(rnd() * DOC_CHARS.length)], 11.5, `rgba(86,62,40,${.36 + rnd() * .18})`, false, 'left'); cx0 += 13 + rnd() * 3; }
+    }
+    x.restore();
+  };
+  // 表格
+  const drawTable = (px, py, w, h, rot) => {
+    x.save(); x.translate(px + w / 2, py + h / 2); x.rotate(rot);
+    x.fillStyle = 'rgba(88,62,36,.15)'; x.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);
+    x.fillStyle = '#F0E7D4'; x.fillRect(-w / 2, -h / 2, w, h);
+    x.strokeStyle = 'rgba(126,98,66,.4)'; x.lineWidth = 1.4; x.strokeRect(-w / 2, -h / 2, w, h);
+    const rows = Math.floor(h / 30), colsN = 5;
+    for (let r = 1; r < rows; r++) { x.beginPath(); x.moveTo(-w / 2, -h / 2 + r * h / rows); x.lineTo(w / 2, -h / 2 + r * h / rows); x.stroke(); }
+    for (let c0 = 1; c0 < colsN; c0++) { x.beginPath(); x.moveTo(-w / 2 + c0 * w / colsN, -h / 2); x.lineTo(-w / 2 + c0 * w / colsN, h / 2); x.stroke(); }
+    for (let r = 0; r < rows; r++) for (let c0 = 0; c0 < colsN; c0++) { if (rnd() < .72) txt(-w / 2 + (c0 + .5) * w / colsN, -h / 2 + (r + .68) * h / rows, DOC_CHARS[Math.floor(rnd() * DOC_CHARS.length)], 13, 'rgba(86,62,40,.55)'); }
+    x.restore();
+  };
+  // 白色浮雕山体（等高线浮雕）
+  const drawRelief = (cx, cy, w, h) => {
+    const draw = (col, dx, dy) => {
+      x.save(); x.translate(dx, dy);
+      for (let j = 0; j < 11; j++) {
+        x.beginPath();
+        const base = j / 10, yb = cy + h / 2 - base * h;
+        for (let i = 0; i <= 40; i++) {
+          const u = i / 40, px = cx - w / 2 + u * w;
+          const peak = Math.sin(u * Math.PI) * (1 - base * .55);
+          const py = yb - Math.sin(u * Math.PI * 3 + j * .8) * 26 * peak - Math.sin(u * Math.PI * 7 + j) * 12 * peak;
+          i ? x.lineTo(px, py) : x.moveTo(px, py);
+        }
+        x.strokeStyle = col; x.lineWidth = 6 - j * .25; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke();
+      }
+      x.restore();
+    };
+    draw('rgba(104,76,46,.22)', 3, 4); draw('rgba(252,247,236,.9)', 0, 0);
+  };
+  // 标签卡
+  const drawLabel = (px, py, w, tag) => {
+    const h = 122;
+    x.save();
+    x.fillStyle = 'rgba(86,60,34,.2)'; x.fillRect(px + 3, py + 4, w, h);
+    x.fillStyle = '#F3EAD8'; x.fillRect(px, py, w, h);
+    x.strokeStyle = 'rgba(126,98,66,.35)'; x.lineWidth = 1.6; x.strokeRect(px, py, w, h);
+    txt(px + 18, py + 56, `红岩档案 ${tag}`, 42, '#3B2A1C', true, 'left');
+    txt(px + 20, py + 88, '重庆 · 红岩革命历史文献整理', 15, 'rgba(86,62,40,.7)', false, 'left');
+    txt(px + 20, py + 108, 'RONG YAN ARCHIVE · 1948', 12, 'rgba(86,62,40,.5)', false, 'left');
+    seal(px + w - 46, py + h / 2, 24, '檔');
+    x.restore();
+  };
+
+  // 每个开间：旧档案拼贴
+  for (let b = 0; b < bays; b++) {
+    const bx0 = b * bayW, px = bx0 + 24, pw = bayW - 48;
+    // 底纸（旧宣纸）
+    const pg = x.createLinearGradient(0, PT, 0, PB); pg.addColorStop(0, '#EFE3CC'); pg.addColorStop(.5, '#E9DBC1'); pg.addColorStop(1, '#DFCFB2');
+    x.fillStyle = pg; x.fillRect(bx0 + 14, PT, bayW - 28, PB - PT);
+    // 底纸斑驳
+    for (let i = 0; i < 150; i++) { x.fillStyle = `rgba(${rnd() < .5 ? '255,248,232' : '150,118,78'},${.02 + rnd() * .05})`; const sx = bx0 + 14 + rnd() * (bayW - 28), sy = PT + rnd() * (PB - PT), sr = 10 + rnd() * 70; x.beginPath(); x.ellipse(sx, sy, sr, sr * (.4 + rnd() * .5), rnd() * 3, 0, Math.PI * 2); x.fill(); }
+    // 细网格底纹
+    x.strokeStyle = 'rgba(120,94,62,.06)'; x.lineWidth = 1;
+    for (let gx = bx0 + 14; gx < bx0 + bayW - 14; gx += 32) { x.beginPath(); x.moveTo(gx, PT); x.lineTo(gx, PB); x.stroke(); }
+    for (let gy = PT; gy < PB; gy += 32) { x.beginPath(); x.moveTo(bx0 + 14, gy); x.lineTo(bx0 + bayW - 14, gy); x.stroke(); }
+    // 核心拼贴：地图 + 卷宗 + 剪报 + 表格 + 浮雕山 + 标签
+    const v = (rnd() - .5) * 26;
+    drawMap(bx0 + 44, PT + 34 + v * .3, 420, 452, -.014);
+    drawDossier(bx0 + 504, PT + 26 + v * .2, 430, 360, .012);
+    drawClipping(bx0 + 556, PT + 398 + v * .25, 380, 250, -.02);
+    drawTable(bx0 + 70, PT + 506 + v * .25, 360, 250, .015);
+    drawRelief(bx0 + 760, PB - 64, 430, 230);
+    // 注：名牌区（左下）不再放墙面标签卡/印章，避免与 3D 烈士名牌重叠看不清
+    drawDossier(bx0 + 432, PT + 420, 120, 150, .05, false);
+    seal(bx0 + 900, PT + 360 + v, 22, '密');
+    // 开间内边缘阴影
+    const eg = x.createLinearGradient(bx0 + 14, 0, bx0 + 60, 0); eg.addColorStop(0, 'rgba(88,62,36,.20)'); eg.addColorStop(1, 'rgba(88,62,36,0)'); x.fillStyle = eg; x.fillRect(bx0 + 14, PT, 46, PB - PT);
+    const eg2 = x.createLinearGradient(bx0 + bayW - 14, 0, bx0 + bayW - 60, 0); eg2.addColorStop(0, 'rgba(88,62,36,.20)'); eg2.addColorStop(1, 'rgba(88,62,36,0)'); x.fillStyle = eg2; x.fillRect(bx0 + bayW - 60, PT, 46, PB - PT);
+    const tg = x.createLinearGradient(0, PT, 0, PT + 40); tg.addColorStop(0, 'rgba(70,48,24,.24)'); tg.addColorStop(1, 'rgba(70,48,24,0)'); x.fillStyle = tg; x.fillRect(bx0 + 14, PT, bayW - 28, 40);
+    // 轻微顶部受光
+    const lg = x.createLinearGradient(0, PT, 0, PT + 420); lg.addColorStop(0, 'rgba(255,250,236,.34)'); lg.addColorStop(1, 'rgba(255,250,236,0)'); x.fillStyle = lg; x.fillRect(bx0 + 14, PT, bayW - 28, 420);
+  }
+  // 木框：浅橡木竖梃
+  const woodV = (x0, w) => {
+    const g = x.createLinearGradient(x0, 0, x0 + w, 0);
+    g.addColorStop(0, '#B9966A'); g.addColorStop(.2, '#DCC099'); g.addColorStop(.5, '#E4CBA6'); g.addColorStop(.82, '#D2B184'); g.addColorStop(1, '#B08C5E');
+    x.fillStyle = g; x.fillRect(x0, 0, w, H);
+    for (let i = 0; i < 26; i++) { x.strokeStyle = `rgba(${rnd() < .5 ? '255,240,214' : '120,88,50'},${.06 + rnd() * .08})`; x.lineWidth = 1.2; const gx = x0 + 3 + rnd() * (w - 6); x.beginPath(); x.moveTo(gx, rnd() * H); x.lineTo(gx + (rnd() - .5) * 4, rnd() * H); x.stroke(); }
+    x.fillStyle = 'rgba(70,48,24,.22)'; x.fillRect(x0, 0, 2.5, H); x.fillRect(x0 + w - 2.5, 0, 2.5, H);
+  };
+  for (let b = 0; b <= bays; b++) { const px0 = b * bayW; woodV(px0 - 15, 30); if (b === bays) woodV(px0 - 15 - W, 30); }
+  // 木框：顶横梁
+  const tg2 = x.createLinearGradient(0, 0, 0, RAIL_T);
+  tg2.addColorStop(0, '#EAD4B0'); tg2.addColorStop(.25, '#E0C69E'); tg2.addColorStop(.8, '#CFAF82'); tg2.addColorStop(1, '#B8966A');
+  x.fillStyle = tg2; x.fillRect(0, 0, W, RAIL_T);
+  for (let i = 0; i < 60; i++) { x.strokeStyle = `rgba(${rnd() < .5 ? '255,240,214' : '120,88,50'},${.06 + rnd() * .08})`; x.lineWidth = 1.2; const gy = 6 + rnd() * (RAIL_T - 12), sx = rnd() * W; x.beginPath(); x.moveTo(sx, gy); x.lineTo(sx + 60 + rnd() * 140, gy + (rnd() - .5) * 3); x.stroke(); }
+  x.fillStyle = 'rgba(255,248,232,.55)'; x.fillRect(0, 0, W, 3);
+  x.fillStyle = 'rgba(70,48,24,.34)'; x.fillRect(0, RAIL_T - 3, W, 3);
+  // 木框：底横梁/踢脚
+  const bg2 = x.createLinearGradient(0, PB, 0, H);
+  bg2.addColorStop(0, '#D8BC92'); bg2.addColorStop(.2, '#CBA97C'); bg2.addColorStop(.75, '#B9966A'); bg2.addColorStop(1, '#A17E54');
+  x.fillStyle = bg2; x.fillRect(0, PB, W, RAIL_B + 10);
+  for (let i = 0; i < 60; i++) { x.strokeStyle = `rgba(${rnd() < .5 ? '255,240,214' : '100,72,40'},${.06 + rnd() * .08})`; x.lineWidth = 1.2; const gy = PB + 8 + rnd() * (RAIL_B - 16), sx = rnd() * W; x.beginPath(); x.moveTo(sx, gy); x.lineTo(sx + 60 + rnd() * 140, gy + (rnd() - .5) * 3); x.stroke(); }
+  x.fillStyle = 'rgba(255,248,232,.5)'; x.fillRect(0, PB, W, 3);
+  x.fillStyle = 'rgba(60,40,20,.40)'; x.fillRect(0, H - 14, W, 14);
+  // 整体轻暖光（顶部略亮、下部略沉）
+  const shade = x.createLinearGradient(0, 0, 0, H); shade.addColorStop(0, 'rgba(255,252,244,.10)'); shade.addColorStop(.6, 'rgba(255,252,244,0)'); shade.addColorStop(1, 'rgba(90,64,36,.08)');
+  x.fillStyle = shade; x.fillRect(0, 0, W, H);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+}
+const outerWallTex = archiveWallTexture({ seed: 23, bays: 4 });
+outerWallTex.repeat.set(-N / 4, 1); outerWallTex.offset.x = .625;
+const outerWall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, HW, 160, 1, true),
+  new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: outerWallTex }));
+outerWall.position.y = HW / 2; scene.add(outerWall);
+
+/* 上部暖金大理石墙面与灯槽 */
+function upperWallTexture() {
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0, '#e4d4bd'); g.addColorStop(.34, '#f0e4d2'); g.addColorStop(.72, '#eadcc7'); g.addColorStop(1, '#d9c4a6');
+  x.fillStyle = g; x.fillRect(0, 0, 2048, 512);
+  const rnd = makeRng(81);
+  for (let i = 0; i < 90; i++) {
+    const y = rnd() * 512, amp = 8 + rnd() * 28;
+    x.beginPath(); x.moveTo(-40, y);
+    for (let px = 0; px <= 2100; px += 120) x.bezierCurveTo(px + 35, y + (rnd() - .5) * amp, px + 78, y + (rnd() - .5) * amp, px + 120, y + (rnd() - .5) * amp);
+    x.strokeStyle = `rgba(${rnd() < .55 ? '132,101,66' : '255,250,238'},${.035 + rnd() * .09})`;
+    x.lineWidth = .8 + rnd() * 2.2; x.stroke();
+  }
+  const glow = x.createLinearGradient(0, 0, 0, 512);
+  glow.addColorStop(0, 'rgba(255,244,214,.34)'); glow.addColorStop(.22, 'rgba(255,244,214,.08)');
+  glow.addColorStop(.78, 'rgba(255,236,196,.1)'); glow.addColorStop(1, 'rgba(139,99,52,.16)');
+  x.fillStyle = glow; x.fillRect(0, 0, 2048, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 1); return t;
+}
+const upperWall = new THREE.Mesh(
+  new THREE.CylinderGeometry(R - .035, R - .035, 1.72, 160, 1, true),
+  new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: upperWallTexture() })
+);
+upperWall.position.y = 4.28; scene.add(upperWall);
+function addCoveLight(y, radius = R - .11, strength = 1) {
+  const core = new THREE.Mesh(new THREE.TorusGeometry(radius, .018 * strength, 8, 180),
+    new THREE.MeshBasicMaterial({ color: '#ffe7b4', transparent: true, opacity: .92 }));
+  core.rotation.x = Math.PI / 2; core.position.y = y; scene.add(core);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(radius, .085 * strength, 12, 180),
+    new THREE.MeshBasicMaterial({ color: '#ffd58a', transparent: true, opacity: .16, depthWrite: false }));
+  halo.rotation.x = Math.PI / 2; halo.position.y = y; scene.add(halo);
+}
+addCoveLight(3.55, R - .1, 1.05);
+addCoveLight(4.78, R - .16, .82);
+const wallPhoto = spaceTexture('wall.jpg', 2, 1);
+wallPhoto.wrapS = THREE.MirroredRepeatWrapping;
+wallPhoto.wrapT = THREE.ClampToEdgeWrapping;
+wallPhoto.repeat.set(2, .66);
+wallPhoto.offset.set(0, .17);
+upperWall.material.map = wallPhoto;
+upperWall.material.needsUpdate = true;
+
+/* 地面：真实米白石材中心区 + 独立回纹地雕 */
+function floorTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
+  const g = x.createRadialGradient(512, 512, 30, 512, 512, 512);
+  g.addColorStop(0, '#F2ECE0'); g.addColorStop(.35, '#F2EDE2'); g.addColorStop(.8, '#EDE6D8'); g.addColorStop(.94, '#E6DCC9'); g.addColorStop(.985, '#D8CBB4'); g.addColorStop(1, '#CDBEA4');
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+  const rnd = makeRng(7);
+  for (let i = 0; i < 1400; i++) { x.fillStyle = `rgba(${rnd() < .5 ? '255,251,242' : '168,148,118'},${.02 + rnd() * .04})`; const px = rnd() * 1024, py = rnd() * 1024, r = 1 + rnd() * 3; x.fillRect(px, py, r, r); }
+  // 石材拼缝与回纹环形地雕
+  x.save();
+  x.translate(512, 512);
+  [286, 382, 430, 474].forEach((rr, k) => {
+    x.beginPath(); x.arc(0, 0, rr, 0, Math.PI * 2);
+    x.strokeStyle = k === 2 ? 'rgba(166,132,78,.34)' : 'rgba(166,132,78,.2)';
+    x.lineWidth = k === 2 ? 3 : 1.6; x.stroke();
+  });
+  x.strokeStyle = 'rgba(150,116,66,.34)'; x.lineWidth = 2.4; x.lineCap = 'square';
+  for (let i = 0; i < 112; i++) {
+    const a = i / 112 * Math.PI * 2;
+    x.save(); x.rotate(a); x.translate(0, -407);
+    x.beginPath();
+    x.moveTo(-10, 8); x.lineTo(-10, -8); x.lineTo(9, -8); x.lineTo(9, 4);
+    x.lineTo(-3, 4); x.lineTo(-3, -3); x.lineTo(4, -3);
+    x.stroke(); x.restore();
+  }
+  x.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 160), new THREE.MeshBasicMaterial({ map: floorTex() }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const floorPhoto = spaceTexture('floor.jpg', 1, 1);
+floorPhoto.wrapS = floorPhoto.wrapT = THREE.ClampToEdgeWrapping;
+floorPhoto.repeat.set(.54, .48);
+floorPhoto.offset.set(.23, .34);
+floor.material.map = floorPhoto;
+floor.material.needsUpdate = true;
+
+function floorRingTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
+  x.translate(512, 512);
+  const ring = (rr, lw, col) => {
+    x.beginPath(); x.arc(0, 0, rr, 0, Math.PI * 2);
+    x.strokeStyle = col; x.lineWidth = lw; x.stroke();
+  };
+  ring(468, 3, 'rgba(176,139,76,.58)');
+  ring(446, 1.6, 'rgba(255,248,226,.72)');
+  ring(407, 2.4, 'rgba(166,132,78,.5)');
+  ring(365, 1.6, 'rgba(166,132,78,.34)');
+  x.strokeStyle = 'rgba(176,139,76,.56)'; x.lineWidth = 3; x.lineCap = 'square';
+  for (let i = 0; i < 112; i++) {
+    const a = i / 112 * Math.PI * 2;
+    x.save(); x.rotate(a); x.translate(0, -426);
+    x.beginPath();
+    x.moveTo(-10, 8); x.lineTo(-10, -8); x.lineTo(9, -8); x.lineTo(9, 4);
+    x.lineTo(-3, 4); x.lineTo(-3, -3); x.lineTo(4, -3);
+    x.stroke(); x.restore();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+}
+const floorRing = new THREE.Mesh(
+  new THREE.CircleGeometry(R - .04, 160),
+  new THREE.MeshBasicMaterial({ map: floorRingTexture(), transparent: true, depthWrite: false })
+);
+floorRing.rotation.x = -Math.PI / 2; floorRing.position.y = .014; scene.add(floorRing);
+
+/* 中心圆柱 + 圆形顶棚（暖白大理石环廊空间） */
+// 柱身真实石材贴图：由 column-shaft.jpg 去光照渐变→无缝拼接→烘焙圆柱明暗处理得到
+const columnMap = spaceTexture('column-wrap.jpg', 1, 1);
+columnMap.wrapS = THREE.RepeatWrapping;
+columnMap.wrapT = THREE.ClampToEdgeWrapping;
+columnMap.repeat.set(1, 1);
+const stone = new THREE.MeshBasicMaterial({
+  map: columnMap,
+  color: '#ffffff'
+});
+const goldMat = new THREE.MeshBasicMaterial({ color: '#c7a15c' });
+const colG = new THREE.Group();
+const addCol = (geo, y, mat = stone) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; colG.add(m); return m; };
+addCol(new THREE.CylinderGeometry(.86, .93, .18, 96), .09);
+addCol(new THREE.CylinderGeometry(.72, .79, .14, 96), .25);
+addCol(new THREE.TorusGeometry(.5, .085, 16, 96), .39).rotation.x = Math.PI / 2;
+addCol(new THREE.CylinderGeometry(.42, .48, 4, 96), .42 + 2);
+addCol(new THREE.TorusGeometry(.51, .08, 16, 96), 4.45).rotation.x = Math.PI / 2;
+addCol(new THREE.CylinderGeometry(.86, .52, .26, 96), 4.62);
+addCol(new THREE.CylinderGeometry(.95, .89, .1, 96), 4.85);
+[.335, 4.43].forEach((y, k) => {
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(k === 0 ? .79 : .515, .012, 8, 96), goldMat);
+  ring.rotation.x = Math.PI / 2; ring.position.y = y; colG.add(ring);
+});
+scene.add(colG);
+// 柱脚落影
+const colShadow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 24, 128, 128, 128); g.addColorStop(0, 'rgba(110,94,74,.16)'); g.addColorStop(.55, 'rgba(110,94,74,.07)'); g.addColorStop(1, 'rgba(110,94,74,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(), transparent: true, depthWrite: false }));
+colShadow.rotation.x = -Math.PI / 2; colShadow.position.set(0, .006, 0); scene.add(colShadow);
+// 圆形顶棚（带灯槽环）
+function canopyTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
+  const g = x.createRadialGradient(512, 512, 60, 512, 512, 512);
+  g.addColorStop(0, '#f8f1e5'); g.addColorStop(.48, '#f1e6d5'); g.addColorStop(.78, '#e8d8c1'); g.addColorStop(1, '#d6bf9f');
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+  const rnd = makeRng(52);
+  for (let i = 0; i < 72; i++) {
+    const a = rnd() * Math.PI * 2, rr = 120 + rnd() * 360, cx = 512 + Math.cos(a) * rr, cy = 512 + Math.sin(a) * rr, s = 28 + rnd() * 80;
+    x.beginPath(); x.moveTo(cx, cy - s * .55); x.lineTo(cx + s * .62, cy + s * .45); x.lineTo(cx - s * .62, cy + s * .45); x.closePath();
+    x.fillStyle = rnd() < .5 ? 'rgba(255,255,255,.10)' : 'rgba(133,101,61,.055)'; x.fill();
+    x.strokeStyle = 'rgba(150,119,78,.08)'; x.lineWidth = 1.2; x.stroke();
+  }
+  const ring = (rr, lw, col) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.arc(512, 512, rr, 0, Math.PI * 2); x.stroke(); };
+  ring(492, 14, 'rgba(255,246,220,.98)'); ring(474, 5, 'rgba(177,139,78,.38)'); ring(455, 3, 'rgba(177,139,78,.24)'); ring(300, 4, 'rgba(150,119,78,.2)'); ring(214, 2, 'rgba(150,119,78,.14)');
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const canopy = new THREE.Mesh(new THREE.CircleGeometry(8.4, 128), new THREE.MeshBasicMaterial({ map: canopyTex(), side: THREE.BackSide }));
+canopy.rotation.x = -Math.PI / 2; canopy.position.y = 5.06; scene.add(canopy);
+canopy.material.map = spaceTexture('ceiling.jpg', 1, 1);
+canopy.material.needsUpdate = true;
+const rim = new THREE.Mesh(new THREE.TorusGeometry(8.4, .17, 16, 128), stone); rim.rotation.x = Math.PI / 2; rim.position.y = 5.1; scene.add(rim);
+
+function radial(inner, outer, a) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, inner); g.addColorStop(a, inner); g.addColorStop(1, outer);
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const haloTex = radial('rgba(255,255,255,0.95)', 'rgba(255,255,255,0)', .35);
+const shadowTex = radial('rgba(120,90,50,0.28)', 'rgba(120,90,50,0)', .25);
+
+function printTex(i) {
+  if (imgs[i]) {
+    const t = new THREE.Texture(imgs[i]); t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true; return t;
+  }
+  const t = new THREE.CanvasTexture(portraitCanvas(i)); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const printTexs = PRINTS.map((p, i) => printTex(i));
+
+function labelTex(p) {
+  const c = document.createElement('canvas'); c.width = 640; c.height = 260; const x = c.getContext('2d');
+  x.fillStyle = '#3A3550'; x.font = '700 62px "NotoSerifSC-Bold", "Songti SC", serif';
+  x.fillText(p.name, 30, 96);
+  x.globalAlpha = .7; x.font = '700 34px "NotoSerifSC-Bold", "Songti SC", serif';
+  x.fillText(`${p.intangible} · ${p.years}`, 30, 170);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+const frames = [];
+function frameTex() {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 128, 256);
+  g.addColorStop(0, '#E9CE97'); g.addColorStop(.3, '#D2AB6A'); g.addColorStop(.55, '#C0975A'); g.addColorStop(.8, '#D9B77C'); g.addColorStop(1, '#A97C43');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 256);
+  const rnd = makeRng(9);
+  for (let i = 0; i < 46; i++) { x.strokeStyle = `rgba(${rnd() < .5 ? '255,236,196' : '120,84,42'},${.05 + rnd() * .08})`; x.lineWidth = 1; const px = rnd() * 128, py = rnd() * 256; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (rnd() - .5) * 26, py + 10 + rnd() * 30); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function matTex() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 340; const x = c.getContext('2d');
+  x.fillStyle = '#F7EFDD'; x.fillRect(0, 0, 256, 340);
+  const g = x.createLinearGradient(0, 0, 0, 340); g.addColorStop(0, 'rgba(120,90,50,.12)'); g.addColorStop(.12, 'rgba(120,90,50,0)'); g.addColorStop(.9, 'rgba(120,90,50,0)'); g.addColorStop(1, 'rgba(120,90,50,.16)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 340);
+  x.strokeStyle = 'rgba(170,56,44,.5)'; x.lineWidth = 2; x.strokeRect(7, 7, 242, 326);
+  x.strokeStyle = 'rgba(170,130,74,.5)'; x.lineWidth = 1.2; x.strokeRect(12, 12, 232, 316);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const frameMat = new THREE.MeshBasicMaterial({ map: frameTex() });
+const matMat = new THREE.MeshBasicMaterial({ map: matTex() });
+const frameGeo = new THREE.BoxGeometry(PW + .1, PH + .1, .07);
+const matGeo = new THREE.PlaneGeometry(PW + .07, PH + .07);
+const printGeo = new THREE.PlaneGeometry(PW, PH);
+const haloGeo = new THREE.PlaneGeometry(PW * 2.1, PH * 1.75);
+const shadowGeo = new THREE.PlaneGeometry(PW * 1.25, PH * 1.18);
+const labelGeo = new THREE.PlaneGeometry(.92, .92 * 260 / 640);
+const slotAngle = s => s * STEP;
+function buildFrames() {
+  const labels = PRINTS.map(labelTex);
+  const NI = 24, list = [];
+  for (let s = 0; s < N; s++) list.push({ side: 'out', a: slotAngle(s), idx: s % 7 });
+  list.forEach(({ side, a, idx }, s) => {
+    const g = new THREE.Group(), rr = side === 'out' ? R - .02 : RIN + .02;
+    g.position.set(rr * Math.cos(a), 0, rr * Math.sin(a));
+    if (side === 'out') g.lookAt(0, 0, 0); else g.lookAt(2 * g.position.x, 0, 2 * g.position.z);
+    const halo = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, fog: true }));
+    halo.position.set(0, PY + .05, .005); g.add(halo);
+    const sh = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+    sh.position.set(.05, PY - .06, .01); g.add(sh);
+    const fr = new THREE.Mesh(frameGeo, frameMat); fr.position.set(0, PY, .045); g.add(fr);
+    const mt = new THREE.Mesh(matGeo, matMat); mt.position.set(0, PY, .081); g.add(mt);
+    const pr = new THREE.Mesh(printGeo, new THREE.MeshBasicMaterial({ map: printTexs[idx] })); pr.position.set(0, PY, .084); g.add(pr);
+    pr.userData.slot = s;
+    const lb = new THREE.Mesh(labelGeo, new THREE.MeshBasicMaterial({ map: labels[idx], transparent: true }));
+    lb.position.set(-PW / 2 + .46, PY - PH / 2 - .42, .02); g.add(lb);
+    scene.add(g); frames.push({ slot: s, idx, side, a, group: g, print: pr });
+  });
+}
+
+/* ---------------- camera poses ---------------- */
+const WALK = { r: 6.05, yaw: -1.12, y: 1.86, pitch: -.05 };
+const FOCUS = { r: R - 4.26, yaw: Math.PI / 2, y: PY - .52, pitch: 0 }, FOCUS_IN = { r: RIN + 4.26, yaw: -Math.PI / 2, y: PY - .52, pitch: 0 };
+const D = () => (SMALL.matches && innerWidth < innerHeight) ? .14 + STEP * .9 : .14;
+const SMALL = matchMedia('(max-width:819px), (orientation:portrait) and (max-width:1100px), (orientation:landscape) and (max-height:500px)');
+const isMobile = () => SMALL.matches;
+const WALK_M = { r: 5.85, yaw: -1.08, y: 1.82, pitch: -.04 }, FOCUS_M = { r: R - 5.2, yaw: Math.PI / 2, y: PY - 1.05, pitch: 0 }, FOCUS_M_IN = { r: RIN + 5.2, yaw: -Math.PI / 2, y: PY - 1.05, pitch: 0 };
+const portrait = () => SMALL.matches && innerWidth < innerHeight;
+function poseFor(kind, th, side = 'out') { const inn = side === 'in'; return { th, ...(kind === 'walk' ? (portrait() ? WALK_M : WALK) : (portrait() ? (inn ? FOCUS_M_IN : FOCUS_M) : (inn ? FOCUS_IN : FOCUS))) }; }
+const tmpV = new THREE.Vector3(), tmpL = new THREE.Vector3();
+function applyPose(p) {
+  const c = Math.cos(p.th), s = Math.sin(p.th);
+  camera.position.set(p.r * c, p.y, p.r * s);
+  const tx = s, tz = -c;
+  const dx = Math.cos(p.yaw) * tx + Math.sin(p.yaw) * c, dz = Math.cos(p.yaw) * tz + Math.sin(p.yaw) * s;
+  tmpL.set(camera.position.x + dx, p.y + p.pitch, camera.position.z + dz);
+  camera.lookAt(tmpL);
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+const glidePose = (a, b, t) => {
+  const m = 1 - Math.pow(1 - t, 4), q = 1 - Math.pow(1 - t, 2), c = 1 - Math.pow(1 - t, 3);
+  const yawDelta = ((b.yaw - a.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+  return { th: lerp(a.th, b.th, m), r: lerp(a.r, b.r, c), yaw: a.yaw + yawDelta * q, y: lerp(a.y, b.y, c), pitch: lerp(a.pitch, b.pitch, c) };
+};
+const mixPose = (a, b, t) => ({ th: lerp(a.th, b.th, t), r: lerp(a.r, b.r, t), yaw: lerp(a.yaw, b.yaw, t), y: lerp(a.y, b.y, t), pitch: lerp(a.pitch, b.pitch, t) });
+
+/* ---------------- state ---------------- */
+const st = {
+  mode: 'walk',
+  th: 0, thTarget: 0,
+  glide: null,
+  focusSlot: -1, pose: null, hover: -1, current: 0,
+};
+const TAU_WALK = .36;
+const GLIDE = reduce ? 0 : .95;
+
+function walkPose() { return poseFor('walk', st.th); }
+function startGlide(to, then) {
+  st.glide = { from: { ...st.pose }, to, t0: performance.now(), dur: GLIDE * 1000, then };
+  st.mode = 'glide';
+}
+function focusSlot(s) {
+  const f = frames[s];
+  let a = f.a;
+  while (a - st.pose.th > Math.PI) a -= Math.PI * 2;
+  while (a - st.pose.th < -Math.PI) a += Math.PI * 2;
+  st.focusSlot = s; st.current = f.idx;
+  setHint(true);
+  startGlide(poseFor('focus', a, f.side), () => { st.mode = 'focus'; st.th = st.thTarget = a + D(); });
+}
+function stepBack() {
+  if (st.mode !== 'focus') return;
+  st.th = st.thTarget = st.pose.th + D();
+  setHint(false); pill.classList.remove('on');
+  startGlide(walkPose(), () => { st.mode = 'walk'; st.focusSlot = -1; });
+}
+
+/* ---------------- input ---------------- */
+const gal = $('#gallery');
+const WHEEL_K = .0016;
+addEventListener('wheel', e => {
+  if (st.mode === 'page' || st.mode === 'list' || pageOpen()) return;
+  e.preventDefault();
+  if (st.mode === 'focus') { stepBack(); return; }
+  if (st.mode !== 'walk') return;
+  const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  st.thTarget -= d * WHEEL_K;
+}, { passive: false });
+let drag = null;
+gal.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, th: st.thTarget, moved: false, id: e.pointerId }; });
+addEventListener('pointermove', e => {
+  pointer.x = e.clientX; pointer.y = e.clientY;
+  if (!drag || drag.id !== e.pointerId) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) > 6 && !drag.moved) { drag.moved = true; gal.classList.add('dragging'); if (st.mode === 'focus') { stepBack(); drag = null; gal.classList.remove('dragging'); return; } }
+  if (drag.moved && st.mode === 'walk') st.thTarget = drag.th + (Math.abs(dx) > Math.abs(dy) ? dx : dy) * (isMobile() ? .0042 : .0022);
+});
+addEventListener('pointerup', e => {
+  if (!drag || drag.id !== e.pointerId) return;
+  const wasDrag = drag.moved; drag = null; gal.classList.remove('dragging');
+  if (wasDrag) return;
+  if (e.target.closest('.gui button,.gui a,.nav,#page,#list')) return;
+  const s = pick(e.clientX, e.clientY);
+  if (st.mode === 'walk' && s >= 0) focusSlot(s);
+  else if (st.mode === 'focus') {
+    if (s === st.focusSlot) openPrint();
+    else if (s >= 0) focusSlot(s);
+    else stepBack();
+  }
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (st.mode === 'focus') stepBack(); }
+  if (st.mode === 'walk' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) stepPrint(e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1);
+});
+function stepPrint(d) { st.thTarget = (Math.round((st.thTarget - D()) / STEP) + d) * STEP + D(); }
+$('#next').addEventListener('click', () => { if (st.mode === 'focus') stepBack(); stepPrint(1); });
+$('#prev').addEventListener('click', () => { if (st.mode === 'focus') stepBack(); stepPrint(-1); });
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), pointer = { x: -1, y: -1 };
+const printMeshes = () => frames.map(f => f.print);
+function pick(x, y) {
+  ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(printMeshes(), false)[0];
+  return hit ? hit.object.userData.slot : -1;
+}
+
+/* ---------------- hint text ---------------- */
+const hint = $('#hint');
+function setHint(focus) {
+  const [a, b] = hint.querySelectorAll('.mask>span');
+  a.textContent = focus ? '再次点击，打开人物档案' : '滚动或拖拽，漫步人物长廊';
+  b.textContent = focus ? '按 Esc 或点击空白处后退' : '点击画像，走近一位人物';
+}
+
+/* ---------------- pill ---------------- */
+const pill = $('#pill');
+function projectSlot(s) {
+  const f = frames[s], pts = [[-PW / 2, PY + PH / 2], [PW / 2, PY + PH / 2], [-PW / 2, PY - PH / 2], [PW / 2, PY - PH / 2]];
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  pts.forEach(([px, py]) => { tmpV.set(px, py, .08); f.group.localToWorld(tmpV); tmpV.project(camera);
+    const sx = (tmpV.x + 1) / 2 * innerWidth, sy = (1 - tmpV.y) / 2 * innerHeight; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); });
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+
+/* ---------------- print page ---------------- */
+const page = $('#page'), pimg = $('#pimg'), pright = $('#pright'), coll = $('#coll'), pmeta = $('.pmeta');
+const pageOpen = () => st.mode === 'page';
+let detailTimer = 0;
+function fillPage(i) {
+  const p = PRINTS[i]; st.current = i;
+  $('#ptitle').textContent = p.name;
+  $('#partist').textContent = `${p.fullName} · ${p.intangible} · ${p.years}`;
+  $('#pdesc').textContent = p.intro;
+  $('#pmNum').textContent = `第 ${i + 1} 位 · 共 ${PRINTS.length} 位`;
+  $('#lCraft').textContent = p.intangible;
+  // 对应非遗：每一项都直接跳重庆非遗文化数字展厅，并带上这门技艺的展柜 id，
+  // 进厅后自动弹出对应的介绍页（?craft=lacquer&from=华子良）
+  const CRAFT_ID = {
+    '重庆剪纸': 'papercut', '红岩剪纸': 'papercut', '剪纸': 'papercut',
+    '蜀绣': 'embroidery',
+    '奉节木雕': 'woodcarving', '木雕': 'woodcarving',
+    '重庆竹编': 'bamboo', '竹编': 'bamboo',
+    '大漆漆器': 'lacquer', '大漆': 'lacquer',
+    '荣昌陶': 'pottery', '荣昌陶器': 'pottery'
+  };
+  const hallHref = c => {
+    const cid = CRAFT_ID[c];
+    return cid ? `/intangible/hall-3d?craft=${cid}&from=${encodeURIComponent(p.name)}` : '/intangible/hall-3d';
+  };
+  $('#craftChips').innerHTML = p.intangible.split('、').map((c, k) =>
+    `<a class="chip${k === 0 ? ' on' : ''}" href="${hallHref(c)}" target="_top" title="在重庆非遗文化数字展厅查看${c}">${c}</a>`).join('');
+  // 「去展厅」「在展厅看这门技艺」同样带上主技艺
+  const mainHref = hallHref(p.craft ? p.craft.name : '');
+  const glink = $('#gLink'), ilink = $('#iLink');
+  if (glink) glink.href = mainHref;
+  if (ilink) ilink.href = mainHref;
+  // 互文解读：一门技艺 × 一位人物
+  const inter = $('#inter'), c0 = p.craft;
+  if (c0 && p.intertext) { inter.style.display = ''; $('#iCraft').textContent = c0.name; $('#iText').textContent = p.intertext; }
+  else { inter.style.display = 'none'; }
+  $('#storyCta').style.display = p.id === 'xiaoluobotou' ? '' : 'none';
+  $('#aDeeds').textContent = p.deeds;
+  $('#aSpirit').textContent = p.spirit;
+  $('#aSource').textContent = p.source;
+  const cards = $('#cards'); cards.innerHTML = '';
+  for (let k = 0; k < 4; k++) cards.appendChild(card((i + k) % PRINTS.length));
+}
+function card(i) {
+  const p = PRINTS[i], b = document.createElement('button'); b.className = 'card';
+  b.innerHTML = `<i></i><b>${p.name}</b><em>${p.intangible}</em><small>${p.motto}</small>`;
+  b.addEventListener('click', () => openFromCard(i, b.querySelector('i')));
+  requestAnimationFrame(() => bindArt(b.querySelector('i'), i)); return b;
+}
+function showDetails(delay) {
+  clearTimeout(detailTimer);
+  // 文字始终保持不透明（只做轻微位移），避免淡入过程中整块文字发灰、像盖了层东西
+  [pright, coll, pmeta].forEach(el => {
+    el.classList.remove('fade');
+    el.style.transition = 'none';
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(10px)';
+  });
+  detailTimer = setTimeout(() => [pright, coll, pmeta].forEach(el => {
+    el.style.transition = 'transform .26s cubic-bezier(.2,.7,.2,1)';
+    el.style.transform = 'none';
+  }), reduce ? 0 : delay);
+}
+function fly(fromRect, i, dur) {
+  const fl = document.createElement('div'); fl.className = 'flyer'; document.body.appendChild(fl);
+  const to = pimg.getBoundingClientRect();
+  fl.style.width = to.width + 'px'; fl.style.height = to.height + 'px'; bindArt(fl, i);
+  const sx = fromRect.w / to.width, sy = fromRect.h / to.height;
+  pimg.classList.add('ghost');
+  const a = fl.animate([{ transform: `translate(${fromRect.x}px,${fromRect.y}px) scale(${sx},${sy})` }, { transform: `translate(${to.left}px,${to.top}px) scale(1,1)` }],
+    { duration: reduce ? 0 : dur, easing: 'cubic-bezier(.25,.75,.25,1)', fill: 'forwards' });
+  a.onfinish = () => { pimg.classList.remove('ghost'); fl.remove(); artEls.delete(fl); };
+}
+function openPrint() {
+  const s = st.focusSlot, i = frames[s].idx, rect = projectSlot(s);
+  pill.classList.remove('on');
+  st.pageReturn = 'focus';
+  st.mode = 'page';
+  page.scrollTop = 0; fillPage(i);
+  page.style.transition = 'none'; page.classList.add('on'); page.style.opacity = 0;
+  bindArt(pimg, i);
+  requestAnimationFrame(() => { page.style.transition = reduce ? 'none' : 'opacity .3s ease'; page.style.opacity = 1; });
+  fly(rect, i, 300);
+  showDetails(1000);
+  setToggle('gallery');
+}
+function openFromCard(i, el) {
+  const r = el.getBoundingClientRect();
+  if (st.mode === 'list') { list.classList.remove('on'); }
+  st.pageReturn = 'list';
+  st.mode = 'page';
+  page.classList.add('on'); page.style.opacity = 1;
+  fillPage(i); bindArt(pimg, i);
+  page.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  fly({ x: r.left, y: r.top, w: r.width, h: r.height }, i, 300);
+  showDetails(1000);
+}
+function backToGallery() {
+
+  list.classList.remove('on');
+  if (st.mode === 'page') {
+    page.style.transition = reduce ? 'none' : 'opacity .3s ease'; page.style.opacity = 0;
+    setTimeout(() => page.classList.remove('on'), reduce ? 0 : 300);
+  }
+  if (st.pageReturn === 'focus' && st.focusSlot >= 0 && st.pose) {
+    st.mode = 'focus';
+    setHint(true);
+  } else {
+    st.mode = 'walk';
+    st.focusSlot = -1;
+    pill.classList.remove('on');
+    setHint(false);
+  }
+  st.pageReturn = null;
+  setToggle('gallery');
+}
+const list = $('#list');
+function openList() {
+  st.pageReturn = 'list';
+  if (st.mode === 'page') { page.style.opacity = 0; setTimeout(() => page.classList.remove('on'), 300); }
+  pill.classList.remove('on');
+  st.mode = 'list'; list.classList.add('on'); setToggle('list');
+}
+function setToggle(v) { document.querySelectorAll('#toggle button').forEach(b => b.classList.toggle('on', b.dataset.go === v)); }
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); a.dataset.go === 'list' ? openList() : backToGallery(); }));
+const lc = $('#lcards'); PRINTS.forEach(p => lc.appendChild(card(p.i)));
+
+// chips 已改为跳转非遗数字展厅的链接，不再需要切换状态
+document.querySelectorAll('.arow>button').forEach(b => b.addEventListener('click', () => {
+  const row = b.parentElement, body = row.querySelector('.abody'), open = !row.classList.contains('open');
+  row.classList.toggle('open', open); body.style.height = open ? body.scrollHeight + 'px' : 0;
+}));
+
+
+/* ---------------- entrance ---------------- */
+document.fonts.ready.then(() => { ready.fonts = true; maybeStart(); });
+setTimeout(() => { ready.art = ready.fonts = true; maybeStart(); }, 4000);
+let started = false, intro = null;
+const masks = [...document.querySelectorAll('.gui .mask>span'), ...document.querySelectorAll('.nav>*')];
+masks.forEach(el => el.style.opacity = 0);
+function maybeStart() {
+  if (started || !ready.art || !ready.fonts) return; started = true;
+  if (!frames.length) buildFrames();
+  const end = poseFor('walk', st.th);
+  st.pose = { ...end, th: end.th + (reduce ? 0 : .16), r: end.r - (reduce ? 0 : .35) };
+  intro = { t0: performance.now(), dur: reduce ? 0 : 1400, from: { ...st.pose }, to: end };
+  $('#veil').animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 0 : 900, easing: 'ease-out', fill: 'forwards' });
+  masks.forEach((el, k) => {
+    const isText = el.parentElement.classList.contains('mask');
+    el.style.opacity = '';
+    el.animate(isText ? [{ transform: 'translateY(105%)' }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }],
+      { duration: reduce ? 0 : 1000, delay: reduce ? 0 : 250 + k * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+  });
+}
+
+/* ---------------- loop ---------------- */
+st.th = st.thTarget = slotAngle(0) + D(); st.pose = walkPose();
+let last = performance.now();
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w / h < 1 ? 70 : 56; camera.updateProjectionMatrix(); refreshArt();
+}
+addEventListener('resize', resize); resize();
+function tick(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  document.body.classList.toggle('paged', st.mode === 'page' || st.mode === 'list');
+  if (intro) { const t = intro.dur ? Math.min(1, (now - intro.t0) / intro.dur) : 1; st.pose = mixPose(intro.from, intro.to, ease.expo(t)); if (t >= 1) intro = null; }
+  else if (st.mode === 'walk') {
+    const k = reduce ? 1 : 1 - Math.exp(-dt / TAU_WALK);
+    st.th += (st.thTarget - st.th) * k; st.pose = walkPose();
+  } else if (st.mode === 'glide') {
+    const g = st.glide, t = g.dur ? Math.min(1, (now - g.t0) / g.dur) : 1;
+    st.pose = glidePose(g.from, g.to, t);
+    if (t >= 1) { st.glide = null; g.then && g.then(); }
+  }
+  if (st.mode !== 'page' && st.mode !== 'list' && started) {
+    applyPose(st.pose);
+    if (st.mode === 'focus' && pointer.x >= 0 && !isMobile()) {
+      const s = pick(pointer.x, pointer.y);
+      const on = s === st.focusSlot; pill.classList.toggle('on', on);
+      if (on) pill.style.transform = `translate(${pointer.x}px,${pointer.y}px) translate(-50%,-50%)`;
+      gal.style.cursor = s >= 0 ? 'pointer' : '';
+    } else if (st.mode === 'focus' && isMobile()) {
+      const r = projectSlot(st.focusSlot); pill.classList.add('on');
+      pill.style.transform = `translate(${r.x + r.w / 2}px,${r.y + r.h * .55}px) translate(-50%,-50%)`;
+    } else { pill.classList.remove('on'); if (st.mode === 'walk' && pointer.x >= 0 && !drag) gal.style.cursor = pick(pointer.x, pointer.y) >= 0 ? 'pointer' : ''; }
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+window.__st = st; window.__cam = camera; window.__scene = scene; window.__renderer = renderer; window.__outer = outerWall; window.__proj = projectSlot; window.__focus = focusSlot; window.__open = openPrint; window.__pick = pick; window.__frames = frames;
+</script>
+</body>
+</html>

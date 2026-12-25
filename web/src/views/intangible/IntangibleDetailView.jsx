@@ -22,7 +22,7 @@ export default function IntangibleDetailView() {
       <div className="page-container">
         <div className="empty">
           <StateViews type="empty" text="这项非遗还没有收录。" />
-          <Link to="/intangible"><button className="btn btn-outline">返回重庆非遗文化展馆</button></Link>
+          <Link to="/intangible/hall-3d"><button className="btn btn-outline">返回重庆非遗文化数字展厅</button></Link>
         </div>
       </div>
     )

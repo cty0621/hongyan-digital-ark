@@ -42,8 +42,31 @@ describe('composeLocalAnswer', () => {
 })
 
 describe('chat 降级与边界', () => {
-  it('无匹配语料时返回边界语，不发起网络请求', async () => {
+  it('qa 无匹配语料时也调用模型做通用回答，且不透传模型自报来源', async () => {
     await useDataStore.getState().loadAll()
+    const calls = []
+    vi.stubGlobal('fetch', vi.fn(async (url, opts) => {
+      calls.push({ url, body: JSON.parse(opts.body) })
+      return {
+        ok: true,
+        json: async () => ({
+          answer: '知识库暂未收录直接史料，以下为通用介绍：红岩历史……',
+          sources: [{ title: '模型自报来源', url: 'https://fake.example', excerpt: 'x' }]
+        })
+      }
+    }))
+    const r = await chat({ mode: 'qa', question: '关于红岩历史' })
+    expect(calls).toHaveLength(1)
+    expect(calls[0].url).toBe('/api/chat')
+    expect(calls[0].body.contexts).toEqual([])
+    expect(r.answer).toContain('通用介绍')
+    expect(r.sources).toEqual([])
+    expect(r.simulated).toBe(false)
+    vi.unstubAllGlobals()
+  })
+  it('本地模式且无匹配语料时返回边界语，不发起网络请求', async () => {
+    await useDataStore.getState().loadAll()
+    useSettingsStore.setState({ mode: 'local' })
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
     const r = await chat({ mode: 'qa', question: '香蕉苹果大西瓜' })
@@ -70,6 +93,36 @@ describe('chat 降级与边界', () => {
     const r = await chat({ mode: 'qa', question: '什么是狱中八条' })
     expect(r.answer).toBe('AI 回答')
     expect(r.simulated).toBe(false)
+    vi.unstubAllGlobals()
+  })
+  it('小萝卜头无匹配语料时仍调用模型按人设回答，且不透传虚构来源', async () => {
+    await useDataStore.getState().loadAll()
+    const calls = []
+    vi.stubGlobal('fetch', vi.fn(async (url, opts) => {
+      calls.push({ url, body: JSON.parse(opts.body) })
+      return {
+        ok: true,
+        json: async () => ({
+          answer: '你想吃的呀？我听过红烧肉，没吃过呢。',
+          sources: [{ title: '模型自报来源', url: 'https://fake.example', excerpt: 'x' }]
+        })
+      }
+    }))
+    const r = await chat({ mode: 'xiaolubu', question: '你想吃什么好吃的吗' })
+    expect(calls).toHaveLength(1)
+    expect(calls[0].url).toBe('/api/chat')
+    expect(calls[0].body.contexts).toEqual([])
+    expect(r.answer).toContain('没吃过')
+    expect(r.sources).toEqual([])
+    expect(r.simulated).toBe(false)
+    vi.unstubAllGlobals()
+  })
+  it('小萝卜头无匹配语料且网络失败时走本地文学兜底', async () => {
+    await useDataStore.getState().loadAll()
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('net down'))))
+    const r = await chat({ mode: 'xiaolubu', question: '你想吃什么好吃的吗' })
+    expect(r.answer).toContain('稀粥')
+    expect(r.simulated).toBe(true)
     vi.unstubAllGlobals()
   })
 })

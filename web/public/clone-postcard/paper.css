@@ -1,0 +1,421 @@
+:root {
+  color-scheme: light;
+  --bg-canvas: #f2e6d5;
+  --text-primary: #3d1613;
+  --text-muted: #8a574c;
+  --dock-bg: rgba(255, 247, 235, 0.88);
+  --dock-border: rgba(151, 54, 42, 0.22);
+  --stone-100: #f5e3cd;
+  --stone-700: #7a2b22;
+  --ink: #8f2821;
+  --ui: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+  --hand: 'Long Cang', 'Kaiti SC', 'STKaiti', 'KaiTi', 'HanziPen SC', 'Hannotate SC', 'Bradley Hand', cursive;
+}
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+main {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #f2e6d5 url('./bg-ink-plum-v2.webp?v=20261225-bg2') center center / cover no-repeat;
+  user-select: none;
+}
+header {
+  position: absolute;
+  left: 1.25rem;
+  top: 1rem;
+  z-index: 10;
+  pointer-events: none;
+}
+h1 {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: clamp(1.45rem, 1.1vw + 1.05rem, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #f8ecd8;
+  text-shadow: 0 1px 8px rgba(40, 8, 8, 0.8), 0 0 2px rgba(40, 8, 8, 0.75);
+}
+.sub {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 243, 224, 0.9);
+  text-shadow: 0 1px 6px rgba(40, 8, 8, 0.78);
+}
+
+/* Letter tools & phrase templates */
+.letter-tools {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 30;
+  display: flex;
+  gap: 0.5rem;
+}
+.tool-btn {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(151, 54, 42, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 247, 235, 0.92);
+  color: #6e241d;
+  font-family: var(--ui);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(34, 8, 8, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.tool-btn:hover:not(:disabled),
+.tool-btn[aria-expanded='true'] {
+  background: #fffaf2;
+  color: #47120f;
+  transform: translateY(-1px);
+}
+.tool-btn:disabled { opacity: 0.5; cursor: wait; }
+.template-panel {
+  position: absolute;
+  top: 3.7rem;
+  right: 1rem;
+  z-index: 40;
+  width: min(20.5rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 7.2rem);
+  overflow: auto;
+  padding: 0.8rem;
+  border: 1px solid rgba(151, 54, 42, 0.24);
+  border-radius: 1rem;
+  background: rgba(255, 248, 238, 0.97);
+  box-shadow: 0 16px 46px rgba(34, 8, 8, 0.26);
+  color: #4b211c;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.template-panel[hidden] { display: none; }
+.template-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+}
+.template-head strong {
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: #7a2b22;
+}
+.template-close {
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: rgba(151, 54, 42, 0.08);
+  color: #7a2b22;
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.template-list {
+  display: grid;
+  gap: 0.5rem;
+}
+.template-card {
+  display: block;
+  width: 100%;
+  padding: 0.62rem 0.7rem;
+  border: 1px solid rgba(151, 54, 42, 0.18);
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.66);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+.template-card:hover,
+.template-card[aria-pressed='true'] {
+  border-color: rgba(151, 54, 42, 0.55);
+  background: #fffdf8;
+  transform: translateY(-1px);
+}
+.template-card strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-family: var(--ui);
+  font-size: 0.8rem;
+  color: #7a2b22;
+}
+.template-card span {
+  display: block;
+  overflow: hidden;
+  font-family: var(--ui);
+  font-size: 0.71rem;
+  line-height: 1.45;
+  color: #76554d;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.template-tip {
+  margin: 0.6rem 0 0;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #8a6a61;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  /* Initial paper position for flat mode; the renderer projects the 3D page here. */
+  --page-w: min(83%, 21rem);
+  --page-h: min(74%, 30rem);
+  --page-x: calc((100% - var(--page-w)) / 2);
+  --page-y: calc((100% - var(--page-h)) / 2 - 1.5rem);
+}
+.stage canvas, .proof { position: absolute; }
+.stage canvas { width: 100%; height: 100%; inset: 0; visibility: hidden; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.proof {
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 82%;
+  max-height: 74%;
+  box-shadow: 0 10px 30px rgba(26, 24, 22, 0.14);
+  cursor: pointer;
+}
+main[data-renderer='webgl'] canvas { visibility: visible; }
+main[data-renderer='webgl'] .proof, main[data-open='true'] .proof { visibility: hidden; }
+#letter {
+  position: absolute;
+  left: var(--page-x);
+  top: var(--page-y);
+  width: var(--page-w);
+  height: var(--page-h);
+  /* size container: lets the editable overlay use cqh so its typography is
+   * measured against the page height exactly like the 3D ink (slotText.js). */
+  container-type: size;
+  pointer-events: none;
+}
+#letter[hidden] { display: none; }
+.writing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  user-select: text;
+  color: var(--ink);
+  font-family: var(--hand);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+/* Website slot proportions (SLOTS / SLOT_FONT_FRACTION / SLOT_LINE_HEIGHT in
+ * slotText.js): greeting y 7%..17%, body y 24%..78%, signature y 82%..91.5%,
+ * date y 92.5%..98.2% — measured on the insert sheet, which is inset in the
+ * right page (SHEET_W = CARD_W * 0.84, SHEET_H = CARD_H * 0.87, layout.js).
+ * So every offset below is mapped through that 0.84 / 0.87 inset, and font
+ * sizes are a fraction of the page height (cqh) times --fit — the same
+ * auto-fit shrink factor the 3D ink uses (computed in app.js). This keeps the
+ * edit overlay exactly where the rendered handwriting sits. */
+.writing p:focus { outline: none; }
+#greeting {
+  position: absolute;
+  left: 16.4%; right: 16.4%; top: 12.59%; height: 8.7%;
+  display: flex; align-items: center;
+  margin: 0;
+  text-align: left;
+  font-size: calc(5.046cqh * var(--fit, 1));
+  line-height: 1.45;
+  white-space: nowrap;
+}
+#message {
+  position: absolute;
+  left: 16.4%; right: 16.4%; top: 27.38%; max-height: 46.98%;
+  margin: 0;
+  overflow: auto;
+  font-size: calc(4.35cqh * var(--fit, 1));
+  line-height: 1.45;
+}
+#signature {
+  position: absolute;
+  left: 33.2%; right: 16.4%; top: 77.84%; height: 8.265%;
+  display: flex; align-items: center; justify-content: flex-end;
+  margin: 0;
+  text-align: right;
+  font-size: calc(4.524cqh * var(--fit, 1));
+  line-height: 1.45;
+  white-space: nowrap;
+}
+#letterdate {
+  position: absolute;
+  left: 45.8%; right: 16.4%; top: 86.975%; height: 4.959%;
+  display: flex; align-items: center; justify-content: flex-end;
+  margin: 0;
+  text-align: right;
+  font-size: calc(3.132cqh * var(--fit, 1));
+  line-height: 1.45;
+  white-space: nowrap;
+}
+/* In WebGL mode the ink is painted directly onto the 3D insert sheet mesh so it
+ * bends, lights, and orbits with the paper; keep the DOM layer transparent &
+ * clickable over the exact right page rect. Focusing a field swaps in a paper
+ * editor surface so the caret and selection are clearly visible. */
+main[data-renderer='webgl'] .writing {
+  color: transparent;
+  user-select: none;
+  pointer-events: auto;
+}
+main[data-renderer='webgl'] .writing p {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: text;
+}
+.writing.is-editing,
+main[data-renderer='webgl'] .writing.is-editing {
+  color: var(--ink);
+  background: rgba(252, 248, 240, 0.975);
+  border-radius: 0.25rem;
+  box-shadow: 0 12px 34px rgba(34, 8, 8, 0.2), inset 0 0 0 1px rgba(151, 54, 42, 0.18);
+  -webkit-user-select: text;
+  user-select: text;
+}
+main[data-renderer='webgl'] .writing.is-editing p {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.writing.is-editing p:focus {
+  border-radius: 0.25rem;
+  background: rgba(168, 50, 44, 0.055);
+}
+.writing.is-editing p:empty::before,
+main:not([data-renderer='webgl']) .writing p:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(143, 40, 33, 0.38);
+  pointer-events: none;
+}
+main:not([data-renderer='webgl']) #letter {
+  background: #fbf8f2;
+  border: 1px solid var(--dock-border);
+  box-shadow: 0 10px 30px rgba(26, 24, 22, 0.12);
+}
+
+/* Floating glass dock matching Gallery.tsx (bg-white/90, border-stone-200/80, text-stone-700). */
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem;
+  border-radius: 1rem;
+  border: 1px solid var(--dock-border);
+  background: var(--dock-bg);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+#toggle,
+#music-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--stone-700);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+#toggle:hover:not(:disabled),
+#music-toggle:hover { background: var(--stone-100); color: var(--text-primary); }
+#toggle:disabled { opacity: 0.45; cursor: wait; }
+#toggle .icon-open { display: none; }
+main[data-open='true'] #toggle .icon-closed { display: none; }
+main[data-open='true'] #toggle .icon-open { display: block; }
+#music-toggle[hidden] { display: none; }
+#music-toggle .icon-muted { display: none; }
+#music-toggle[aria-pressed='true'] .icon-sound { display: none; }
+#music-toggle[aria-pressed='true'] .icon-muted { display: block; }
+
+:focus-visible { outline: 2px solid #9c3328; outline-offset: 2px; }
+
+/* Status banner: hidden once WebGL is ready; visible only for file://, flat fallback, or load error. */
+.notice {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 3.8rem);
+  transform: translateX(-50%);
+  z-index: 20;
+  margin: 0;
+  max-width: calc(100vw - 2rem);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--dock-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-align: center;
+}
+.notice:empty,
+main[data-renderer='webgl'] .notice {
+  display: none;
+}
+
+/* Quiet maker credit; remove with "credit": false in card.json. */
+.credit {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0.55;
+  transition: opacity 150ms ease;
+}
+.credit:hover,
+.credit:focus-visible { opacity: 1; text-decoration: underline; }
+@media (max-width: 560px) {
+  .sub { display: none; }
+  .letter-tools { top: 0.75rem; right: 0.75rem; gap: 0.35rem; }
+  .tool-btn { padding: 0.4rem 0.65rem; font-size: 0.74rem; }
+  .template-panel { top: 3.4rem; right: 0.75rem; width: min(19rem, calc(100vw - 1.5rem)); }
+}
+@media (max-width: 380px) {
+  h1 { font-size: 1.2rem; letter-spacing: 0.04em; }
+  .sub { font-size: 0.82rem; }
+  .tool-btn { padding: 0.38rem 0.55rem; font-size: 0.7rem; }
+}
+@media (max-width: 480px) {
+  /* Narrow screens: tuck the credit under the centered dock instead of beside it. */
+  .credit {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) - 1.05rem);
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+}

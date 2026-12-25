@@ -11,7 +11,7 @@ function loadSaved() {
 const saved = typeof localStorage !== 'undefined' ? loadSaved() : {}
 const initialWorks = baseWorks.map(w => ({ ...w, like_count: w.like_count + (saved.likes?.[w.id] ? 1 : 0) }))
 
-const DEFAULT_FILTERS = { zone: 'all', category: 'all', theme: 'all', sort: 'latest', keyword: '' }
+const DEFAULT_FILTERS = { zone: '文创', category: 'all', theme: 'all', sort: 'latest', keyword: '' }
 
 // 纯函数：筛选 + 排序（组件里用 useMemo 调用，避免在 zustand selector 内产生新引用）
 export function filterWorks(works, filters) {
