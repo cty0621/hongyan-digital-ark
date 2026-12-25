@@ -24,15 +24,23 @@
 
 ### 数据规模
 
-7 位红岩人物、8 件文物、5 项非遗、62 条知识语料、30 条共创作品、12 篇资讯、6 场研学活动、6 个研学点位共 24 道题。
+7 位红岩人物、8 件文物、5 项非遗、30 条共创作品、12 篇资讯、6 场研学活动、6 个研学点位共 24 道题；两套独立知识库：方舟知识库 62 条史料、小萝卜头知识库 30 条第一人称口述。
 
 ### 界面预览
 
-| 红岩人物展馆 | 重庆非遗文化数字展厅 |
+| 首页·方舟总览首屏 | 首页轮播·「坚守」主题 |
 | --- | --- |
-| ![红岩人物展馆](docs/collab/screenshots/gal-gallery-1440.png) | ![重庆非遗文化数字展厅](docs/collab/screenshots/hall-orbit-lacquer.png) |
-| **跨时空对话·小萝卜头** | **研学答题·点亮地图** |
-| ![跨时空对话·小萝卜头](docs/collab/screenshots/xl-scene-1440b.png) | ![研学答题·点亮地图](docs/collab/screenshots/quiz-ui-1440.png) |
+| ![首页·方舟总览首屏](docs/collab/screenshots/preview/fig_5_1.jpg) | ![首页轮播·「坚守」主题](docs/collab/screenshots/preview/fig_5_2.jpg) |
+| **数字红岩·红岩人物 3D 长廊** | **非遗匠心·重庆非遗 3D 数字展厅** |
+| ![数字红岩·红岩人物 3D 长廊](docs/collab/screenshots/preview/fig_5_3.jpg) | ![非遗匠心·重庆非遗 3D 数字展厅](docs/collab/screenshots/preview/fig_5_4.jpg) |
+| **非遗匠心·展厅展柜与互文弹窗（奉节木雕）** | **非遗匠心·红岩文创展厅（磐石珐琅吊坠）** |
+| ![非遗匠心·展厅展柜与互文弹窗](docs/collab/screenshots/preview/fig_5_5.jpg) | ![非遗匠心·红岩文创展厅](docs/collab/screenshots/preview/fig_5_6.jpg) |
+| **非遗匠心·红岩文创盲盒图鉴** | **AI 造梦·方舟知识库问答** |
+| ![非遗匠心·红岩文创盲盒图鉴](docs/collab/screenshots/preview/fig_5_7.jpg) | ![AI 造梦·方舟知识库问答](docs/collab/screenshots/preview/fig_5_8.jpg) |
+| **红忆工坊·给先烈们写一封信** | **云上研学·狱中微光开场** |
+| ![红忆工坊·给先烈们写一封信](docs/collab/screenshots/preview/fig_5_9.jpg) | ![云上研学·狱中微光开场](docs/collab/screenshots/preview/fig_5_10.jpg) |
+| **云上研学·微光从不熄灭** | **云上研学·研学活动日历** |
+| ![云上研学·微光从不熄灭](docs/collab/screenshots/preview/fig_5_11.jpg) | ![云上研学·研学活动日历](docs/collab/screenshots/preview/fig_5_12.jpg) |
 
 ## 二、技术架构
 
@@ -66,7 +74,7 @@
 
 ### AI 对话链路
 
-1. 前端 `web/src/api/ai.js` 先调用 `web/src/utils/corpus.js` 的 `matchCorpus()`，在本地 62 条结构化语料中按「pattern 长度计分 → 口语别名扩展 → bigram 模糊匹配」召回 Top-3 史料，并按受众隔离方舟问答与小萝卜头语料。
+1. 前端 `web/src/api/ai.js` 先按对话模式选中对应知识库：方舟问答只用「方舟知识库」（`web/src/data/kb-fangzhou.json`，62 条史实资料），小萝卜头对话只用「小萝卜头知识库」（`web/src/data/kb-xiaolubu.json`，30 条第一人称口述），两套知识库互不混用。随后调用 `web/src/utils/corpus.js` 的 `matchCorpus()`，在对应知识库中按「pattern 长度计分 → 口语别名扩展 → bigram 模糊匹配」召回 Top-3。
 2. 请求经 Vite 代理（开发）或 Nginx 反向代理（生产）发送至后端 `/api/chat`。
 3. 后端按模式注入 `QA_SYSTEM` / `XIAOLUBU_SYSTEM` / `POEM_SYSTEM` 提示词并转发 DeepSeek，对 JSON 输出做解析容错、空返回重试与历史消息兼容处理；无史料召回时强制来源为空，避免编造出处。
 4. 后端未启动、未配置 Key 或请求超时时，前端自动降级到本地语料 / 模板回复并标记为模拟模式，保证离线演示可用。
@@ -93,7 +101,7 @@
 │  │  ├─ utils/               # 语料召回、写诗、热度等纯函数
 │  │  └─ views/               # 各业务页面
 │  ├─ public/                 # 模型、字体与独立 Three.js 子应用
-│  ├─ tests/                  # Vitest 测试（11 个文件 / 66 项）
+│  ├─ tests/                  # Vitest 测试（11 个文件 / 81 项）
 │  └─ package.json
 ├─ server/                    # Express AI 代理
 │  ├─ providers/              # DeepSeek / Qwen 供应商适配
@@ -185,7 +193,7 @@ Vite 已配置 `/api` 代理到 `http://localhost:3000`，无需额外处理跨�
 
 ```bash
 cd web
-npm test          # Vitest：11 个测试文件，66 项测试
+npm test          # Vitest：11 个测试文件，81 项测试
 npm run build     # 生产构建，产物输出到 web/dist
 ```
 
