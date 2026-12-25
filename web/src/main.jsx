@@ -5,6 +5,9 @@ import { ConfigProvider } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
 import App from './App.jsx'
 import { FALLBACK } from '@/utils/assets'
+
+// 支持部署在子路径（如 /hongyan-digital-ark/）：路由 basename 跟随 Vite base
+const ROUTER_BASENAME = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/'
 import './styles/tailwind.css'
 import './styles/tokens.css'
 import './styles/global.css'
@@ -38,7 +41,7 @@ ReactDOM.createRoot(document.getElementById('app')).render(
         }
       }}
     >
-      <BrowserRouter>
+      <BrowserRouter basename={ROUTER_BASENAME}>
         <App />
       </BrowserRouter>
     </ConfigProvider>

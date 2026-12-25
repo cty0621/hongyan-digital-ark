@@ -8,7 +8,7 @@ import {
  	PointLight,
  	Scene,
  	Object3D,
-} from '/vendor/three.module.js';
+} from '../three.module.js';
 
 /**
  * This class represents a scene with a basic room setup that can be used as
