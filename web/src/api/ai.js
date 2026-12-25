@@ -7,6 +7,11 @@ import { useSettingsStore } from '@/stores/settings'
 
 const FETCH_TIMEOUT = 20000
 
+// 部署到纯静态平台（如 GitHub Pages）时，可通过 VITE_API_BASE 指向已部署的后端地址；
+// 本地开发 / 同一服务器反向代理时留空，继续请求同源 /api。
+const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
+const apiUrl = (path) => `${API_BASE}${path}`
+
 const BOUNDARY = {
   qa: '暂无相关权威记载，无法回答这个问题。'
 }
@@ -20,7 +25,8 @@ function sourcesOf(matched) {
     const key = title + '|' + url
     if (seen.has(key)) continue
     seen.add(key)
-    out.push({ title, url, excerpt: (m.entry.content || '').slice(0, 120) })
+    // 小萝卜头知识库用 basis 保存史实依据，方舟知识库用 content 本身
+    out.push({ title, url, excerpt: (m.entry.basis || m.entry.content || '').slice(0, 120) })
   }
   return out
 }
@@ -47,6 +53,11 @@ export function composeLocalAnswer(mode, matched, question) {
   return { answer: matched.map(m => m.entry.content).join('\n\n'), sources: sourcesOf(matched) }
 }
 
+// 按对话模式取对应知识库：小萝卜头知识库 / 方舟知识库，两套互不通用
+export function knowledgeBaseOf(mode, store) {
+  return mode === 'xiaolubu' ? (store.kbXiaolubu || []) : (store.kbFangzhou || [])
+}
+
 async function fetchJson(url, options) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT)
@@ -63,7 +74,7 @@ export async function checkHealth(timeout = 3000) {
   try {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), timeout)
-    const res = await fetch('/api/health', { signal: controller.signal })
+    const res = await fetch(apiUrl('/api/health'), { signal: controller.signal })
     clearTimeout(timer)
     const data = await res.json()
     return data.mode === 'remote' ? 'remote' : 'local'
@@ -75,10 +86,11 @@ export async function checkHealth(timeout = 3000) {
 export async function chat({ mode, question, history = [] }) {
   const dataStore = useDataStore.getState()
   const settings = useSettingsStore.getState()
-  if (!dataStore.corpus.length) await dataStore.loadAll()
+  if (!dataStore.kbFangzhou.length || !dataStore.kbXiaolubu.length) await dataStore.loadAll()
 
-  const audiences = mode === 'xiaolubu' ? ['xiaolubu', 'both'] : ['qa', 'both']
-  const matched = matchCorpus(question, useDataStore.getState().corpus, { audiences, topK: 3 })
+  // 两套知识库互相独立：小萝卜头只在小萝卜头知识库检索，方舟问答只在方舟知识库检索
+  const kb = knowledgeBaseOf(mode, useDataStore.getState())
+  const matched = matchCorpus(question, kb, { topK: 3 })
 
   // 强制本地模式（设置面板可切换）
   if (settings.mode === 'local') {
@@ -96,7 +108,7 @@ export async function chat({ mode, question, history = [] }) {
       content: m.entry.content,
       source: m.entry.source
     }))
-    const data = await fetchJson('/api/chat', {
+    const data = await fetchJson(apiUrl('/api/chat'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ mode, question, history: history.slice(-6), contexts })
@@ -117,7 +129,7 @@ export async function writePoem(input) {
   const settings = useSettingsStore.getState()
   if (settings.mode !== 'local') {
     try {
-      const data = await fetchJson('/api/poem', {
+      const data = await fetchJson(apiUrl('/api/poem'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ keywords: String(input || '') })
@@ -145,7 +157,7 @@ export async function restorePhotoCloud(imageDataUrl, mode = 'pro') {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), RESTORE_TIMEOUT)
   try {
-    const res = await fetch('/api/restore', {
+    const res = await fetch(apiUrl('/api/restore'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ image: imageDataUrl, mode }),
